@@ -9,7 +9,7 @@ import type { Lang, Niche } from "@/lib/types";
 import { NICHE_META, nicheName } from "@/lib/types";
 import SafeImg from "@/components/SafeImg";
 import WishlistButton from "@/components/WishlistButton";
-import { cleanReviewText, isIndexablePlace, isThaiText } from "@/lib/reviews";
+import { isIndexablePlace } from "@/lib/reviews";
 import {
   CITY_SLUGS,
   NICHE_SLUGS,
@@ -268,17 +268,6 @@ export default function GuidePage({
                       {p.languages.ko && <span>🇰🇷</span>}
                       {p.is_beginner_friendly && <span>🐣 {t("filter_beginner", lang)}</span>}
                     </div>
-                    {(() => {
-                      const body = cleanReviewText(p.top_review_text || "");
-                      if (!body) return null;
-                      const bodyIsThai = isThaiText(body);
-                      return (
-                        <p className="mt-2 line-clamp-2 text-xs leading-snug muted italic">
-                          {bodyIsThai && lang !== "th" && <span className="not-italic">🇹🇭 </span>}
-                          &ldquo;{body}&rdquo;
-                        </p>
-                      );
-                    })()}
                   </div>
                 </Link>
               </li>

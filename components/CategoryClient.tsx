@@ -10,7 +10,6 @@ import { NICHE_META } from "@/lib/types";
 import type { CategoryStrings } from "@/lib/i18n";
 import SafeImg from "@/components/SafeImg";
 import WishlistButton from "@/components/WishlistButton";
-import { cleanReviewText, isThaiText } from "@/lib/reviews";
 import { CATEGORY_PAGE_SIZE } from "@/lib/cards";
 import type { FilterFacets } from "@/lib/cards";
 
@@ -42,21 +41,6 @@ function trustTier(score: number): "high" | "mid" | "low" {
   if (score >= 70) return "high";
   if (score >= 45) return "mid";
   return "low";
-}
-
-// Card review excerpts were rendering the raw scrape (owner-reply text,
-// "Local Guide · N reviews" metadata lines) — only the place detail page
-// cleaned it. Shared here so both card layouts below get the same fix.
-function ReviewExcerpt({ text, lang, className }: { text: string | undefined; lang: Lang; className: string }) {
-  const body = cleanReviewText(text || "");
-  if (!body) return null;
-  const bodyIsThai = isThaiText(body);
-  return (
-    <p className={className}>
-      {bodyIsThai && lang !== "th" && <span className="not-italic">🇹🇭 </span>}
-      &ldquo;{body}&rdquo;
-    </p>
-  );
 }
 
 export default function CategoryClient({
@@ -485,11 +469,6 @@ function FeaturedListCard({ p, lang, fallbackEmoji }: { p: PlaceCardData; lang: 
             </span>
           )}
         </div>
-        <ReviewExcerpt
-          text={p.top_review_text}
-          lang={lang}
-          className="line-clamp-3 text-xs italic leading-relaxed text-ink-600 dark:text-ink-400"
-        />
         <div className="mt-auto flex flex-wrap items-center gap-1.5 text-xs">
           {p.is_beginner_friendly && (
             <span className="rounded-full bg-sky-100 px-2 py-0.5 font-medium text-sky-700 dark:bg-sky-900/40 dark:text-sky-300">🐣 Beginner</span>
@@ -555,16 +534,9 @@ function PlaceCard({ p, lang, fallbackEmoji, filterBeginner }: { p: PlaceCardDat
               ฿{p.price_min_thb.toLocaleString("en-US")}
               {p.price_max_thb > p.price_min_thb ? `–${p.price_max_thb.toLocaleString("en-US")}` : ""}
             </span>
-          ) : (
-            <span className="shrink-0 text-xs muted italic">price on inquiry</span>
-          )}
+          ) : null}
         </div>
 
-        <ReviewExcerpt
-          text={p.top_review_text}
-          lang={lang}
-          className="line-clamp-2 text-xs leading-snug muted italic"
-        />
 
         <div className="mt-auto flex flex-wrap items-center gap-1.5 text-xs">
           {p.is_very_active && (

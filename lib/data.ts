@@ -24,7 +24,6 @@ export function toPlaceCard(p: Place): PlaceCard {
     rating: p.rating,
     review_count: p.review_count,
     top_photo_url: p.top_photo_url,
-    top_review_text: p.top_review_text,
     trust_score: p.trust_score,
     is_beginner_friendly: p.is_beginner_friendly,
     is_established: p.is_established,
@@ -180,6 +179,9 @@ export function loadPlaces(): PlacesBundle {
       place.top_photo_url = better || "";
     }
     place.is_partner = false;
+    // Google review text is not republished. Visitors read it on Google Maps.
+    place.top_review_text = "";
+    place.reviews_sample = [];
     const g = google[place.id];
     if (g) {
       // Scraped with Thai field labels in front ("ที่อยู่: ...").

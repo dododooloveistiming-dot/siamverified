@@ -29,6 +29,7 @@ export const CLAIMS = {
   cb_no: { en: "Not found", ko: "확인 못 함", th: "ไม่พบ", zh: "未找到", ja: "見つからず", ar: "غير موجود", id: "Tidak ada", vi: "Không thấy" },
   cb_price: { en: "Price", ko: "가격", th: "ราคา", zh: "价格", ja: "料金", ar: "السعر", id: "Harga", vi: "Giá" },
   cb_rating: { en: "Google rating", ko: "구글 평점", th: "คะแนน Google", zh: "Google 评分", ja: "Google評価", ar: "تقييم Google", id: "Rating Google", vi: "Đánh giá Google" },
+  rv_read: { en: "Read reviews on Google Maps", ko: "구글 지도에서 리뷰 보기", th: "อ่านรีวิวใน Google Maps", zh: "在 Google 地图查看评价", ja: "Googleマップで口コミを見る", ar: "اقرأ المراجعات على خرائط Google", id: "Baca ulasan di Google Maps", vi: "Đọc đánh giá trên Google Maps" },
   cb_talk: { en: "Reviews or posts about it", ko: "후기·게시글", th: "รีวิวหรือโพสต์", zh: "评价或帖子", ja: "口コミ・投稿", ar: "مراجعات أو منشورات", id: "Ulasan atau postingan", vi: "Đánh giá hoặc bài viết" },
   nb_title: { en: "Close to {name}", ko: "{name} 근처", th: "ใกล้ {name}", zh: "{name} 附近", ja: "{name}の近く", ar: "بالقرب من {name}", id: "Dekat {name}", vi: "Gần {name}" },
 } satisfies Record<string, L>;

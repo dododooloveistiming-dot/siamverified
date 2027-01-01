@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { loadPlaces, getPlaceBySlug, getSimilarPlaces, getNearbyPlaces, getPlaceMentions, getOwnerProfile, getReplyTimeStats, getReviewKo, getYoutubeSearch, toMapMarker } from "@/lib/data";
 import { getPlaceSignals, emailProviderLabel, trustBreakdown, formatSubs } from "@/lib/signals";
 import { SITE, SUPPORTED_LANGS, T, t, tf, withXDefault } from "@/lib/i18n";
-import { isIndexablePlace, cleanReviewText, pickFeaturedReview, isThaiText } from "@/lib/reviews";
+import { isIndexablePlace } from "@/lib/reviews";
 import { buildPlaceFaqs } from "@/lib/place-faqs";
 import { placeHighlights } from "@/lib/highlights";
 import PlaceHighlights from "@/components/PlaceHighlights";
@@ -168,7 +168,6 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
   // otherwise collapsed (e.g. a Japanese reader isn't led with Korean blogs).
   const expandKorean = lang === "ko";
   const expandPantip = lang === "th";
-  const expandGoogleReviews = lang === "th"; // raw Google reviews are Thai
 
   return (
     <>
@@ -311,7 +310,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
         <nav className="mx-auto mt-4 max-w-5xl px-4">
           <ul className="flex flex-wrap gap-2 text-xs font-semibold">
             {[
-              { href: "#reviews", label: `⭐ ${t("patient_voices", lang)}` },
+              ...(place.rating ? [{ href: "#reviews", label: `⭐ ${t("cb_rating", lang)}` }] : []),
               { href: "#services", label: `💲 ${t("toc_services", lang)}` },
               { href: "#location", label: `📍 ${t("toc_location", lang)}` },
               ...(OWNER_BACKEND ? [{ href: "#book", label: `📩 ${t("toc_book", lang)}` }] : []),
@@ -464,10 +463,10 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
           );
         })()}
 
-        {/* REVIEWS — Booking.com-style rating summary widget + sample quotes */}
-        {(place.top_review_text || place.rating) && (
-          <details id="reviews" className="scroll-mt-20 mt-10 group" open={expandGoogleReviews}>
-            <summary className="mb-4 flex cursor-pointer list-none items-center gap-2 text-lg font-bold">{t("patient_voices", lang)}<span className="ml-auto text-xs font-normal muted group-open:hidden">{t("social_more", lang)} ▾</span></summary>
+        {/* RATING — the score only; the reviews themselves are read on Google Maps */}
+        {place.rating && (
+          <section id="reviews" className="mt-10 scroll-mt-20">
+            <h2 className="mb-4 text-lg font-bold">{t("cb_rating", lang)}</h2>
 
             {place.rating && (
               <div className="mb-4 grid gap-4 rounded-2xl border border-ink-100 bg-white p-5 dark:border-ink-800 dark:bg-ink-900 sm:grid-cols-[auto_1fr] sm:items-center">
@@ -484,79 +483,20 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                     </div>
                   </div>
                 </div>
-                {/* Per-review ratings are absent from most Google scrapes, so
-                    only render the distribution histogram when we actually have
-                    at least one rated sample — otherwise it shows 0% across the
-                    board which looks broken. */}
-                {place.reviews_sample && place.reviews_sample.length > 0 && place.reviews_sample.some((r) => (r.rating ?? 0) > 0) && (() => {
-                  const dist = [5, 4, 3, 2, 1].map((stars) => {
-                    const n = place.reviews_sample.filter(
-                      (r) => Math.round(r.rating || 0) === stars,
-                    ).length;
-                    return { stars, n };
-                  });
-                  const total = dist.reduce((s, d) => s + d.n, 0) || 1;
-                  return (
-                    <ul className="space-y-1 text-xs">
-                      {dist.map((d) => {
-                        const pct = Math.round((d.n / total) * 100);
-                        return (
-                          <li key={d.stars} className="flex items-center gap-2">
-                            <span className="w-7 shrink-0 text-right tabular-nums muted">{d.stars}★</span>
-                            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink-100 dark:bg-ink-800">
-                              <div
-                                className="h-full rounded-full bg-emerald-500"
-                                style={{ width: `${pct}%` }}
-                              />
-                            </div>
-                            <span className="w-9 shrink-0 text-right tabular-nums muted">{pct}%</span>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  );
-                })()}
-                {place.reviews_sample && place.reviews_sample.length > 0 && !place.reviews_sample.some((r) => (r.rating ?? 0) > 0) && (
-                  <div className="text-xs muted">
-                    {(place.review_count ?? 0).toLocaleString("en-US")} reviews aggregated from Google Maps. Per-review breakdown coming soon.
-                  </div>
+                {place.google_maps_url && (
+                  <a
+                    href={place.google_maps_url}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-emerald-600 px-4 py-2 text-sm font-bold text-emerald-700 hover:bg-emerald-50 sm:justify-self-end dark:text-emerald-400 dark:hover:bg-emerald-950/30"
+                  >
+                    {t("rv_read", lang)} ↗
+                  </a>
                 )}
               </div>
             )}
 
-            {(() => {
-              const featured = pickFeaturedReview(place, lang);
-              if (!featured) return null;
-              return (
-                <blockquote className="rounded-2xl border-l-4 border-emerald-400 bg-emerald-50/50 p-4 text-sm leading-relaxed dark:bg-emerald-950/20">
-                  {featured.isThai && (
-                    <div className="mb-1.5 text-xs font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
-                      🇹🇭 {t("review_orig_thai", lang)}
-                    </div>
-                  )}
-                  "{featured.text}"
-                </blockquote>
-              );
-            })()}
-            {place.reviews_sample.length > 1 && (
-              <ul className="mt-4 space-y-3">
-                {place.reviews_sample.slice(1, 5).map((rv, i) => {
-                  const body = cleanReviewText(rv.text || "");
-                  if (!body) return null;
-                  const bodyIsThai = lang !== "th" && isThaiText(body);
-                  return (
-                    <li key={i} className="rounded-xl border border-ink-100 bg-white p-3 text-sm dark:border-ink-800 dark:bg-ink-900">
-                      <div className="text-xs muted">
-                        {rv.reviewer || t("review_anon", lang)} {rv.rating ? `· ★ ${rv.rating}` : ""} {rv.date ? `· ${rv.date}` : ""}
-                        {bodyIsThai && <> · 🇹🇭 {t("review_orig_thai", lang)}</>}
-                      </div>
-                      <p className="mt-1">{body}</p>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </details>
+          </section>
         )}
 
         {/* DIRECT BOOKING — 0% commission CTA card, above-the-fold (primary intent) */}

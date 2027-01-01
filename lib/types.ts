@@ -127,7 +127,7 @@ export interface Place {
 export type PlaceCard = Pick<
   Place,
   | "id" | "slug" | "name" | "niche" | "city" | "category"
-  | "rating" | "review_count" | "top_photo_url" | "top_review_text"
+  | "rating" | "review_count" | "top_photo_url"
   | "trust_score" | "is_beginner_friendly" | "is_established" | "is_open_24h"
   | "is_partner" | "is_suspected_viral" | "is_very_active" | "is_veteran"
   | "is_active_recently" | "founding_year" | "kr_mentions" | "languages"

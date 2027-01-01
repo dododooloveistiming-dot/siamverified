@@ -8,6 +8,8 @@ const CONTACT =
 
 export function cleanPostBody(md: string, postExists: (slug: string) => boolean, placeExists: (slug: string) => boolean): string {
   const out = md
+    // Quoted Google reviews
+    .replace(/^ *> .*\n?/gm, "")
     .replace(/### Klook[^\n]*\n+(?:(?!#)[^\n]*\n*)*/g, "")
     .replace(/(### 어떻게 예약[^\n]*\n+)[^\n]*/g, `$1${CONTACT}`)
     .replace(/우리는 광고비를 받지 않습니다[^\n]*/g, PICKS)

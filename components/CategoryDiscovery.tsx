@@ -3,7 +3,6 @@ import type { Lang, Niche, PlaceCard } from "@/lib/types";
 import { NICHE_META, nicheName } from "@/lib/types";
 import SafeImg from "@/components/SafeImg";
 import WishlistButton from "@/components/WishlistButton";
-import { cleanReviewText, isThaiText } from "@/lib/reviews";
 
 /**
  * Discovery sections that sit ABOVE the filterable grid on category pages.
@@ -229,17 +228,6 @@ function FeaturedCard({
             </span>
           )}
         </div>
-        {(() => {
-          const body = cleanReviewText(p.top_review_text || "");
-          if (!body) return null;
-          const bodyIsThai = isThaiText(body);
-          return (
-            <p className="mt-1 line-clamp-3 text-xs italic leading-relaxed text-ink-600 dark:text-ink-400">
-              {bodyIsThai && lang !== "th" && <span className="not-italic">🇹🇭 </span>}
-              &ldquo;{body}&rdquo;
-            </p>
-          );
-        })()}
       </div>
     </Link>
   );
