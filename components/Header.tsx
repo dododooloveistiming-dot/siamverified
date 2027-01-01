@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { OWNER_BACKEND } from "@/lib/features";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Lang, Niche } from "@/lib/types";
@@ -258,13 +259,13 @@ export default function Header({
                 <span className="text-base">✍️</span>
                 <span>Korean Travel Blog</span>
               </Link>
-              <Link
+              {OWNER_BACKEND && (<Link
                 href="/for-business"
                 className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/40"
               >
                 <span className="text-base">🏢</span>
                 <span>For Business Owners</span>
-              </Link>
+              </Link>)}
               <Link
                 href={`/${lang}/about/`}
                 className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/40"
@@ -277,13 +278,13 @@ export default function Header({
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link
+          {OWNER_BACKEND && (<Link
             href="/for-business"
             className="hidden rounded-md border border-emerald-500 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700 transition hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 lg:inline-flex"
             title="For business owners"
           >
             {navForBusiness}
-          </Link>
+          </Link>)}
           <WishlistNavLink lang={lang} label={navSaved} />
           <select
             value={lang}
@@ -401,14 +402,14 @@ export default function Header({
             </div>
 
             <div className="border-t border-ink-100 px-4 py-3 dark:border-ink-800">
-              <Link
+              {OWNER_BACKEND && (<Link
                 href="/for-business"
                 onClick={() => setOpen(false)}
                 className="mb-4 flex items-center justify-between rounded-xl border-2 border-emerald-500 bg-emerald-50 px-3 py-3 text-sm font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
               >
                 <span>🏢 For Business — Claim your listing</span>
                 <span>→</span>
-              </Link>
+              </Link>)}
               <div className="muted mb-2 text-xs">Language</div>
               <div className="flex flex-wrap gap-1.5">
                 {SUPPORTED_LANGS.map((l) => (

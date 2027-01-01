@@ -125,7 +125,7 @@ export default function CollectionPage({ params }: { params: { lang: Lang; colle
           total={cards.length}
           cityFacets={cityFacets(cards)}
               facets={filterFacets(cards)}
-          cardsUrl={`/api/cards/w/${c.slug}/`}
+          cardsUrl={`/api/cards/w/${c.slug}`}
           lang={lang}
           niche={c.niches[0]}
           strings={resolveCategoryStrings(lang)}

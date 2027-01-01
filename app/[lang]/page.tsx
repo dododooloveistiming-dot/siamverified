@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OWNER_BACKEND } from "@/lib/features";
 import Link from "next/link";
 import { loadPlaces, getTopPlacesPerNiche, getTopPlaces, getPlacesByNiche } from "@/lib/data";
 import { SITE, SUPPORTED_LANGS, TRUST_SOURCES, t, tf, withXDefault } from "@/lib/i18n";
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
       description: SITE.tagline[lang],
       url,
       images: [{
-        url: `${SITE.origin}/api/og/generic?title=${encodeURIComponent(SITE.name)}&subtitle=${encodeURIComponent(SITE.tagline[lang])}&emoji=${encodeURIComponent("✅")}`,
+        url: `${SITE.origin}/og-default.png`,
         width: 1200, height: 630,
       }],
     },
@@ -557,7 +558,7 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
       </section>
 
       {/* FOR BUSINESS CTA */}
-      <section className="mx-auto max-w-5xl px-4 py-14">
+      {OWNER_BACKEND && (<section className="mx-auto max-w-5xl px-4 py-14">
         <div className="rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-amber-50 p-8 sm:p-12 dark:border-emerald-800 dark:from-emerald-950/40 dark:to-amber-950/30">
           <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -574,7 +575,7 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
             </Link>
           </div>
         </div>
-      </section>
+      </section>)}
     </main>
   );
 }

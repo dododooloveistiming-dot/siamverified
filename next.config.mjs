@@ -1,8 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Hybrid: directory pages still pre-render (SSG), but /api and /dashboard
-  // run on Vercel's serverless runtime so we can do auth + DB for the
-  // business dashboard. Static export removed for this reason.
+  // Static export, served by Cloudflare Workers static assets (wrangler.jsonc).
+  // Static requests there are free and unmetered; the previous serverless
+  // hosting was suspended twice. See lib/features.ts for what is switched off.
+  output: "export",
   images: { unoptimized: true },
   trailingSlash: true,
   experimental: { typedRoutes: false },

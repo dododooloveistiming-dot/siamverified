@@ -196,7 +196,7 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
               total={places.length}
               cityFacets={cityFacets(places)}
               facets={filterFacets(places)}
-              cardsUrl={`/api/cards/c/${niche}/`}
+              cardsUrl={`/api/cards/c/${niche}`}
               lang={lang}
               niche={niche}
               strings={resolveCategoryStrings(lang)}

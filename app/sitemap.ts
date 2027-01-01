@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { OWNER_BACKEND } from "@/lib/features";
 import { loadPlaces, loadBlogPosts, getPlacesByNiche } from "@/lib/data";
 import { CITIES as CITY_DEFS, placesInCity } from "@/lib/cities";
 import { listFaqs, isFaqTranslated, faqTranslatedLangs } from "@/lib/faqs";
@@ -36,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   out.push({ url: `${origin}/`, lastModified: now, priority: 1.0, changeFrequency: "weekly" });
 
   // For-business landing (owner acquisition funnel)
-  out.push({ url: `${origin}/for-business/`, lastModified: now, priority: 0.85, changeFrequency: "monthly" });
+  if (OWNER_BACKEND) out.push({ url: `${origin}/for-business/`, lastModified: now, priority: 0.85, changeFrequency: "monthly" });
   out.push({ url: `${origin}/privacy/`, lastModified: now, priority: 0.3, changeFrequency: "yearly" });
 
   for (const lang of SUPPORTED_LANGS) {

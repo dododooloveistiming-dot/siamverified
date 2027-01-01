@@ -46,3 +46,4 @@ outreach/discovered/*.csv
 # Generated Apify actor inputs (scripts/build-apify-*.mjs). Regenerable, and
 # hours_input.json is a 0.33MB list of place ids -- no reason to version it.
 apify/
+.wrangler/

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { OWNER_BACKEND } from "@/lib/features";
+import { placeOgImage } from "@/lib/og";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadPlaces, getPlaceBySlug, getSimilarPlaces, getPlaceMentions, getOwnerProfile, getReplyTimeStats, getReviewKo, getYoutubeSearch, toMapMarker } from "@/lib/data";
@@ -35,21 +37,23 @@ import PlaceMap from "@/components/PlaceMap";
 // (and its lambda cost) far off the request hot path.
 export const revalidate = 60 * 60 * 24;
 
-// Allow on-demand rendering of place pages not pre-built below (the App
-// Router default, made explicit here because it's load-bearing).
-export const dynamicParams = true;
+// Static export: a page that is not built below does not exist.
+export const dynamicParams = false;
 
-// Pre-render ONLY indexable places, and ONLY the canonical `en` route.
-// Building all 4,206 places × 6 langs (~25k pages) overran Vercel's 45-min
-// build limit and failed every deploy since the dataset expansion. Everything
-// not pre-built here (other languages, thin/noindexed places) renders on first
-// request and is then cached via ISR (`revalidate` above). The sitemap only
-// lists indexable `en` place URLs, so crawlers warm exactly this set.
+// Cloudflare's free plan allows 20,000 files per deploy, and every place in
+// every language would be ~27,600 pages. So English and Korean get every
+// place; the other languages get the indexable ones, and app/not-found.tsx
+// sends a visitor who hits a missing translation to the English page.
+// scripts/postbuild-static.mjs fails the build if the total nears the limit.
+const FULL_PLACE_LANGS: Lang[] = ["en", "ko"];
+
 export function generateStaticParams() {
   const bundle = loadPlaces();
-  return bundle.places
-    .filter(isIndexablePlace)
-    .map((p) => ({ lang: "en" as Lang, slug: p.slug }));
+  return SUPPORTED_LANGS.flatMap((lang) =>
+    bundle.places
+      .filter((p) => FULL_PLACE_LANGS.includes(lang) || isIndexablePlace(p))
+      .map((p) => ({ lang, slug: p.slug })),
+  );
 }
 
 export async function generateMetadata({ params }: { params: { lang: Lang; slug: string } }): Promise<Metadata> {
@@ -82,8 +86,7 @@ export async function generateMetadata({ params }: { params: { lang: Lang; slug:
       description: `${cat} · Trust Score ${place.trust_score}`,
       url,
       images: [{
-        url: `${SITE.origin}/api/og/place/${place.slug}`,
-        width: 1200, height: 630,
+        url: placeOgImage(place),
         alt: place.name,
       }],
     },
@@ -91,7 +94,7 @@ export async function generateMetadata({ params }: { params: { lang: Lang; slug:
       card: "summary_large_image",
       title: place.name,
       description: `${cat} · Trust ${place.trust_score}/100`,
-      images: [`${SITE.origin}/api/og/place/${place.slug}`],
+      images: [placeOgImage(place)],
     },
   };
 }
@@ -315,7 +318,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
               { href: "#reviews", label: `⭐ ${t("patient_voices", lang)}` },
               { href: "#services", label: `💲 ${t("toc_services", lang)}` },
               { href: "#location", label: `📍 ${t("toc_location", lang)}` },
-              { href: "#book", label: `📩 ${t("toc_book", lang)}` },
+              ...(OWNER_BACKEND ? [{ href: "#book", label: `📩 ${t("toc_book", lang)}` }] : []),
             ].map((a) => (
               <li key={a.href}>
                 <a href={a.href} className="inline-block rounded-full border border-ink-200 px-3 py-1 text-ink-700 transition hover:border-emerald-400 hover:text-emerald-700 dark:border-ink-700 dark:text-ink-300">
@@ -396,7 +399,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
 
         <div className="mx-auto max-w-5xl px-4">
         <PlaceHighlights items={highlights} title={t("hl_title", lang)} />
-        <PrimaryCTA lang={lang} />
+        {OWNER_BACKEND && <PrimaryCTA lang={lang} />}
         {reviewKo && (
           <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50/60 px-5 py-4 dark:border-blue-900/40 dark:bg-blue-950/20">
             <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-blue-500">🇰🇷 한국어 리뷰 요약</p>
@@ -539,7 +542,8 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
         )}
 
         {/* DIRECT BOOKING — 0% commission CTA card, above-the-fold (primary intent) */}
-        <section id="book" className="scroll-mt-20 mt-6">
+        {OWNER_BACKEND && (
+<section id="book" className="scroll-mt-20 mt-6">
           <div className="rounded-2xl border-2 border-emerald-300 bg-gradient-to-br from-emerald-50 to-white p-4 dark:border-emerald-700 dark:from-emerald-950/30 dark:to-ink-900">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -582,6 +586,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
             />
           </div>
         </section>
+)}
 
         {/* AD SLOT — reclaimed from the removed Klook affiliate offer */}
         <AdSlot slot="0000000000" className="mt-6 min-h-[250px]" />
@@ -675,7 +680,8 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
         )}
 
         {/* INQUIRY FORM — direct contact, 0% markup. Lead CTA. */}
-        <section className="mt-8 rounded-2xl border-2 border-emerald-300 bg-emerald-50/30 p-4 dark:border-emerald-700 dark:bg-emerald-950/20">
+        {OWNER_BACKEND && (
+<section className="mt-8 rounded-2xl border-2 border-emerald-300 bg-emerald-50/30 p-4 dark:border-emerald-700 dark:bg-emerald-950/20">
           <div className="mb-3 flex items-baseline justify-between">
             <h2 className="text-base font-black">📩 {t("send_inquiry_title", lang)}</h2>
             <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white">
@@ -687,9 +693,11 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
           </p>
           <InquiryForm placeId={place.slug} placeName={place.name} lang={lang} />
         </section>
+)}
 
         {/* OWN THIS LISTING? */}
-        <section className="mt-8 rounded-xl border border-dashed border-emerald-300 bg-emerald-50/40 p-4 text-sm dark:border-emerald-700 dark:bg-emerald-950/20">
+        {OWNER_BACKEND && (
+<section className="mt-8 rounded-xl border border-dashed border-emerald-300 bg-emerald-50/40 p-4 text-sm dark:border-emerald-700 dark:bg-emerald-950/20">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="font-bold text-emerald-900 dark:text-emerald-200">
@@ -707,6 +715,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
             </a>
           </div>
         </section>
+)}
 
         {/* (Photos moved to top-of-page mosaic) */}
 
@@ -1136,7 +1145,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
       {/* Mobile bottom bar previously showed an affiliate booking CTA here
           (StickyBookBar, removed) — left clear for AdSense's Auto ads
           anchor unit once the site has an approved account. */}
-      <ViewPing placeId={place.slug} />
+      {OWNER_BACKEND && <ViewPing placeId={place.slug} />}
     </>
   );
 }
