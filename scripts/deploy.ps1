@@ -1,19 +1,24 @@
 # deploy.ps1 — push the current build to production and purge the edge cache.
 #
-# The site moved Vercel accounts on 2026-09-02 after the old one hit its
-# free-tier ceiling (402 DEPLOYMENT_DISABLED). The new project has no GitHub
-# connection, so `git push` no longer triggers a deploy — this script is the
-# delivery path, and weekly_update.ps1 / monthly_rescrape.ps1 call it.
+# The site moved from Vercel to Cloudflare on 2027-01-01 after Vercel suspended
+# it twice (402 DEPLOYMENT_DISABLED). It is now a static export served by the
+# Worker "verifiedthai" (see wrangler.jsonc). `git push` does not deploy; this
+# script does, and weekly_update.ps1 / monthly_rescrape.ps1 call it.
 #
 # It also purges Cloudflare, which is not optional: cache rules hold HTML at
 # the edge for 1 day (7 days for /place/ pages), so a data refresh would
 # otherwise sit invisible behind a stale cache long after it deployed.
 #
 # SETUP — put these in <repo>/.env.local (gitignored, never committed):
-#   VERCEL_TOKEN=...            https://vercel.com/account/tokens
 #   CLOUDFLARE_API_TOKEN=...    needs Zone:Cache Purge on verifiedthai.com
 #   CLOUDFLARE_ZONE_ID=f2606936ec119d85ce793e261ed0fbbb
 #   TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID   (already there — see notify.ps1)
+#
+# The upload uses a wrangler login, not a token. It is kept apart from this PC's
+# default wrangler account. If it ever expires, log in again (Chrome, as the
+# account that owns verifiedthai.com) from a folder without a .env.local:
+#   $env:XDG_CONFIG_HOME = "C:\Users\yunmin\.cloudflare-yunmindoneit"
+#   npx wrangler login
 #
 # Usage:
 #   powershell -File scripts\deploy.ps1            # standalone: reports to Telegram
@@ -40,37 +45,45 @@ $notes = @()
 Log "============================================================"
 Log "DEPLOY START"
 
-if (-not $conf["VERCEL_TOKEN"]) {
-  Log "! VERCEL_TOKEN missing from .env.local - cannot deploy. See header."
-  $problems += "VERCEL_TOKEN missing from .env.local - nothing was deployed"
-  if (-not $Quiet) {
-    $notified = Send-RunSummary -Title "Deploy" -Problems $problems -LogPath $LOG -Conf $conf -Root $ROOT
-    Log $(if ($notified) { "OK Telegram alert sent." } else { "X Telegram alert NOT sent - check TELEGRAM_* in .env.local." })
-  }
-  exit 1
-}
-
-# Step 1: build + deploy to production
-Log "Step 1: vercel deploy --prod"
-$env:VERCEL_TOKEN = $conf["VERCEL_TOKEN"]
+# Step 1: build. postbuild-static.mjs fails the build over Cloudflare's limits.
+Log "Step 1: npm run build"
+$deployOk = $false
+$prodUrl = "https://verifiedthai.com"
+$WRANGLER_HOME = "C:\Users\yunmin\.cloudflare-yunmindoneit"
 Push-Location $ROOT
 try {
-  $out = & npx vercel deploy --prod --yes --archive=tgz 2>&1
-  foreach ($line in $out) { Log "  $line" }
-  $deployOk = $LASTEXITCODE -eq 0
-  $prodUrl = ($out | Select-String -Pattern 'https://\S+\.vercel\.app' -AllMatches |
-              Select-Object -Last 1).Matches.Value
+  $out = & npm run build 2>&1
+  $buildOk = $LASTEXITCODE -eq 0
+  foreach ($line in ($out | Select-Object -Last 15)) { Log "  $line" }
 } catch {
-  Log "  DEPLOY ERROR: $_"
-  $deployOk = $false
+  Log "  BUILD ERROR: $_"
+  $buildOk = $false
 } finally {
   Pop-Location
-  Remove-Item Env:\VERCEL_TOKEN -ErrorAction SilentlyContinue
+}
+
+# Step 2: upload. Run from outside the repo: wrangler reads .env.local in the
+# current folder, and the cache-purge token there would override the login.
+if ($buildOk) {
+  Log "Step 2: wrangler deploy"
+  $oldXdg = $env:XDG_CONFIG_HOME
+  $env:XDG_CONFIG_HOME = $WRANGLER_HOME
+  Push-Location $WRANGLER_HOME
+  try {
+    $out = & npx --yes wrangler@4 deploy --config "$ROOT\wrangler.jsonc" 2>&1
+    $deployOk = $LASTEXITCODE -eq 0
+    foreach ($line in ($out | Select-Object -Last 15)) { Log "  $line" }
+  } catch {
+    Log "  DEPLOY ERROR: $_"
+  } finally {
+    Pop-Location
+    $env:XDG_CONFIG_HOME = $oldXdg
+  }
 }
 
 if (-not $deployOk) {
   Log "! Deploy failed - skipping cache purge so the last good version keeps serving."
-  $problems += "vercel deploy failed - the live site is unchanged (last good build still serving)"
+  $problems += "build or upload failed - the live site is unchanged (last good build still serving)"
   if (-not $Quiet) {
     $notified = Send-RunSummary -Title "Deploy" -Problems $problems -LogPath $LOG -Conf $conf -Root $ROOT
     Log $(if ($notified) { "OK Telegram alert sent." } else { "X Telegram alert NOT sent - check TELEGRAM_* in .env.local." })
@@ -78,9 +91,9 @@ if (-not $deployOk) {
   exit 1
 }
 Log "OK Deployed."
-if ($prodUrl) { $notes += "build: $prodUrl" }
+if ($prodUrl) { $notes += "live: $prodUrl" }
 
-# Step 2: purge Cloudflare so the refreshed data is actually visible
+# Step 3: purge Cloudflare so the refreshed data is actually visible
 $cfToken = $conf["CLOUDFLARE_API_TOKEN"]
 $cfZone  = $conf["CLOUDFLARE_ZONE_ID"]
 if (-not $cfToken -or -not $cfZone) {
@@ -88,7 +101,7 @@ if (-not $cfToken -or -not $cfZone) {
   Log "  New data stays hidden behind the edge cache for up to 7 days. See header."
   $problems += "deployed, but CLOUDFLARE_API_TOKEN/ZONE_ID missing - the edge cache was not purged, so the new build stays hidden for up to 7 days"
 } else {
-  Log "Step 2: purge Cloudflare cache"
+  Log "Step 3: purge Cloudflare cache"
   try {
     $resp = Invoke-RestMethod -Method Post -TimeoutSec 60 `
       -Uri "https://api.cloudflare.com/client/v4/zones/$cfZone/purge_cache" `

@@ -1,10 +1,10 @@
 # Verified Thai (verifiedthai.com)
 
-Independent Thailand business directory. **Verified by 6 sources. No paid promotion.**
+Independent Thailand business directory. Up to 6 public sources per place. Revenue is display ads only.
 
 Hybrid Next.js 14 (App Router):
 - Directory pages — pre-rendered (SSG) per language for `(places × 6 langs)`
-- /dashboard + /api — Vercel serverless for business claim, edits, magic-link auth (Resend), Neon Postgres
+- /dashboard, /auth, /api — parked as `*.server.ts(x)`, not built (see `lib/features.ts`)
 
 ## Stack
 
@@ -16,7 +16,7 @@ JSON sidecars ───┘                                ↓
                                                 ↓
                                           static HTML × 6 langs × N places
                                                 ↓
-                                          GitHub push → Vercel auto-deploy
+                                          scripts/deploy.ps1 → Cloudflare Workers static assets
 ```
 
 All filter / sort / search happens in the browser against pre-fetched JSON.
@@ -97,24 +97,21 @@ Arabic auto-applies `dir="rtl"` via `components/SetHtmlLang.tsx`.
 - `scripts/build-data.mjs` → `trustScore()` formula, partner selection
 - `tailwind.config.ts` → brand colors (ink + emerald default)
 
-## Affiliate
-
-`build-data.mjs` carries `klook_url`, `viator_url`, `getyourguide_url`, `agoda_url`, `bookimed_url` from the master CSV.
-Append `?aff=YOUR_ID` to activate revenue. Sticky mobile CTA picks the strongest available link per place.
-
 ## Hosting & deploys
 
-Vercel (project `siamverified`, team `dynamite1`) behind Cloudflare DNS.
+Cloudflare Workers static assets: Worker `verifiedthai`, routes in `wrangler.jsonc`.
+The free plan allows 20,000 files per deploy; `postbuild-static.mjs` fails the build
+above 19,500.
 
-**There is no GitHub → Vercel connection.** A push does not deploy. Ship with:
+**A push does not deploy.** Ship with:
 
 ```bash
 powershell -File scripts/deploy.ps1     # build + deploy + purge edge cache
 ```
 
 `weekly_update.ps1` and `monthly_rescrape.ps1` call it after their commit.
-It reads `VERCEL_TOKEN`, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ZONE_ID` from
-`.env.local` (gitignored).
+It uploads with the wrangler login in `C:\Users\yunmin\.cloudflare-yunmindoneit` and
+purges with `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ZONE_ID` from `.env.local` (gitignored).
 
 ### Alerting
 
@@ -133,30 +130,24 @@ only thing that can surface it.
 Deploying no longer depends on pushing. The push is a backup; `deploy.ps1` is
 the delivery path and runs either way.
 
-### Why the edge cache matters
+### Why it is a static export
 
-The previous Vercel account was disabled mid-2026-09 with
-`402 DEPLOYMENT_DISABLED` — free-tier exhaustion at roughly zero human
-traffic. Cause: only the canonical `en` place route is pre-rendered (3,347
-places × 8 langs overran the 45-min build limit), so every other language
-renders on demand and writes an ISR entry. Commercial crawlers walked ~23,000
-of those cold URLs.
+Vercel suspended the site twice (`402 DEPLOYMENT_DISABLED`) after crawlers used up the
+free tier by rendering place pages on demand. Static asset requests on Cloudflare are
+free and unmetered, so nothing renders on demand now.
 
-Two defences, both load-bearing:
+- Every place has `en` and `ko` pages. Other languages are built only for indexable
+  places; `app/not-found.tsx` sends the rest to the English page.
+- Zone cache rules still hold HTML at the edge, so `deploy.ps1` must purge.
+- `middleware.ts` does not run, so the crawler blocklist is `robots.txt` only.
 
-1. **Cloudflare cache rules** hold HTML at the edge — 7 days for `/place/`,
-   1 day elsewhere, bypass for `/api` (except `/api/og/`), `/dashboard`,
-   `/auth`, `/admin`. Repeat crawls never reach the origin. This is why
-   `deploy.ps1` must purge: without it a data refresh stays invisible.
-2. **`lib/crawlers.ts`** — SEO backlink tools and scrapers get a 403 in
-   `middleware.ts` (declared in `robots.txt` too, but several ignore it).
-   Search engines, AI assistants that cite sources, and social preview
-   fetchers all pass through, so the multilingual pages stay crawlable.
+### Parked features
 
-### Known gap
+Owner dashboard, sign-in, and inquiry and booking forms need a server and a database.
+Their code is kept as `*.server.ts(x)`; `OWNER_BACKEND` in `lib/features.ts` hides the UI.
 
-`DATABASE_URL` / `AUTH_SECRET` on the new project are placeholders, so
-`/dashboard`, `/auth` and the DB-backed `/api` routes are non-functional.
-The directory itself — every page that matters for traffic — is unaffected.
-Restore the real Neon + Resend values in the Vercel project to bring them
-back.
+### Data rules
+
+`lib/place-facts.mjs` and `lib/excluded.ts` are applied on load: city from the map pin,
+unrelated community posts dropped, sexual-service listings excluded. Google review text
+is not republished. `lib/claims.ts` holds wording about what the site has checked.

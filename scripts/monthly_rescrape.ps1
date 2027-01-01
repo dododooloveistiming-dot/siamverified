@@ -175,7 +175,7 @@ if ($LASTEXITCODE -eq 0) {
   $problems += "git push failed - the GitHub backup is behind. Repo is dododooloveistiming-dot/siamverified; the credential must be the presidentoko account."
 }
 
-# Always deploy. The new Vercel project has no GitHub connection (account
+# Always deploy. A git push does not deploy (hosting
 # move, 2026-09-02), so nothing else ships this build. deploy.ps1 also purges
 # the Cloudflare edge cache, without which the refresh stays invisible for up
 # to 7 days. -Quiet because this script sends the single run summary.
