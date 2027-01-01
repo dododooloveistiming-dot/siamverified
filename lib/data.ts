@@ -539,6 +539,12 @@ export function loadCommunity(niche: Niche): CommunityBundle | null {
   if (!fs.existsSync(p)) { communityCache.set(niche, null); return null; }
   try {
     const data = JSON.parse(fs.readFileSync(p, "utf-8")) as CommunityBundle;
+    for (const list of [data.top_reddit, data.top_pantip, data.top_naver]) {
+      for (const th of list ?? []) {
+        th.title = cleanMentionText(th.title);
+        if (th.snippet) th.snippet = cleanMentionText(th.snippet);
+      }
+    }
     communityCache.set(niche, data);
     return data;
   } catch {

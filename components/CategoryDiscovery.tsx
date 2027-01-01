@@ -66,9 +66,9 @@ export default function CategoryDiscovery({
       {featured.length >= 2 && (
         <section>
           <SectionHeader
-            kicker="EDITOR'S PICKS"
-            title={lang === "ko" ? "에디터 추천 베스트 3" : `Top ${nicheName(niche, lang)} picks`}
-            subtitle={lang === "ko" ? "6개 소스 종합 점수 기준" : "Highest-trust verified businesses across 6 sources"}
+            kicker="TOP SCORES"
+            title={lang === "ko" ? "점수 상위 3곳" : `Top ${nicheName(niche, lang)} picks`}
+            subtitle={lang === "ko" ? "공개 자료 점수가 높은 곳" : "Highest scores from public sources"}
           />
           <ul className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
             {featured.map((p, i) => (
