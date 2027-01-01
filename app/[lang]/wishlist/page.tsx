@@ -123,7 +123,7 @@ export default function WishlistPage() {
                     >
                       <div className="relative aspect-square w-28 shrink-0 overflow-hidden rounded-xl bg-ink-50 dark:bg-ink-800">
                         <SafeImg src={it.top_photo_url} alt={it.name} niche={it.niche as Niche} className="h-full w-full object-cover transition group-hover:scale-105" />
-                        <div className="absolute right-1 top-1 rounded-md bg-emerald-500 px-1.5 py-0.5 text-[10px] font-black text-white shadow" title={`Trust ${it.trust_score}/100`}>
+                        <div className="absolute right-1 top-1 rounded-md bg-emerald-500 px-1.5 py-0.5 text-xs font-black text-white shadow" title={`Trust ${it.trust_score}/100`}>
                           {it.trust_score}<span className="font-semibold opacity-80">/100</span>
                         </div>
                       </div>
@@ -146,7 +146,7 @@ export default function WishlistPage() {
                               : ""}
                           </div>
                         )}
-                        <div className="mt-2 text-[11px] muted">
+                        <div className="mt-2 text-xs muted">
                           Saved {new Date(it.addedAt).toLocaleDateString()}
                         </div>
                       </div>

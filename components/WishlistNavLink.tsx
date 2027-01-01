@@ -39,7 +39,7 @@ export default function WishlistNavLink({ lang, label }: { lang: Lang; label: st
     >
       <span aria-hidden>{count > 0 ? "❤️" : "🤍"}</span>
       {count > 0 && (
-        <span className="absolute -right-1 -top-1 min-w-[16px] rounded-full bg-rose-600 px-1 text-center text-[10px] font-black leading-4 text-white">
+        <span className="absolute -right-1 -top-1 min-w-[16px] rounded-full bg-rose-600 px-1 text-center text-xs font-black leading-4 text-white">
           {count}
         </span>
       )}

@@ -108,7 +108,7 @@ export default function CategoryDiscovery({
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-3 text-white">
                     <div className="text-lg font-black leading-tight">{c.city}</div>
-                    <div className="text-[11px] text-white/85">
+                    <div className="text-xs text-white/85">
                       {c.count} {lang === "ko" ? "곳" : "places"}
                     </div>
                   </div>
@@ -169,7 +169,7 @@ function SectionHeader({
 }) {
   return (
     <div>
-      <div className="text-[10px] font-black uppercase tracking-[0.15em] text-emerald-700 dark:text-emerald-400">
+      <div className="text-xs font-black uppercase tracking-[0.15em] text-emerald-700 dark:text-emerald-400">
         {kicker}
       </div>
       <h2 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">{title}</h2>
@@ -208,7 +208,7 @@ function FeaturedCard({
         </div>
         <div className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-lg bg-emerald-500 px-2 py-1 text-xs font-black text-white shadow-sm">
           {p.trust_score}
-          <span className="text-[9px] opacity-80">/100</span>
+          <span className="text-xs opacity-80">/100</span>
         </div>
         <div className="absolute right-3 bottom-3">
           <WishlistButton place={p} />
@@ -222,7 +222,7 @@ function FeaturedCard({
             <span className="font-black text-amber-600 dark:text-amber-400">
               ★ {p.rating.toFixed(1)}
               {p.review_count ? (
-                <span className="ml-1 text-[10px] font-normal muted">
+                <span className="ml-1 text-xs font-normal muted">
                   ({p.review_count.toLocaleString("en-US")})
                 </span>
               ) : null}
@@ -234,7 +234,7 @@ function FeaturedCard({
           if (!body) return null;
           const bodyIsThai = isThaiText(body);
           return (
-            <p className="mt-1 line-clamp-3 text-[12px] italic leading-relaxed text-ink-600 dark:text-ink-400">
+            <p className="mt-1 line-clamp-3 text-xs italic leading-relaxed text-ink-600 dark:text-ink-400">
               {bodyIsThai && lang !== "th" && <span className="not-italic">🇹🇭 </span>}
               &ldquo;{body}&rdquo;
             </p>
@@ -290,7 +290,7 @@ function ScrollRow({
                     loading="lazy"
                   />
                   {p.is_partner && (
-                    <span className="absolute right-2 top-2 rounded-full bg-violet-600 px-2 py-0.5 text-[10px] font-black text-white shadow">
+                    <span className="absolute right-2 top-2 rounded-full bg-violet-600 px-2 py-0.5 text-xs font-black text-white shadow">
                       ★ Partner
                     </span>
                   )}
@@ -307,7 +307,7 @@ function ScrollRow({
                       </span>
                     )}
                   </div>
-                  <div className="mt-1.5 flex items-center gap-2 text-[11px] muted">
+                  <div className="mt-1.5 flex items-center gap-2 text-xs muted">
                     {p.city && <span className="truncate">📍 {p.city}</span>}
                     {p.review_count ? (
                       <span className="shrink-0">{p.review_count.toLocaleString("en-US")} {lang === "ko" ? "리뷰" : "reviews"}</span>

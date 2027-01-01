@@ -20,7 +20,7 @@ export default function SiteFooter({ lang }: { lang: Lang }) {
               <div className="mt-1 leading-snug">
                 Yoga · spa · muay thai · diving · cooking · coworking · wellness directory.
               </div>
-              <div className="mt-1 text-[10px] uppercase tracking-wide opacity-60">You are here</div>
+              <div className="mt-1 text-xs uppercase tracking-wide opacity-60">You are here</div>
             </a>
             <a
               href="https://thailandgolfguide.com"

@@ -99,17 +99,17 @@ export default function PlaceMap({ places, lang, height = 480 }: Props) {
         {mapped.map((p) => (
           <Marker key={p.id} position={[p.lat!, p.lng!]} icon={icon as unknown as never}>
             <Popup>
-              <div className="min-w-[180px] text-[12px] leading-tight">
+              <div className="min-w-[180px] text-xs leading-tight">
                 <a href={`/${lang}/place/${p.slug}/`} className="font-bold text-emerald-700 hover:underline">
                   {p.name}
                 </a>
-                <div className="mt-1 text-[10px] text-gray-600">
+                <div className="mt-1 text-xs text-gray-600">
                   {p.rating != null && <>★ {p.rating.toFixed(1)} · </>}
                   {p.city && <>{p.city} · </>}
                   Trust {p.trust_score}/100
                 </div>
                 {p.price_min_thb > 0 && (
-                  <div className="mt-1 text-[11px] font-bold text-emerald-700">
+                  <div className="mt-1 text-xs font-bold text-emerald-700">
                     ฿{p.price_min_thb.toLocaleString("en-US")}
                     {p.price_max_thb > p.price_min_thb ? `–${p.price_max_thb.toLocaleString("en-US")}` : ""}
                   </div>

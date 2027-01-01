@@ -463,12 +463,12 @@ function FeaturedListCard({ p, lang, fallbackEmoji }: { p: PlaceCardData; lang: 
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink-50 dark:bg-ink-800 sm:aspect-auto">
         <SafeImg src={p.top_photo_url} alt={p.name} niche={p.niche} size="lg" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
-        <span className="absolute left-3 top-3 rounded-md bg-amber-400 px-2 py-1 text-[10px] font-black uppercase tracking-wider text-amber-950 shadow">
+        <span className="absolute left-3 top-3 rounded-md bg-amber-400 px-2 py-1 text-xs font-black uppercase tracking-wider text-amber-950 shadow">
           ★ Editor&apos;s pick
         </span>
         <span className={`absolute right-3 top-3 inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-black tabular-nums shadow ${tierClass}`}>
           {p.trust_score}
-          <span className="text-[9px] opacity-90">/100</span>
+          <span className="text-xs opacity-90">/100</span>
         </span>
         <div className="absolute right-3 bottom-3">
           <WishlistButton place={p} />
@@ -490,7 +490,7 @@ function FeaturedListCard({ p, lang, fallbackEmoji }: { p: PlaceCardData; lang: 
           lang={lang}
           className="line-clamp-3 text-xs italic leading-relaxed text-ink-600 dark:text-ink-400"
         />
-        <div className="mt-auto flex flex-wrap items-center gap-1.5 text-[10px]">
+        <div className="mt-auto flex flex-wrap items-center gap-1.5 text-xs">
           {p.is_beginner_friendly && (
             <span className="rounded-full bg-sky-100 px-2 py-0.5 font-medium text-sky-700 dark:bg-sky-900/40 dark:text-sky-300">🐣 Beginner</span>
           )}
@@ -525,10 +525,10 @@ function PlaceCard({ p, lang, fallbackEmoji, filterBeginner }: { p: PlaceCardDat
         <SafeImg src={p.top_photo_url} alt={p.name} niche={p.niche} size="lg" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" loading="lazy" />
         <div className={`absolute right-2 top-2 inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-black tabular-nums shadow-sm ${tierClass}`}>
           {p.trust_score}
-          <span className="text-[9px] font-semibold opacity-90">/100</span>
+          <span className="text-xs font-semibold opacity-90">/100</span>
         </div>
         {p.is_partner && (
-          <div className="absolute left-2 top-2 rounded-md bg-violet-600 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white">
+          <div className="absolute left-2 top-2 rounded-md bg-violet-600 px-1.5 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
             ★ Partner
           </div>
         )}
@@ -556,17 +556,17 @@ function PlaceCard({ p, lang, fallbackEmoji, filterBeginner }: { p: PlaceCardDat
               {p.price_max_thb > p.price_min_thb ? `–${p.price_max_thb.toLocaleString("en-US")}` : ""}
             </span>
           ) : (
-            <span className="shrink-0 text-[10px] muted italic">price on inquiry</span>
+            <span className="shrink-0 text-xs muted italic">price on inquiry</span>
           )}
         </div>
 
         <ReviewExcerpt
           text={p.top_review_text}
           lang={lang}
-          className="line-clamp-2 text-[11px] leading-snug muted italic"
+          className="line-clamp-2 text-xs leading-snug muted italic"
         />
 
-        <div className="mt-auto flex flex-wrap items-center gap-1.5 text-[10px]">
+        <div className="mt-auto flex flex-wrap items-center gap-1.5 text-xs">
           {p.is_very_active && (
             <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-bold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300" title="At least one review in the last 30 days">
               🟢 Active

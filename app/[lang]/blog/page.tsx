@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { loadBlogPosts, getPlaceBySlug } from "@/lib/data";
-import { SITE, SUPPORTED_LANGS, withXDefault } from "@/lib/i18n";
+import { SITE } from "@/lib/i18n";
 import type { Lang } from "@/lib/types";
 import { NICHE_META } from "@/lib/types";
 import type { Niche } from "@/lib/types";
@@ -11,7 +11,7 @@ import { genericOgImage } from "@/lib/og";
 export const dynamic = "force-static";
 
 export function generateStaticParams() {
-  return SUPPORTED_LANGS.map((lang) => ({ lang }));
+  return [{ lang: "ko" as Lang }];
 }
 
 export async function generateMetadata({
@@ -28,9 +28,6 @@ export async function generateMetadata({
     description,
     alternates: {
       canonical: url,
-      languages: withXDefault(Object.fromEntries(
-        SUPPORTED_LANGS.map((l) => [l, `${SITE.origin}/${l}/blog/`]),
-      )),
     },
     openGraph: { title, description, url, type: "website", images: genericOgImage(title, description, "📝") },
   };
@@ -87,7 +84,7 @@ export default function BlogIndex({ params }: { params: { lang: Lang } }) {
                             className="h-full w-full object-cover transition group-hover:scale-[1.03]"
                             loading="lazy"
                           />
-                          <div className="absolute left-2 top-2 rounded-md bg-white/95 px-2 py-0.5 text-[10px] font-black text-ink-900 backdrop-blur dark:bg-ink-900/95 dark:text-ink-50">
+                          <div className="absolute left-2 top-2 rounded-md bg-white/95 px-2 py-0.5 text-xs font-black text-ink-900 backdrop-blur dark:bg-ink-900/95 dark:text-ink-50">
                             {post.city_ko}
                           </div>
                         </div>
@@ -95,7 +92,7 @@ export default function BlogIndex({ params }: { params: { lang: Lang } }) {
                           <h3 className="line-clamp-2 text-sm font-bold leading-snug">
                             {post.title}
                           </h3>
-                          <div className="mt-1 text-[10px] muted">
+                          <div className="mt-1 text-xs muted">
                             {post.place_slugs.length}곳 추천
                           </div>
                         </div>

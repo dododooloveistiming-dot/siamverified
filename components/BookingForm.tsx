@@ -94,9 +94,9 @@ export default function BookingForm({
       <div className="flex items-center justify-between">
         <div>
           <div className="text-sm font-black">Direct booking request</div>
-          <div className="text-[11px] muted">Goes straight to {placeName} · No commission · No payment now</div>
+          <div className="text-xs muted">Goes straight to {placeName} · No commission · No payment now</div>
         </div>
-        <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-black text-white">
+        <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-black text-white">
           0% fee
         </span>
       </div>
@@ -104,7 +104,7 @@ export default function BookingForm({
       {/* Service select (only when owner has set up services) */}
       {services.length > 0 && (
         <label className="block">
-          <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide muted">
+          <span className="mb-1 block text-xs font-bold uppercase tracking-wide muted">
             Service
           </span>
           <select
@@ -127,7 +127,7 @@ export default function BookingForm({
 
       <div className="grid grid-cols-2 gap-2">
         <label className="block">
-          <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide muted">
+          <span className="mb-1 block text-xs font-bold uppercase tracking-wide muted">
             Date *
           </span>
           <input
@@ -138,7 +138,7 @@ export default function BookingForm({
           />
         </label>
         <label className="block">
-          <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide muted">
+          <span className="mb-1 block text-xs font-bold uppercase tracking-wide muted">
             Time
           </span>
           <input
@@ -207,7 +207,7 @@ export default function BookingForm({
           Cancel
         </button>
       </div>
-      <p className="text-[10px] text-ink-500">
+      <p className="text-xs text-ink-500">
         Your contact info is shared with {placeName} only. We don&apos;t take a commission, and we don&apos;t sell your data.
       </p>
     </form>

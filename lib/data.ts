@@ -151,11 +151,15 @@ export function loadPlaces(): PlacesBundle {
       place.photos_sample = place.photos_sample.filter((u) => !isTinyGooglePhoto(u));
     }
     // Google's `/gps-cs-s/` photo CDN URLs are session tokens that expire
-    // within weeks; the older `/p/` format is a stable, non-expiring URL.
+    // within weeks (60 of 60 sampled returned 403 on 2027-01-01), so they are
+    // dropped and the placeholder shows at once; the older `/p/` format is a stable, non-expiring URL.
     // Prefer a stable sample photo for the card thumbnail when one exists.
     if (place.top_photo_url && place.top_photo_url.includes("/gps-cs-s/")) {
       const stable = (place.photos_sample || []).find((u) => u.includes("/p/"));
-      if (stable) place.top_photo_url = stable;
+      place.top_photo_url = stable || "";
+    }
+    if (place.photos_sample?.length) {
+      place.photos_sample = place.photos_sample.filter((u) => !u.includes("/gps-cs-s/"));
     }
     if (place.top_photo_url && isTinyGooglePhoto(place.top_photo_url)) {
       const better = (place.photos_sample || []).find((u) => !isTinyGooglePhoto(u));

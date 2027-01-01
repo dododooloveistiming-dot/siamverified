@@ -55,7 +55,7 @@ export default function InquiryReplyForm({ inquiryId }: { inquiryId: string }) {
       >
         {sending ? "Sending…" : "Send reply →"}
       </button>
-      <p className="text-[11px] muted">
+      <p className="text-xs muted">
         Customer receives a real email from no-reply@verifiedthai.com. They can reply directly to your contact email.
       </p>
     </form>

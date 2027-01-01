@@ -8,14 +8,12 @@ type Theme = {
   // Decorative inline SVG layer — niche-distinctive shapes
   illustration: React.ReactNode;
   emoji: string;
-  label: string;
 };
 
 const THEMES: Record<Niche, Theme> = {
   "muay-thai": {
     bg: "bg-gradient-to-br from-rose-500 via-orange-500 to-amber-500",
     emoji: "🥊",
-    label: "Muay Thai",
     illustration: (
       <>
         <svg className="absolute inset-0 h-full w-full opacity-20" viewBox="0 0 200 200" preserveAspectRatio="none">
@@ -28,7 +26,6 @@ const THEMES: Record<Niche, Theme> = {
   "yoga-pilates": {
     bg: "bg-gradient-to-br from-violet-400 via-pink-400 to-fuchsia-500",
     emoji: "🧘",
-    label: "Yoga & Pilates",
     illustration: (
       <>
         <svg className="absolute inset-0 h-full w-full opacity-25" viewBox="0 0 200 200" preserveAspectRatio="none">
@@ -42,7 +39,6 @@ const THEMES: Record<Niche, Theme> = {
   wellness: {
     bg: "bg-gradient-to-br from-emerald-400 via-teal-400 to-cyan-500",
     emoji: "🌿",
-    label: "Wellness",
     illustration: (
       <>
         <svg className="absolute inset-0 h-full w-full opacity-30" viewBox="0 0 200 200" preserveAspectRatio="none">
@@ -55,7 +51,6 @@ const THEMES: Record<Niche, Theme> = {
   cooking: {
     bg: "bg-gradient-to-br from-amber-400 via-orange-400 to-red-400",
     emoji: "🍲",
-    label: "Cooking",
     illustration: (
       <>
         <svg className="absolute inset-0 h-full w-full opacity-25" viewBox="0 0 200 200" preserveAspectRatio="none">
@@ -69,7 +64,6 @@ const THEMES: Record<Niche, Theme> = {
   diving: {
     bg: "bg-gradient-to-br from-sky-500 via-cyan-500 to-blue-600",
     emoji: "🤿",
-    label: "Diving",
     illustration: (
       <>
         <svg className="absolute inset-0 h-full w-full opacity-30" viewBox="0 0 200 200" preserveAspectRatio="none">
@@ -89,7 +83,6 @@ const THEMES: Record<Niche, Theme> = {
   spa: {
     bg: "bg-gradient-to-br from-pink-400 via-rose-400 to-purple-500",
     emoji: "💆",
-    label: "Spa & Massage",
     illustration: (
       <>
         <svg className="absolute inset-0 h-full w-full opacity-25" viewBox="0 0 200 200" preserveAspectRatio="none">
@@ -107,7 +100,6 @@ const THEMES: Record<Niche, Theme> = {
   coworking: {
     bg: "bg-gradient-to-br from-slate-500 via-zinc-500 to-stone-600",
     emoji: "💻",
-    label: "Coworking",
     illustration: (
       <>
         <svg className="absolute inset-0 h-full w-full opacity-30" viewBox="0 0 200 200" preserveAspectRatio="none">
@@ -151,12 +143,6 @@ export default function PlacePlaceholder({
       <span className={`relative ${emojiSize} drop-shadow-lg`} aria-hidden="true">
         {theme.emoji}
       </span>
-      {/* Niche label at bottom */}
-      {size !== "sm" && (
-        <span className="absolute bottom-3 left-3 rounded-full bg-black/30 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide backdrop-blur-sm">
-          {theme.label}
-        </span>
-      )}
     </div>
   );
 }

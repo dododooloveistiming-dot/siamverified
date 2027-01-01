@@ -48,7 +48,7 @@ export default function KoreanProof({ naver, cafe }: { naver: PerPlaceNaverHit[]
         <span className="text-base">🇰🇷</span>
         <h2 className="text-base font-black">한국인 후기 {snippets.length}개</h2>
       </div>
-      <p className="mb-3 text-[11px] muted">구글·트립어드바이저엔 없는, 한국인이 직접 다녀와서 쓴 실후기예요.</p>
+      <p className="mb-3 text-xs muted">구글·트립어드바이저엔 없는, 한국인이 직접 다녀와서 쓴 실후기예요.</p>
       <div className="grid grid-cols-1 gap-2">
         {top.map((s, i) => <Card key={i} s={s} />)}
       </div>

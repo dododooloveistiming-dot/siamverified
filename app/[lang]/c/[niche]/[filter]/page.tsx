@@ -259,23 +259,23 @@ export default function FilteredNichePage({
                 >
                   <div className="relative aspect-square overflow-hidden bg-ink-50 dark:bg-ink-800">
                     <SafeImg src={p.top_photo_url} alt={p.name} niche={p.niche} loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" />
-                    <div className="absolute right-1.5 top-1.5 rounded-md bg-emerald-500 px-1.5 py-0.5 text-[10px] font-black text-white shadow" title={`Trust ${p.trust_score}/100`}>
+                    <div className="absolute right-1.5 top-1.5 rounded-md bg-emerald-500 px-1.5 py-0.5 text-xs font-black text-white shadow" title={`Trust ${p.trust_score}/100`}>
                       {p.trust_score}<span className="font-semibold opacity-80">/100</span>
                     </div>
                     {filter === "established" && p.founding_year && (
-                      <div className="absolute left-1.5 top-1.5 rounded-md bg-amber-500 px-1.5 py-0.5 text-[10px] font-black text-white shadow">
+                      <div className="absolute left-1.5 top-1.5 rounded-md bg-amber-500 px-1.5 py-0.5 text-xs font-black text-white shadow">
                         🏛 {p.founding_year}
                       </div>
                     )}
                     {filter === "active" && p.is_very_active && (
-                      <div className="absolute left-1.5 top-1.5 rounded-md bg-emerald-600 px-1.5 py-0.5 text-[10px] font-black text-white shadow">
+                      <div className="absolute left-1.5 top-1.5 rounded-md bg-emerald-600 px-1.5 py-0.5 text-xs font-black text-white shadow">
                         🟢 30d
                       </div>
                     )}
                   </div>
                   <div className="p-2.5">
                     <div className="line-clamp-2 text-xs font-bold leading-tight">{p.name}</div>
-                    <div className="mt-1 flex items-center justify-between text-[10px] muted">
+                    <div className="mt-1 flex items-center justify-between text-xs muted">
                       <span className="truncate">{p.city}</span>
                       {p.rating != null && (
                         <span className="shrink-0 font-semibold text-amber-600 dark:text-amber-400">

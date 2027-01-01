@@ -53,7 +53,7 @@ function HitCard({
           <div className={`font-mono text-3xl font-bold leading-none ${scoreTone(hit.trust)}`}>
             {hit.trust}
           </div>
-          <div className="mt-1 text-[10px] font-semibold uppercase tracking-wide muted">trust</div>
+          <div className="mt-1 text-xs font-semibold uppercase tracking-wide muted">trust</div>
         </div>
         <div className="min-w-0 flex-1">
           <div className="truncate font-bold">{hit.name}</div>

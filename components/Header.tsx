@@ -76,7 +76,7 @@ function NavDropdown({
         aria-haspopup="true"
         aria-expanded={open}
       >
-        {icon && <>{icon} </>}{label} <span className="text-[8px]">▼</span>
+        {icon && <>{icon} </>}{label} <span className="text-xs">▼</span>
       </button>
       <div
         className={`absolute left-0 top-full ${width} overflow-hidden rounded-xl border border-ink-100 bg-white shadow-xl dark:border-ink-800 dark:bg-ink-900 ${
@@ -162,7 +162,7 @@ export default function Header({
 
           {/* Cities dropdown — promoted to primary nav because /city hub pages are high-AEO landing pages */}
           <NavDropdown label="Cities" icon="🏙️">
-            <div className="border-b border-ink-100 bg-ink-50/50 px-3 py-2 text-[10px] font-black uppercase tracking-wider text-ink-500 dark:border-ink-800 dark:bg-ink-950/40 dark:text-ink-400">
+            <div className="border-b border-ink-100 bg-ink-50/50 px-3 py-2 text-xs font-black uppercase tracking-wider text-ink-500 dark:border-ink-800 dark:bg-ink-950/40 dark:text-ink-400">
               Cities
             </div>
             <div className="p-1.5">
@@ -181,7 +181,7 @@ export default function Header({
 
           {/* Guides dropdown — surface wiki content (currently 252 city×niche pages buried) */}
           <NavDropdown label="Guides" icon="📖" width="w-[260px]">
-            <div className="border-b border-ink-100 bg-ink-50/50 px-3 py-2 text-[10px] font-black uppercase tracking-wider text-ink-500 dark:border-ink-800 dark:bg-ink-950/40 dark:text-ink-400">
+            <div className="border-b border-ink-100 bg-ink-50/50 px-3 py-2 text-xs font-black uppercase tracking-wider text-ink-500 dark:border-ink-800 dark:bg-ink-950/40 dark:text-ink-400">
               Popular guides
             </div>
             <div className="p-1.5">
@@ -202,7 +202,7 @@ export default function Header({
                 </Link>
               ))}
             </div>
-            <div className="border-t border-ink-100 bg-ink-50/50 px-3 py-2 text-[10px] font-black uppercase tracking-wider text-ink-500 dark:border-ink-800 dark:bg-ink-950/40 dark:text-ink-400">
+            <div className="border-t border-ink-100 bg-ink-50/50 px-3 py-2 text-xs font-black uppercase tracking-wider text-ink-500 dark:border-ink-800 dark:bg-ink-950/40 dark:text-ink-400">
               Reference
             </div>
             <div className="p-1.5">
@@ -225,7 +225,7 @@ export default function Header({
 
           {/* More — leftover niches + blog */}
           <NavDropdown label="More" width="w-[260px]">
-            <div className="border-b border-ink-100 bg-ink-50/50 px-3 py-2 text-[10px] font-black uppercase tracking-wider text-ink-500 dark:border-ink-800 dark:bg-ink-950/40 dark:text-ink-400">
+            <div className="border-b border-ink-100 bg-ink-50/50 px-3 py-2 text-xs font-black uppercase tracking-wider text-ink-500 dark:border-ink-800 dark:bg-ink-950/40 dark:text-ink-400">
               More categories
             </div>
             <div className="p-1.5">
@@ -248,17 +248,17 @@ export default function Header({
                 </Link>
               ))}
             </div>
-            <div className="border-t border-ink-100 bg-ink-50/50 px-3 py-2 text-[10px] font-black uppercase tracking-wider text-ink-500 dark:border-ink-800 dark:bg-ink-950/40 dark:text-ink-400">
+            <div className="border-t border-ink-100 bg-ink-50/50 px-3 py-2 text-xs font-black uppercase tracking-wider text-ink-500 dark:border-ink-800 dark:bg-ink-950/40 dark:text-ink-400">
               Explore
             </div>
             <div className="p-1.5">
-              <Link
+              {lang === "ko" && (<Link
                 href={`/${lang}/blog/`}
                 className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-bold text-emerald-700 transition hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-950/40"
               >
                 <span className="text-base">✍️</span>
                 <span>Korean Travel Blog</span>
-              </Link>
+              </Link>)}
               {OWNER_BACKEND && (<Link
                 href="/for-business"
                 className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/40"
@@ -327,7 +327,7 @@ export default function Header({
             aria-label="Mobile navigation"
           >
             {/* Cities first — most useful nav for tourists */}
-            <div className="px-4 pb-1 pt-4 text-[10px] font-black uppercase tracking-wider muted">
+            <div className="px-4 pb-1 pt-4 text-xs font-black uppercase tracking-wider muted">
               🏙️ Cities
             </div>
             <ul className="grid grid-cols-2 gap-2 px-4 pb-3">
@@ -345,7 +345,7 @@ export default function Header({
               ))}
             </ul>
 
-            <div className="border-t border-ink-100 px-4 pb-1 pt-3 text-[10px] font-black uppercase tracking-wider muted dark:border-ink-800">
+            <div className="border-t border-ink-100 px-4 pb-1 pt-3 text-xs font-black uppercase tracking-wider muted dark:border-ink-800">
               🏷️ Categories
             </div>
             <ul className="grid grid-cols-2 gap-2 px-4 pb-3">
@@ -363,7 +363,7 @@ export default function Header({
               ))}
             </ul>
 
-            <div className="border-t border-ink-100 px-4 pb-2 pt-3 text-[10px] font-black uppercase tracking-wider muted dark:border-ink-800">
+            <div className="border-t border-ink-100 px-4 pb-2 pt-3 text-xs font-black uppercase tracking-wider muted dark:border-ink-800">
               📖 Wiki / Reference
             </div>
             <div className="px-4 pb-3">
@@ -391,14 +391,14 @@ export default function Header({
                 <span>⚖️ Compare cities</span>
                 <span className="text-ink-400">→</span>
               </Link>
-              <Link
+              {lang === "ko" && (<Link
                 href={`/${lang}/blog/`}
                 onClick={() => setOpen(false)}
                 className="mb-1.5 flex items-center justify-between rounded-xl border border-ink-100 bg-white px-3 py-3 text-sm font-bold dark:border-ink-800 dark:bg-ink-900"
               >
                 <span>✍️ Korean Travel Blog</span>
                 <span className="text-ink-400">→</span>
-              </Link>
+              </Link>)}
             </div>
 
             <div className="border-t border-ink-100 px-4 py-3 dark:border-ink-800">

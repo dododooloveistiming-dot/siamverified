@@ -143,7 +143,7 @@ export default function InquiryForm({
           Cancel
         </button>
       </div>
-      <p className="text-[10px] text-ink-500">
+      <p className="text-xs text-ink-500">
         Your contact info is shared with {placeName} only. We don&apos;t sell data.
       </p>
     </form>

@@ -369,7 +369,7 @@ function CityOverviewCard({ city, stats, lang }: { city: CityDef; stats: CitySta
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
     <div>
-      <dt className="text-[10px] uppercase tracking-wide muted">{label}</dt>
+      <dt className="text-xs uppercase tracking-wide muted">{label}</dt>
       <dd className="text-base font-bold tabular-nums">{value}</dd>
     </div>
   );
@@ -387,7 +387,7 @@ function PlaceMiniRow({ place, lang }: { place: Place; lang: Lang }) {
         </div>
         <div className="min-w-0 flex-1">
           <div className="truncate text-sm font-bold">{place.name}</div>
-          <div className="text-[11px] muted">{nicheName(place.niche, lang)} · {t("trust_score", lang)} {place.trust_score}</div>
+          <div className="text-xs muted">{nicheName(place.niche, lang)} · {t("trust_score", lang)} {place.trust_score}</div>
         </div>
       </Link>
     </li>

@@ -178,7 +178,7 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
 
           {/* BROWSE ALL — filterable grid */}
           <section className="mt-16 border-t border-ink-100 pt-10 dark:border-ink-800">
-            <div className="text-[10px] font-black uppercase tracking-[0.15em] text-emerald-700 dark:text-emerald-400">
+            <div className="text-xs font-black uppercase tracking-[0.15em] text-emerald-700 dark:text-emerald-400">
               BROWSE ALL
             </div>
             <h2 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">
@@ -283,7 +283,7 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
 
       {aeoFaqs.length > 0 && (
         <section className="mt-16 border-t border-ink-100 pt-10 dark:border-ink-800">
-          <div className="text-[10px] font-black uppercase tracking-[0.15em] text-emerald-700 dark:text-emerald-400">
+          <div className="text-xs font-black uppercase tracking-[0.15em] text-emerald-700 dark:text-emerald-400">
             QUESTIONS
           </div>
           <h2 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">

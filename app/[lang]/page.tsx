@@ -162,7 +162,7 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
 
         {/* Hero photo credit — bottom right */}
         {heroPlace && (
-          <div className="absolute bottom-3 right-3 rounded-md bg-black/40 px-2 py-1 text-[10px] text-white/80 backdrop-blur-sm">
+          <div className="absolute bottom-3 right-3 rounded-md bg-black/40 px-2 py-1 text-xs text-white/80 backdrop-blur-sm">
             📷 {heroPlace.name} · {heroPlace.city}
           </div>
         )}
@@ -177,7 +177,7 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
             <BannerStat value={activeCount.toLocaleString("en-US")} label={t("hp_stat_active90", lang)} />
             <BannerStat value={koCount.toLocaleString("en-US")} label={`🇰🇷 ${t("filter_korean_friendly", lang)}`} />
           </div>
-          <div className="mt-4 text-center text-[11px] muted">
+          <div className="mt-4 text-center text-xs muted">
             6 cross-source verification · No paid placement ·{" "}
             <Link href={`/${lang}/trust/`} className="text-emerald-700 hover:underline dark:text-emerald-400">
               See how trust is calculated →
@@ -200,7 +200,7 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
                     {MONTH_NAME} · {season.headline[lang] ?? season.headline.en}
                   </h2>
                 </div>
-                <span className="rounded-full bg-amber-200/60 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">
+                <span className="rounded-full bg-amber-200/60 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">
                   {t("hp_this_month", lang)}
                 </span>
               </div>
@@ -318,7 +318,7 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
               >
                 <span className="text-3xl">{opt.emoji}</span>
                 <span className="text-sm font-black leading-tight">{title}</span>
-                <span className="text-[11px] muted">{sub}</span>
+                <span className="text-xs muted">{sub}</span>
               </Link>
             );
           })}
@@ -368,7 +368,7 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
 
                 {/* Korea-popular signal (ko only) */}
                 {lang === "ko" && isKoreanPopular(n) && (
-                  <div className="absolute left-3 top-3 rounded-full bg-rose-600 px-2.5 py-1 text-[10px] font-black text-white shadow-md">
+                  <div className="absolute left-3 top-3 rounded-full bg-rose-600 px-2.5 py-1 text-xs font-black text-white shadow-md">
                     🇰🇷 인기
                   </div>
                 )}
@@ -379,14 +379,14 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
                   <h3 className="mt-1 text-2xl font-black tracking-tight">{nicheName(n, lang)}</h3>
                   <p className="mt-1 line-clamp-2 text-sm text-white/85">{nicheTagline(n, lang)}</p>
                   {topThree.length > 0 && (
-                    <div className="mt-3 flex items-center gap-1 text-[11px] text-white/75">
+                    <div className="mt-3 flex items-center gap-1 text-xs text-white/75">
                       <span>★</span>
                       <span className="truncate">{topThree[0].name}</span>
                       {topThree[1] && <span className="ml-1">+ {topThree.length - 1} more</span>}
                     </div>
                   )}
                   {!isReady && (
-                    <div className="mt-2 text-[10px] uppercase tracking-wide text-white/70">
+                    <div className="mt-2 text-xs uppercase tracking-wide text-white/70">
                       {t("coming_soon", lang)}
                     </div>
                   )}
@@ -455,7 +455,7 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
               <div className="text-3xl">{c.emoji}</div>
               <div>
                 <div className="text-sm font-bold">{c.label}</div>
-                <div className="text-[10px] muted sm:hidden">{t("hp_view_hub", lang)}</div>
+                <div className="text-xs muted sm:hidden">{t("hp_view_hub", lang)}</div>
               </div>
             </Link>
           ))}
@@ -605,7 +605,7 @@ function BannerStat({ value, label }: { value: string; label: string }) {
   return (
     <div>
       <div className="text-2xl font-black tabular-nums sm:text-3xl">{value}</div>
-      <div className="text-[11px] uppercase tracking-wide muted">{label}</div>
+      <div className="text-xs uppercase tracking-wide muted">{label}</div>
     </div>
   );
 }
@@ -635,7 +635,7 @@ function PlaceCardMini({ place, lang }: { place: Place; lang: Lang }) {
           className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.05]"
           loading="lazy"
         />
-        <div className="absolute right-1.5 top-1.5 rounded-md bg-emerald-500 px-1.5 py-0.5 text-[10px] font-black text-white shadow" title={`Trust ${place.trust_score}/100`}>
+        <div className="absolute right-1.5 top-1.5 rounded-md bg-emerald-500 px-1.5 py-0.5 text-xs font-black text-white shadow" title={`Trust ${place.trust_score}/100`}>
           {place.trust_score}<span className="font-semibold opacity-80">/100</span>
         </div>
         <div className="absolute left-1.5 bottom-1.5">
@@ -644,7 +644,7 @@ function PlaceCardMini({ place, lang }: { place: Place; lang: Lang }) {
       </div>
       <div className="p-2.5">
         <div className="line-clamp-2 text-xs font-bold leading-tight">{place.name}</div>
-        <div className="mt-1 flex items-center justify-between text-[10px] muted">
+        <div className="mt-1 flex items-center justify-between text-xs muted">
           <span className="truncate">{place.city}</span>
           {place.rating != null && (
             <span className="shrink-0 font-semibold text-amber-600 dark:text-amber-400">

@@ -230,7 +230,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                   className="inline-flex items-center gap-1 rounded-full bg-emerald-500 px-2.5 py-0.5 font-bold text-white transition hover:bg-emerald-600"
                 >
                   <span>Trust {place.trust_score}/100</span>
-                  <span className="text-[9px] opacity-80">ⓘ</span>
+                  <span className="text-xs opacity-80">ⓘ</span>
                 </Link>
               );
             })()}
@@ -512,7 +512,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
               return (
                 <blockquote className="rounded-2xl border-l-4 border-emerald-400 bg-emerald-50/50 p-4 text-sm leading-relaxed dark:bg-emerald-950/20">
                   {featured.isThai && (
-                    <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+                    <div className="mb-1.5 text-xs font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
                       🇹🇭 {t("review_orig_thai", lang)}
                     </div>
                   )}
@@ -551,17 +551,17 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                   <span className="text-base">💎</span>
                   <h2 className="text-base font-black">{tf("book_direct_title", lang, { name: place.name })}</h2>
                 </div>
-                <p className="mt-0.5 text-[11px] muted">
+                <p className="mt-0.5 text-xs muted">
                   {t("book_direct_sub", lang)}
                 </p>
               </div>
               <div className="flex flex-col items-end gap-1">
-                <span className="rounded-full bg-emerald-600 px-2 py-1 text-[10px] font-black uppercase tracking-wider text-white shadow">
+                <span className="rounded-full bg-emerald-600 px-2 py-1 text-xs font-black uppercase tracking-wider text-white shadow">
                   {t("fee_0", lang)}
                 </span>
                 {replyStats && (
                   <span
-                    className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
+                    className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
                     title={`Average reply time across ${replyStats.sampleSize} inquiries`}
                   >
                     ⏱ {tf("reply_in", lang, { t: replyStats.avgHours < 1 ? `${Math.round(replyStats.avgHours * 60)}min` : `${replyStats.avgHours}h` })}
@@ -570,7 +570,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
               </div>
             </div>
 
-            <div className="mb-3 rounded-lg border border-emerald-200/70 bg-white/70 p-2.5 text-[11px] dark:border-emerald-800/70 dark:bg-ink-900/40">
+            <div className="mb-3 rounded-lg border border-emerald-200/70 bg-white/70 p-2.5 text-xs dark:border-emerald-800/70 dark:bg-ink-900/40">
               <div className="font-black text-emerald-700 dark:text-emerald-400">💎 Direct (this form)</div>
               <ul className="mt-1 space-y-0.5 text-ink-700 dark:text-ink-300">
                 <li>✓ 0% platform fee</li>
@@ -620,7 +620,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                       <p className="mt-0.5 text-xs muted">{s.description}</p>
                     )}
                     {s.duration_min && (
-                      <span className="mt-0.5 inline-block text-[10px] muted">{s.duration_min} min</span>
+                      <span className="mt-0.5 inline-block text-xs muted">{s.duration_min} min</span>
                     )}
                   </div>
                   {s.price_thb !== undefined && (
@@ -684,7 +684,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
 <section className="mt-8 rounded-2xl border-2 border-emerald-300 bg-emerald-50/30 p-4 dark:border-emerald-700 dark:bg-emerald-950/20">
           <div className="mb-3 flex items-baseline justify-between">
             <h2 className="text-base font-black">📩 {t("send_inquiry_title", lang)}</h2>
-            <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white">
+            <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-bold text-white">
               0% commission
             </span>
           </div>
@@ -812,7 +812,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                 <span>▶</span> {tf("sec_videos_about", lang, { name: place.name })}
                 <span className="text-xs font-normal muted">({mentions.youtube.length})</span>
                 {featuredIsKo && (
-                  <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">
+                  <span className="rounded-full bg-rose-100 px-2 py-0.5 text-xs font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">
                     🇰🇷 Korean review
                   </span>
                 )}
@@ -825,7 +825,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
               />
               <div className="mt-1.5 px-1 text-xs">
                 <div className="line-clamp-2 font-semibold leading-snug">{featured.title}</div>
-                <div className="mt-0.5 text-[10px] muted">{featured.channel_title}</div>
+                <div className="mt-0.5 text-xs muted">{featured.channel_title}</div>
               </div>
               {rest.length > 0 && (
                 <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -868,7 +868,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                       className="rounded-lg object-cover"
                     />
                     {v.duration && (
-                      <span className="absolute bottom-1 right-1 rounded bg-black/80 px-1 text-[10px] font-bold text-white">
+                      <span className="absolute bottom-1 right-1 rounded bg-black/80 px-1 text-xs font-bold text-white">
                         {v.duration}
                       </span>
                     )}
@@ -1000,13 +1000,13 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                 >
                   <div className="relative aspect-square bg-ink-50 dark:bg-ink-800">
                     <SafeImg src={p.top_photo_url} alt={p.name} niche={p.niche} className="h-full w-full object-cover transition group-hover:scale-[1.04]" loading="lazy" />
-                    <div className="absolute right-1.5 top-1.5 rounded-md bg-emerald-500 px-1.5 py-0.5 text-[10px] font-black text-white" title={`Trust ${p.trust_score}/100`}>
+                    <div className="absolute right-1.5 top-1.5 rounded-md bg-emerald-500 px-1.5 py-0.5 text-xs font-black text-white" title={`Trust ${p.trust_score}/100`}>
                       {p.trust_score}<span className="font-semibold opacity-80">/100</span>
                     </div>
                   </div>
                   <div className="p-2.5">
                     <div className="line-clamp-2 text-xs font-bold leading-tight">{p.name}</div>
-                    <div className="mt-1 text-[10px] muted">{p.city}</div>
+                    <div className="mt-1 text-xs muted">{p.city}</div>
                   </div>
                 </Link>
               ))}

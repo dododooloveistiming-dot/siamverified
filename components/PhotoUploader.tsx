@@ -98,7 +98,7 @@ export default function PhotoUploader({
           </div>
         )}
       </div>
-      <p className="mt-2 text-[10px] muted">
+      <p className="mt-2 text-xs muted">
         Max 5MB per photo. JPG / PNG / WebP. Shown to all visitors immediately.
       </p>
     </div>

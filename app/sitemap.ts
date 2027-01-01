@@ -224,7 +224,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // post body is Korean-only regardless of `lang` (no translation
     // pipeline), so only the /ko/ URL is real — other locales canonicalize
     // to it and are noindexed (see blog/[slug]/page.tsx generateMetadata).
-    out.push({ url: `${origin}/${lang}/blog/`, lastModified: now, priority: 0.75, changeFrequency: "weekly" });
+    if (lang === "ko") out.push({ url: `${origin}/ko/blog/`, lastModified: now, priority: 0.75, changeFrequency: "weekly" });
   }
   for (const post of loadBlogPosts()) {
     out.push({

@@ -244,7 +244,7 @@ export default function GuidePage({
                   <div>
                     <div className="flex flex-wrap items-baseline gap-x-2">
                       <h3 className="text-base font-bold sm:text-lg">{p.name}</h3>
-                      <span className="rounded bg-emerald-500 px-1.5 py-0.5 text-[10px] font-black text-white" title={`Trust ${p.trust_score}/100`}>
+                      <span className="rounded bg-emerald-500 px-1.5 py-0.5 text-xs font-black text-white" title={`Trust ${p.trust_score}/100`}>
                         {p.trust_score}<span className="font-semibold opacity-80">/100</span>
                       </span>
                     </div>
@@ -410,9 +410,9 @@ function SummaryCard({
 }) {
   return (
     <div className="rounded-xl border border-ink-100 bg-white p-3 dark:border-ink-800 dark:bg-ink-900">
-      <div className="text-[10px] font-semibold uppercase tracking-wide muted">{label}</div>
+      <div className="text-xs font-semibold uppercase tracking-wide muted">{label}</div>
       <div className="mt-1 text-xl font-black tabular-nums">{value}</div>
-      {sub && <div className="mt-0.5 text-[10px] muted">{sub}</div>}
+      {sub && <div className="mt-0.5 text-xs muted">{sub}</div>}
     </div>
   );
 }

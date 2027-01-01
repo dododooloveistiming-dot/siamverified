@@ -97,14 +97,14 @@ export default function RecentlyViewed({
                 fallbackClassName="h-full w-full bg-gradient-to-br from-emerald-200 to-amber-200 dark:from-emerald-900/40 dark:to-amber-900/30"
               />
               {typeof p.trust === "number" && (
-                <div className="absolute right-1.5 top-1.5 rounded-md bg-emerald-500 px-1.5 py-0.5 text-[10px] font-black text-white shadow">
+                <div className="absolute right-1.5 top-1.5 rounded-md bg-emerald-500 px-1.5 py-0.5 text-xs font-black text-white shadow">
                   {p.trust}
                 </div>
               )}
             </div>
             <div className="p-2.5">
               <div className="line-clamp-2 text-xs font-bold leading-tight">{p.name}</div>
-              {p.city && <div className="mt-1 text-[10px] muted">{p.city}</div>}
+              {p.city && <div className="mt-1 text-xs muted">{p.city}</div>}
             </div>
           </Link>
         ))}

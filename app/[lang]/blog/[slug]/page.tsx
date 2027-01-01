@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadBlogPosts, getBlogPostBySlug, getPlaceBySlug } from "@/lib/data";
-import { SITE, SUPPORTED_LANGS } from "@/lib/i18n";
+import { SITE } from "@/lib/i18n";
 import type { Lang } from "@/lib/types";
 import { NICHE_META, nicheName } from "@/lib/types";
 import SafeImg from "@/components/SafeImg";
@@ -13,13 +13,8 @@ export const dynamic = "force-static";
 
 export function generateStaticParams() {
   const posts = loadBlogPosts();
-  const params: Array<{ lang: Lang; slug: string }> = [];
-  for (const lang of SUPPORTED_LANGS) {
-    for (const post of posts) {
-      params.push({ lang, slug: post.slug });
-    }
-  }
-  return params;
+  // Posts exist only in Korean; public/_redirects sends other locales here.
+  return posts.map((post) => ({ lang: "ko" as Lang, slug: post.slug }));
 }
 
 export async function generateMetadata({

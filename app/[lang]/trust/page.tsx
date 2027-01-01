@@ -125,7 +125,7 @@ export default function TrustPage({ params }: { params: { lang: Lang } }) {
               ].map((s) => (
                 <div key={s.label} className="rounded-xl border border-ink-100 bg-white p-4 dark:border-ink-800 dark:bg-ink-900">
                   <div className="text-2xl font-black tabular-nums">{s.v}</div>
-                  <div className="mt-0.5 text-[11px] muted">{s.label}</div>
+                  <div className="mt-0.5 text-xs muted">{s.label}</div>
                 </div>
               ))}
             </dl>

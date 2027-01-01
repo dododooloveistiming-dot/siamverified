@@ -409,16 +409,16 @@ export default function BestPage({ params }: { params: { lang: Lang; slug: strin
                 >
                   <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-lg bg-ink-50 dark:bg-ink-800">
                     <SafeImg src={p.top_photo_url} alt={p.name} niche={p.niche} size="sm" loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" />
-                    <div className="absolute right-1 top-1 rounded-md bg-emerald-500 px-1.5 py-0.5 text-[10px] font-black text-white shadow" title={`Trust ${p.trust_score}/100`}>
+                    <div className="absolute right-1 top-1 rounded-md bg-emerald-500 px-1.5 py-0.5 text-xs font-black text-white shadow" title={`Trust ${p.trust_score}/100`}>
                       {p.trust_score}<span className="font-semibold opacity-80">/100</span>
                     </div>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                    <div className="text-xs font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">
                       #{i + 1}
                     </div>
                     <div className="mt-0.5 line-clamp-2 text-sm font-bold leading-tight">{p.name}</div>
-                    <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10px]">
+                    <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
                       {p.founding_year && (
                         <span className="rounded-full bg-amber-100 px-2 py-0.5 font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-300">
                           🏛 {p.founding_year}

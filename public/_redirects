@@ -1,0 +1,10 @@
+/en/blog/* /ko/blog/:splat 301
+/th/blog/* /ko/blog/:splat 301
+/zh/blog/* /ko/blog/:splat 301
+/ja/blog/* /ko/blog/:splat 301
+/ar/blog/* /ko/blog/:splat 301
+/id/blog/* /ko/blog/:splat 301
+/vi/blog/* /ko/blog/:splat 301
+/for-business/* /en/about/ 302
+/dashboard/* /en/about/ 302
+/auth/* /en/about/ 302

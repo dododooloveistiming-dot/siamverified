@@ -75,7 +75,7 @@ export default function YouTubeFacade({
       {/* Title overlay (bottom) */}
       <div className="absolute bottom-0 left-0 right-0 p-3 text-left">
         <div className="line-clamp-2 text-xs font-bold leading-snug text-white">{title}</div>
-        {channel && <div className="mt-0.5 text-[10px] text-white/80">{channel}</div>}
+        {channel && <div className="mt-0.5 text-xs text-white/80">{channel}</div>}
       </div>
     </button>
   );

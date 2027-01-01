@@ -6,7 +6,7 @@
   --bg: 247 248 250;
   --bg-elev: 255 255 255;
   --fg: 10 11 14;
-  --muted: 125 132 147;
+  --muted: 92 99 114;
   --border: 214 217 224;
   --accent: 14 165 233;
 }
@@ -20,6 +20,10 @@ html.dark {
 }
 
 html { scroll-behavior: smooth; }
+/* iOS zooms the page when a focused field is under 16px */
+@media (max-width: 767px) {
+  input, select, textarea { font-size: 16px !important; }
+}
 body {
   background: rgb(var(--bg));
   color: rgb(var(--fg));
