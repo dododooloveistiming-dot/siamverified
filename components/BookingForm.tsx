@@ -117,7 +117,7 @@ export default function BookingForm({
             {services.map((s, i) => (
               <option key={i} value={s.name}>
                 {s.name}
-                {s.price_thb != null ? ` · ฿${s.price_thb.toLocaleString()}` : ""}
+                {s.price_thb != null ? ` · ฿${s.price_thb.toLocaleString("en-US")}` : ""}
                 {s.duration_min ? ` · ${s.duration_min}min` : ""}
               </option>
             ))}

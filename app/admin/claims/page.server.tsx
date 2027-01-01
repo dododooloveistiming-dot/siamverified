@@ -112,7 +112,7 @@ export default async function AdminClaimsPage({
                             <span>{place.city}</span> · <span>{place.niche}</span> ·{" "}
                           </>
                         )}
-                        <span>Claimed {c.claimedAt.toLocaleString()}</span>
+                        <span>Claimed {c.claimedAt.toLocaleString("en-US")}</span>
                       </div>
                       <div className="mt-1 text-xs">
                         <span className="font-semibold">By:</span> {userName || userEmail || c.userId}

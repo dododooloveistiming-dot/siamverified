@@ -109,7 +109,7 @@ export default function CollectionPage({ params }: { params: { lang: Lang; colle
         <span aria-hidden>{c.emoji}</span> {tf("coll_h1", lang, { name })}
       </h1>
       <p className="mt-3 max-w-2xl text-base muted">
-        {tf("coll_sub", lang, { count: count.toLocaleString(), sources: TRUST_SOURCES.length })}
+        {tf("coll_sub", lang, { count: count.toLocaleString("en-US"), sources: TRUST_SOURCES.length })}
       </p>
 
       <Link

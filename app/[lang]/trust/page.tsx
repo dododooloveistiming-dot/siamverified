@@ -81,9 +81,9 @@ export default function TrustPage({ params }: { params: { lang: Lang } }) {
   // FAQ for the page — localized; live stats injected via tf placeholders.
   const faqs: Array<{ q: string; a: string }> = [
     { q: t("tr_q1", lang), a: t("tr_a1", lang) },
-    { q: t("tr_q2", lang), a: tf("tr_a2", lang, { total: total.toLocaleString(), wayback: withWayback.toLocaleString(), vet: veteran.toLocaleString() }) },
-    { q: t("tr_q3", lang), a: tf("tr_a3", lang, { act90: activeRecent.toLocaleString(), act30: veryActive.toLocaleString() }) },
-    { q: t("tr_q4", lang), a: tf("tr_a4", lang, { email: withEmailInfra.toLocaleString(), total: total.toLocaleString() }) },
+    { q: t("tr_q2", lang), a: tf("tr_a2", lang, { total: total.toLocaleString("en-US"), wayback: withWayback.toLocaleString("en-US"), vet: veteran.toLocaleString("en-US") }) },
+    { q: t("tr_q3", lang), a: tf("tr_a3", lang, { act90: activeRecent.toLocaleString("en-US"), act30: veryActive.toLocaleString("en-US") }) },
+    { q: t("tr_q4", lang), a: tf("tr_a4", lang, { email: withEmailInfra.toLocaleString("en-US"), total: total.toLocaleString("en-US") }) },
     { q: t("tr_q5", lang), a: t("tr_a5", lang) },
     { q: t("tr_q6", lang), a: t("tr_a6", lang) },
     { q: t("tr_q7", lang), a: t("tr_a7", lang) },
@@ -116,12 +116,12 @@ export default function TrustPage({ params }: { params: { lang: Lang } }) {
             <p className="mt-1 text-sm muted">{t("tr_coverage_sub", lang)}</p>
             <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {[
-                { label: t("tr_stat_venues", lang), v: total.toLocaleString() },
-                { label: t("tr_stat_estab", lang), v: established.toLocaleString() },
-                { label: t("tr_stat_vet", lang), v: veteran.toLocaleString() },
-                { label: t("tr_stat_act90", lang), v: activeRecent.toLocaleString() },
-                { label: t("tr_stat_act30", lang), v: veryActive.toLocaleString() },
-                { label: t("tr_stat_email", lang), v: withEmailInfra.toLocaleString() },
+                { label: t("tr_stat_venues", lang), v: total.toLocaleString("en-US") },
+                { label: t("tr_stat_estab", lang), v: established.toLocaleString("en-US") },
+                { label: t("tr_stat_vet", lang), v: veteran.toLocaleString("en-US") },
+                { label: t("tr_stat_act90", lang), v: activeRecent.toLocaleString("en-US") },
+                { label: t("tr_stat_act30", lang), v: veryActive.toLocaleString("en-US") },
+                { label: t("tr_stat_email", lang), v: withEmailInfra.toLocaleString("en-US") },
               ].map((s) => (
                 <div key={s.label} className="rounded-xl border border-ink-100 bg-white p-4 dark:border-ink-800 dark:bg-ink-900">
                   <div className="text-2xl font-black tabular-nums">{s.v}</div>

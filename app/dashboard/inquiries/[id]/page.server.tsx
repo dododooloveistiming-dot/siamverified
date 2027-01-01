@@ -69,7 +69,7 @@ export default async function InquiryThreadPage({
           <Link href={`/en/place/${q.placeId}/`} target="_blank" className="hover:underline">
             {place?.name ?? q.placeId}
           </Link>
-          {" "}· received {q.createdAt.toLocaleString()}
+          {" "}· received {q.createdAt.toLocaleString("en-US")}
         </p>
       </header>
 
@@ -87,7 +87,7 @@ export default async function InquiryThreadPage({
             </a>
             {q.customerPhone && <span className="ml-1">· {q.customerPhone}</span>}
           </div>
-          <span>{q.createdAt.toLocaleString()}</span>
+          <span>{q.createdAt.toLocaleString("en-US")}</span>
         </div>
         {(q.preferredDate || q.partySize) && (
           <div className="mt-2 text-xs muted">
@@ -105,7 +105,7 @@ export default async function InquiryThreadPage({
       {q.replyMessage && (
         <section className="mt-4 rounded-2xl border-l-4 border-emerald-500 bg-emerald-50/60 p-4 dark:bg-emerald-950/30">
           <div className="text-xs muted">
-            Your reply · {q.repliedAt?.toLocaleString()}
+            Your reply · {q.repliedAt?.toLocaleString("en-US")}
           </div>
           <p className="mt-2 whitespace-pre-wrap text-sm">{q.replyMessage}</p>
         </section>

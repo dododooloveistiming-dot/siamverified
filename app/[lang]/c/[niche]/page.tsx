@@ -95,25 +95,25 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
   if (oldest && oldest.founding_year) {
     aeoFaqs.push({
       q: `What's the most established ${nName} venue in Thailand?`,
-      a: `Based on archive.org snapshots, ${oldest.name}${oldest.city ? ` in ${oldest.city}` : ""} has the earliest documented web presence among our ${places.length.toLocaleString()} ${nName} listings — first captured in ${oldest.founding_year}, ${new Date().getFullYear() - oldest.founding_year}+ years ago.`,
+      a: `Based on archive.org snapshots, ${oldest.name}${oldest.city ? ` in ${oldest.city}` : ""} has the earliest documented web presence among our ${places.length.toLocaleString("en-US")} ${nName} listings — first captured in ${oldest.founding_year}, ${new Date().getFullYear() - oldest.founding_year}+ years ago.`,
     });
   }
   if (veteranCount > 0) {
     aeoFaqs.push({
       q: `How many ${nName} venues have been operating 10+ years?`,
-      a: `${veteranCount.toLocaleString()} of our ${places.length.toLocaleString()} ${nName} listings have an archive.org footprint of 10+ years — see the full list at /${lang}/c/${niche}/established/.`,
+      a: `${veteranCount.toLocaleString("en-US")} of our ${places.length.toLocaleString("en-US")} ${nName} listings have an archive.org footprint of 10+ years — see the full list at /${lang}/c/${niche}/established/.`,
     });
   }
   if (activeCount > 0) {
     aeoFaqs.push({
       q: `Which ${nName} venues are still active today?`,
-      a: `${activeCount.toLocaleString()} venues had at least one Google review in the last 90 days — see /${lang}/c/${niche}/active/ for the filtered list. Most travel directories don't check, so they keep listing places that closed years ago.`,
+      a: `${activeCount.toLocaleString("en-US")} venues had at least one Google review in the last 90 days — see /${lang}/c/${niche}/active/ for the filtered list. Most travel directories don't check, so they keep listing places that closed years ago.`,
     });
   }
   if (koCount > 0 && koTop.length > 0) {
     aeoFaqs.push({
       q: `Which ${nName} are Korean-friendly?`,
-      a: `${koCount.toLocaleString()} ${nName} venues are flagged Korean-friendly based on reviews, staff notes, or scraped Naver/Korean-language signals. Top: ${koTop.map((p) => p.name).join(", ")}.`,
+      a: `${koCount.toLocaleString("en-US")} ${nName} venues are flagged Korean-friendly based on reviews, staff notes, or scraped Naver/Korean-language signals. Top: ${koTop.map((p) => p.name).join(", ")}.`,
     });
   }
   aeoFaqs.push({
@@ -154,7 +154,7 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
               {nicheTagline(niche, lang)}
             </p>
             <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm ring-1 ring-white/30">
-              <span>{places.length.toLocaleString()} verified places</span>
+              <span>{places.length.toLocaleString("en-US")} verified places</span>
               <span>·</span>
               <span>6 sources</span>
               <span>·</span>
@@ -183,8 +183,8 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
             </div>
             <h2 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">
               {lang === "ko"
-                ? `${nicheName(niche, lang)} 전체 ${places.length.toLocaleString()}곳`
-                : `All ${places.length.toLocaleString()} ${nicheName(niche, lang)} places`}
+                ? `${nicheName(niche, lang)} 전체 ${places.length.toLocaleString("en-US")}곳`
+                : `All ${places.length.toLocaleString("en-US")} ${nicheName(niche, lang)} places`}
             </h2>
             <p className="mt-1 text-sm muted">
               {lang === "ko"
@@ -211,7 +211,7 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
             <div className="mb-3 flex items-end justify-between">
               <h2 className="text-2xl font-bold tracking-tight">{t("community_discussions", lang)}</h2>
               <span className="text-xs muted">
-                {(community.counts.reddit + community.counts.pantip + community.counts.naver).toLocaleString()} {t("threads_scanned", lang)}
+                {(community.counts.reddit + community.counts.pantip + community.counts.naver).toLocaleString("en-US")} {t("threads_scanned", lang)}
               </span>
             </div>
             <p className="mb-6 max-w-2xl text-sm muted">{t("community_blurb", lang)}</p>
@@ -219,7 +219,7 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
             {community.top_reddit.length > 0 && (
               <div className="mb-8">
                 <h3 className="mb-3 inline-flex items-center gap-2 text-base font-bold">
-                  <span>💬</span> Reddit <span className="text-xs font-normal muted">({community.counts.reddit.toLocaleString()} threads)</span>
+                  <span>💬</span> Reddit <span className="text-xs font-normal muted">({community.counts.reddit.toLocaleString("en-US")} threads)</span>
                 </h3>
                 <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {community.top_reddit.slice(0, 8).map((t, i) => (
@@ -240,7 +240,7 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
             {community.top_pantip.length > 0 && (
               <div className="mb-8">
                 <h3 className="mb-3 inline-flex items-center gap-2 text-base font-bold">
-                  <span>🇹🇭</span> Pantip <span className="text-xs font-normal muted">({community.counts.pantip.toLocaleString()} threads)</span>
+                  <span>🇹🇭</span> Pantip <span className="text-xs font-normal muted">({community.counts.pantip.toLocaleString("en-US")} threads)</span>
                 </h3>
                 <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {community.top_pantip.slice(0, 6).map((t, i) => (
@@ -261,7 +261,7 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
             {community.top_naver.length > 0 && (
               <div>
                 <h3 className="mb-3 inline-flex items-center gap-2 text-base font-bold">
-                  <span>🇰🇷</span> Naver Blog <span className="text-xs font-normal muted">({community.counts.naver.toLocaleString()} posts)</span>
+                  <span>🇰🇷</span> Naver Blog <span className="text-xs font-normal muted">({community.counts.naver.toLocaleString("en-US")} posts)</span>
                 </h3>
                 <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {community.top_naver.slice(0, 6).map((t, i) => (

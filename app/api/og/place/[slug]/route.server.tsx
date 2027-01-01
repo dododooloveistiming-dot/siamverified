@@ -120,7 +120,7 @@ export async function GET(
                 ★ {place.rating.toFixed(1)}
                 {place.review_count ? (
                   <span style={{ fontWeight: 600, opacity: 0.7, fontSize: 22, display: "flex" }}>
-                    ({place.review_count.toLocaleString()})
+                    ({place.review_count.toLocaleString("en-US")})
                   </span>
                 ) : null}
               </div>

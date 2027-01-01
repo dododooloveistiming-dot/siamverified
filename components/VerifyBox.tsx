@@ -65,7 +65,7 @@ function HitCard({
           </div>
           <div className="text-sm muted">
             {hit.rating
-              ? fill(s.googleLine, { rating: hit.rating, n: hit.reviewCount.toLocaleString() })
+              ? fill(s.googleLine, { rating: hit.rating, n: hit.reviewCount.toLocaleString("en-US") })
               : s.noRating}
           </div>
           {badges(hit, s).length > 0 && (

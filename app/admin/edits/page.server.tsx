@@ -116,8 +116,8 @@ export default async function AdminEditsPage({
                         </span>
                       </div>
                       <div className="mt-0.5 text-xs muted">
-                        Submitted {e.submittedAt.toLocaleString()}
-                        {e.appliedAt && ` · Applied ${e.appliedAt.toLocaleString()}`}
+                        Submitted {e.submittedAt.toLocaleString("en-US")}
+                        {e.appliedAt && ` · Applied ${e.appliedAt.toLocaleString("en-US")}`}
                       </div>
                       <div className="mt-1 text-xs">
                         <span className="font-semibold">By:</span> {userName || userEmail || e.userId}

@@ -71,7 +71,7 @@ export default async function AdminHomePage() {
                 <div className="min-w-0">
                   <div className="truncate font-semibold">{c.placeId}</div>
                   <div className="text-xs muted">
-                    {c.claimedAt.toLocaleString()}
+                    {c.claimedAt.toLocaleString("en-US")}
                   </div>
                 </div>
                 <span

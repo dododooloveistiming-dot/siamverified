@@ -145,10 +145,10 @@ export default function CityHubPage({
       ? [{
           q: tf("cf_estab_q", lang, { city: C }),
           a: tf("cf_estab_a", lang, {
-            n: establishedCount.toLocaleString(),
-            total: cityPlaces.length.toLocaleString(),
+            n: establishedCount.toLocaleString("en-US"),
+            total: cityPlaces.length.toLocaleString("en-US"),
             city: C,
-            vet: veteranCount > 0 ? tf("cf_estab_vet", lang, { n: veteranCount.toLocaleString() }) : "",
+            vet: veteranCount > 0 ? tf("cf_estab_vet", lang, { n: veteranCount.toLocaleString("en-US") }) : "",
           }),
         }]
       : []),
@@ -168,10 +168,10 @@ export default function CityHubPage({
       ? [{
           q: tf("cf_active_q", lang, { city: C }),
           a: tf("cf_active_a", lang, {
-            n: activeCount.toLocaleString(),
-            total: cityPlaces.length.toLocaleString(),
+            n: activeCount.toLocaleString("en-US"),
+            total: cityPlaces.length.toLocaleString("en-US"),
             city: C,
-            recent: veryActiveCount > 0 ? tf("cf_active_recent", lang, { n: veryActiveCount.toLocaleString() }) : "",
+            recent: veryActiveCount > 0 ? tf("cf_active_recent", lang, { n: veryActiveCount.toLocaleString("en-US") }) : "",
           }),
         }]
       : []),

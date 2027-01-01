@@ -110,8 +110,8 @@ export default function PlaceMap({ places, lang, height = 480 }: Props) {
                 </div>
                 {p.price_min_thb > 0 && (
                   <div className="mt-1 text-[11px] font-bold text-emerald-700">
-                    ฿{p.price_min_thb.toLocaleString()}
-                    {p.price_max_thb > p.price_min_thb ? `–${p.price_max_thb.toLocaleString()}` : ""}
+                    ฿{p.price_min_thb.toLocaleString("en-US")}
+                    {p.price_max_thb > p.price_min_thb ? `–${p.price_max_thb.toLocaleString("en-US")}` : ""}
                   </div>
                 )}
               </div>

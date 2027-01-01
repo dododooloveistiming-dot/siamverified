@@ -66,12 +66,12 @@ export async function generateMetadata({ params }: { params: { lang: Lang; slug:
     description: (() => {
       const parts: string[] = [];
       parts.push(`${cat} in ${place.city}, Thailand`);
-      if (place.rating && place.review_count) parts.push(`★ ${place.rating.toFixed(1)} · ${place.review_count.toLocaleString()} reviews`);
+      if (place.rating && place.review_count) parts.push(`★ ${place.rating.toFixed(1)} · ${place.review_count.toLocaleString("en-US")} reviews`);
       if (place.trust_score) parts.push(`Trust ${place.trust_score}/100`);
       if (place.is_beginner_friendly) parts.push("Beginner-friendly");
       const signals = getPlaceSignals(place.id);
       if (signals.govCert?.type === "sha") parts.push("SHA Certified");
-      if (place.price_min_thb > 0) parts.push(`from ฿${place.price_min_thb.toLocaleString()}`);
+      if (place.price_min_thb > 0) parts.push(`from ฿${place.price_min_thb.toLocaleString("en-US")}`);
       return parts.join(" · ") + ". " + t("sources_pitch", params.lang) + ".";
     })(),
     robots: isIndexablePlace(place)
@@ -201,7 +201,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
               <span className="font-semibold text-ink-900 dark:text-ink-100">
                 ★ {place.rating.toFixed(1)}
                 <span className="ml-1 font-normal muted">(Google)</span>
-                {place.review_count ? <span className="ml-1 underline-offset-2 hover:underline">({place.review_count.toLocaleString()} reviews)</span> : null}
+                {place.review_count ? <span className="ml-1 underline-offset-2 hover:underline">({place.review_count.toLocaleString("en-US")} reviews)</span> : null}
               </span>
             )}
             {place.rating != null && <span className="opacity-40">·</span>}
@@ -276,8 +276,8 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
             )}
             {place.price_band !== "unknown" && place.price_min_thb > 0 && (
               <span className="rounded-full bg-ink-100 px-2.5 py-0.5 font-semibold text-ink-900 dark:bg-ink-800 dark:text-ink-100">
-                ฿{place.price_min_thb.toLocaleString()}
-                {place.price_max_thb > place.price_min_thb ? `–${place.price_max_thb.toLocaleString()}` : ""}
+                ฿{place.price_min_thb.toLocaleString("en-US")}
+                {place.price_max_thb > place.price_min_thb ? `–${place.price_max_thb.toLocaleString("en-US")}` : ""}
                 {place.price_unit && place.price_unit !== "unknown" && (
                   <span className="ml-1 opacity-75">/ {place.price_unit}</span>
                 )}
@@ -375,7 +375,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                   target="_blank"
                   rel="noopener nofollow"
                   className="inline-flex items-center gap-1 rounded-full bg-pink-50 px-2.5 py-1 font-medium text-pink-800 transition hover:bg-pink-100 dark:bg-pink-950/30 dark:text-pink-300"
-                  title={`@${signals.instagram.handle} · ${signals.instagram.followers.toLocaleString()} Instagram followers`}
+                  title={`@${signals.instagram.handle} · ${signals.instagram.followers.toLocaleString("en-US")} Instagram followers`}
                 >
                   <span>📸</span>
                   <span>{formatSubs(signals.instagram.followers)} on Instagram</span>
@@ -462,7 +462,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                       {place.rating >= 4.7 ? t("rate_exceptional", lang) : place.rating >= 4.3 ? t("rate_excellent", lang) : place.rating >= 3.8 ? t("rate_verygood", lang) : t("rate_good", lang)}
                     </div>
                     <div className="text-xs muted">
-                      {(place.review_count ?? 0).toLocaleString()} Google reviews
+                      {(place.review_count ?? 0).toLocaleString("en-US")} Google reviews
                     </div>
                   </div>
                 </div>
@@ -500,7 +500,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                 })()}
                 {place.reviews_sample && place.reviews_sample.length > 0 && !place.reviews_sample.some((r) => (r.rating ?? 0) > 0) && (
                   <div className="text-xs muted">
-                    {(place.review_count ?? 0).toLocaleString()} reviews aggregated from Google Maps. Per-review breakdown coming soon.
+                    {(place.review_count ?? 0).toLocaleString("en-US")} reviews aggregated from Google Maps. Per-review breakdown coming soon.
                   </div>
                 )}
               </div>
@@ -625,7 +625,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                   </div>
                   {s.price_thb !== undefined && (
                     <div className="shrink-0 text-base font-black tabular-nums text-emerald-700 dark:text-emerald-400">
-                      ฿{s.price_thb.toLocaleString()}
+                      ฿{s.price_thb.toLocaleString("en-US")}
                     </div>
                   )}
                 </li>

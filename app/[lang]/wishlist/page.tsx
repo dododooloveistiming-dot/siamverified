@@ -140,9 +140,9 @@ export default function WishlistPage() {
                         </div>
                         {it.price_min_thb && it.price_min_thb > 0 && (
                           <div className="mt-2 text-sm font-black tabular-nums text-emerald-700 dark:text-emerald-400">
-                            ฿{it.price_min_thb.toLocaleString()}
+                            ฿{it.price_min_thb.toLocaleString("en-US")}
                             {it.price_max_thb && it.price_max_thb > it.price_min_thb
-                              ? `–${it.price_max_thb.toLocaleString()}`
+                              ? `–${it.price_max_thb.toLocaleString("en-US")}`
                               : ""}
                           </div>
                         )}
@@ -199,7 +199,7 @@ function WishlistCompareTable({ items, lang }: { items: WishlistItem[]; lang: st
               <td className="px-4 py-3 muted">{it.city || "—"}</td>
               <td className={`px-4 py-3 tabular-nums ${it.price_min_thb === minPrice && minPrice > 0 ? "font-black text-emerald-700 dark:text-emerald-400" : ""}`}>
                 {it.price_min_thb && it.price_min_thb > 0
-                  ? `฿${it.price_min_thb.toLocaleString()}${it.price_max_thb && it.price_max_thb > it.price_min_thb ? `–${it.price_max_thb.toLocaleString()}` : ""}`
+                  ? `฿${it.price_min_thb.toLocaleString("en-US")}${it.price_max_thb && it.price_max_thb > it.price_min_thb ? `–${it.price_max_thb.toLocaleString("en-US")}` : ""}`
                   : "—"}
               </td>
             </tr>

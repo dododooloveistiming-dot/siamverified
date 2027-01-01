@@ -438,7 +438,7 @@ export default async function ForBusinessLanding() {
         <div className="mt-6 space-y-3">
           <Faq q="Do you really take 0% commission?" a="Yes. We make money from optional Pro subscriptions ($19/mo) and affiliate links to Klook for places that opt in. Direct bookings via our platform pay nothing — the customer pays you at the venue at your full retail price." />
           <Faq q="How do I prove I own the business?" a="When you claim a listing, we ask for an email matching your business domain or a photo/document showing your name on the business. Most claims approved within 24 hours." />
-          <Faq q="What if my business isn't listed yet?" a={`Email hello@verifiedthai.com with your business name, city, and category. We add it free — we&apos;re actively expanding past ${placeCount.toLocaleString()} listings.`} />
+          <Faq q="What if my business isn't listed yet?" a={`Email hello@verifiedthai.com with your business name, city, and category. We add it free — we&apos;re actively expanding past ${placeCount.toLocaleString("en-US")} listings.`} />
           <Faq q="Can I get listings removed?" a="Yes. Email us with proof of ownership and we&apos;ll delist within 48 hours. We respect business owner control over their data." />
           <Faq q="Why should I use this instead of Google Business?" a="Use both — Verified Thai is an additional funnel, not a replacement. Most of our visitors are international travelers (Korean, Japanese, Chinese) actively planning a Thailand trip — high-intent traffic Google often doesn&apos;t send you." />
           <Faq q="What if a customer no-shows on a direct booking?" a="You're not on the hook for any platform fee. They just don't show up. Most owners ask for a small deposit (฿200-500) via PromptPay/LINE Pay when confirming the booking — we recommend it for high-demand slots." />
@@ -508,17 +508,17 @@ function ComparisonCard({
       <div className="mt-4 space-y-1 text-sm">
         <div className="flex justify-between">
           <span className="muted">Customer pays</span>
-          <span className="font-mono">฿{full.toLocaleString()}</span>
+          <span className="font-mono">฿{full.toLocaleString("en-US")}</span>
         </div>
         <div className="flex justify-between">
           <span className="muted">You receive</span>
-          <span className={`font-black tabular-nums ${accentMap[tone]}`}>฿{youGet.toLocaleString()}</span>
+          <span className={`font-black tabular-nums ${accentMap[tone]}`}>฿{youGet.toLocaleString("en-US")}</span>
         </div>
         {full > youGet && (
           <div className="flex justify-between border-t border-current/10 pt-1">
             <span className="muted">You lose</span>
             <span className="font-mono text-rose-600 dark:text-rose-400">
-              −฿{(full - youGet).toLocaleString()}
+              −฿{(full - youGet).toLocaleString("en-US")}
             </span>
           </div>
         )}

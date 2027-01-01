@@ -191,7 +191,7 @@ export default async function DashboardPage() {
         />
         <BigStat
           label="Views"
-          value={totalViews14d.toLocaleString()}
+          value={totalViews14d.toLocaleString("en-US")}
           sub="last 14 days"
         />
         <Stat label="Listings claimed" value={claims.length} sub={`${approvedPlaceIds.length} approved`} />
@@ -210,7 +210,7 @@ export default async function DashboardPage() {
         <section className="mt-6 rounded-2xl border border-ink-100 bg-white p-4 dark:border-ink-800 dark:bg-ink-900">
           <div className="mb-3 flex items-baseline justify-between">
             <h2 className="text-sm font-bold">Listing views — last 14 days</h2>
-            <span className="text-xs muted">{totalViews14d.toLocaleString()} total</span>
+            <span className="text-xs muted">{totalViews14d.toLocaleString("en-US")} total</span>
           </div>
           <div className="flex h-24 items-end gap-1">
             {chartDays.map((d) => {

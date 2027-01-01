@@ -46,8 +46,8 @@ export function buildPlaceFaqs(place: Place, lang: Lang): PlaceFaq[] {
   // literally rendering "per unknown".
   if (place.price_min_thb > 0) {
     const price =
-      `฿${place.price_min_thb.toLocaleString()}` +
-      (place.price_max_thb > place.price_min_thb ? `–฿${place.price_max_thb.toLocaleString()}` : "");
+      `฿${place.price_min_thb.toLocaleString("en-US")}` +
+      (place.price_max_thb > place.price_min_thb ? `–฿${place.price_max_thb.toLocaleString("en-US")}` : "");
     const hasUnit = !!place.price_unit && place.price_unit !== "unknown";
     faqs.push({
       q: t("pf_cost_q", lang),
@@ -64,7 +64,7 @@ export function buildPlaceFaqs(place: Place, lang: Lang): PlaceFaq[] {
       a:
         tf("pf_pop_a", lang, {
           name,
-          count: place.review_count.toLocaleString(),
+          count: place.review_count.toLocaleString("en-US"),
           rating: place.rating.toFixed(1),
         }) + (place.is_partner ? t("pf_pop_partner", lang) : ""),
     });

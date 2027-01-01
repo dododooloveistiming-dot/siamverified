@@ -110,7 +110,7 @@ export default function GuidePage({
     ...(priceLo
       ? [{
           q: tf("gf_price_q", lang, { niche: N, city: C }),
-          a: tf("gf_price_a", lang, { lo: priceLo.toLocaleString(), hi: (priceHi ?? priceLo).toLocaleString() }),
+          a: tf("gf_price_a", lang, { lo: priceLo.toLocaleString("en-US"), hi: (priceHi ?? priceLo).toLocaleString("en-US") }),
         }]
       : []),
     ...(koFriendlyCount > 0
@@ -201,8 +201,8 @@ export default function GuidePage({
             />
             <SummaryCard
               label={t("g_card_price", lang)}
-              value={priceLo ? `฿${priceLo.toLocaleString()}+` : "—"}
-              sub={priceHi && priceLo ? tf("g_to_price", lang, { n: priceHi.toLocaleString() }) : ""}
+              value={priceLo ? `฿${priceLo.toLocaleString("en-US")}+` : "—"}
+              sub={priceHi && priceLo ? tf("g_to_price", lang, { n: priceHi.toLocaleString("en-US") }) : ""}
             />
           </dl>
         </section>
@@ -252,13 +252,13 @@ export default function GuidePage({
                       {p.rating != null && (
                         <span className="font-semibold text-amber-600 dark:text-amber-400">
                           ★ {p.rating.toFixed(1)}
-                          {p.review_count ? ` (${p.review_count.toLocaleString()})` : ""}
+                          {p.review_count ? ` (${p.review_count.toLocaleString("en-US")})` : ""}
                         </span>
                       )}
                       {p.price_min_thb > 0 && (
                         <span>
-                          ฿{p.price_min_thb.toLocaleString()}
-                          {p.price_max_thb > p.price_min_thb ? `–${p.price_max_thb.toLocaleString()}` : ""}
+                          ฿{p.price_min_thb.toLocaleString("en-US")}
+                          {p.price_max_thb > p.price_min_thb ? `–${p.price_max_thb.toLocaleString("en-US")}` : ""}
                         </span>
                       )}
                       {p.languages.ko && <span>🇰🇷</span>}

@@ -223,7 +223,7 @@ function FeaturedCard({
               ★ {p.rating.toFixed(1)}
               {p.review_count ? (
                 <span className="ml-1 text-[10px] font-normal muted">
-                  ({p.review_count.toLocaleString()})
+                  ({p.review_count.toLocaleString("en-US")})
                 </span>
               ) : null}
             </span>
@@ -310,7 +310,7 @@ function ScrollRow({
                   <div className="mt-1.5 flex items-center gap-2 text-[11px] muted">
                     {p.city && <span className="truncate">📍 {p.city}</span>}
                     {p.review_count ? (
-                      <span className="shrink-0">{p.review_count.toLocaleString()} {lang === "ko" ? "리뷰" : "reviews"}</span>
+                      <span className="shrink-0">{p.review_count.toLocaleString("en-US")} {lang === "ko" ? "리뷰" : "reviews"}</span>
                     ) : null}
                   </div>
                 </div>

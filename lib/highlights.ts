@@ -24,7 +24,7 @@ export function placeHighlights(place: Place, lang: Lang, signals: PlaceSignals)
   });
 
   if (place.rating != null) {
-    const rev = place.review_count ? ` (${fmt("hl_reviews", lang, { n: place.review_count.toLocaleString() })})` : "";
+    const rev = place.review_count ? ` (${fmt("hl_reviews", lang, { n: place.review_count.toLocaleString("en-US") })})` : "";
     out.push({ icon: "⭐", label: `${place.rating.toFixed(1)}${rev}`, tone: "good" });
   }
 
@@ -50,7 +50,7 @@ export function placeHighlights(place: Place, lang: Lang, signals: PlaceSignals)
   }
 
   if (place.price_min_thb > 0) {
-    out.push({ icon: "💲", label: fmt("hl_price_from", lang, { n: place.price_min_thb.toLocaleString() }), tone: "accent" });
+    out.push({ icon: "💲", label: fmt("hl_price_from", lang, { n: place.price_min_thb.toLocaleString("en-US") }), tone: "accent" });
   } else {
     out.push({ icon: "💲", label: t("hl_price_on_inquiry", lang), tone: "default" });
   }

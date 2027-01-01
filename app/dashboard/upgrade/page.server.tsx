@@ -65,7 +65,7 @@ export default async function UpgradePage() {
             <span className="text-3xl font-black">${PRO_PRICE_USD}</span>
             <span className="text-sm muted">/ month</span>
           </div>
-          <div className="mt-0.5 text-xs muted">~฿{PRO_PRICE_THB.toLocaleString()} · cancel anytime</div>
+          <div className="mt-0.5 text-xs muted">~฿{PRO_PRICE_THB.toLocaleString("en-US")} · cancel anytime</div>
           <ul className="mt-5 space-y-2 text-sm">
             <Row included>Everything in Free</Row>
             <Row included pro>

@@ -115,7 +115,7 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
         <div className="relative mx-auto max-w-5xl px-4 py-20 sm:py-28">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm ring-1 ring-white/30">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
-            {bundle.total.toLocaleString()} verified places · 6 sources · No paid promotion
+            {bundle.total.toLocaleString("en-US")} verified places · 6 sources · No paid promotion
           </div>
           <h1 className="mt-5 max-w-3xl text-4xl font-black tracking-tight text-white sm:text-6xl md:text-7xl">
             {t("hero_title", lang)}
@@ -172,10 +172,10 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
       <section className="bg-white py-7 dark:bg-ink-950">
         <div className="mx-auto max-w-5xl px-4">
           <div className="grid grid-cols-2 gap-4 text-center sm:grid-cols-4">
-            <BannerStat value={bundle.total.toLocaleString()} label={t("g_card_verified", lang)} />
-            <BannerStat value={establishedCount.toLocaleString()} label={t("filter_established", lang)} />
-            <BannerStat value={activeCount.toLocaleString()} label={t("hp_stat_active90", lang)} />
-            <BannerStat value={koCount.toLocaleString()} label={`🇰🇷 ${t("filter_korean_friendly", lang)}`} />
+            <BannerStat value={bundle.total.toLocaleString("en-US")} label={t("g_card_verified", lang)} />
+            <BannerStat value={establishedCount.toLocaleString("en-US")} label={t("filter_established", lang)} />
+            <BannerStat value={activeCount.toLocaleString("en-US")} label={t("hp_stat_active90", lang)} />
+            <BannerStat value={koCount.toLocaleString("en-US")} label={`🇰🇷 ${t("filter_korean_friendly", lang)}`} />
           </div>
           <div className="mt-4 text-center text-[11px] muted">
             6 cross-source verification · No paid placement ·{" "}
@@ -363,7 +363,7 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
 
                 {/* Count chip */}
                 <div className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-black tabular-nums shadow-md dark:bg-ink-900/95">
-                  {count.toLocaleString()}
+                  {count.toLocaleString("en-US")}
                 </div>
 
                 {/* Korea-popular signal (ko only) */}

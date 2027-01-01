@@ -357,7 +357,7 @@ export default function CategoryClient({
 
       <div className="mt-4 flex items-baseline justify-between text-xs muted">
         <span aria-live="polite">
-          {pending ? "…" : filtered.length.toLocaleString()} / {total.toLocaleString()} {strings.placesCount}
+          {pending ? "…" : filtered.length.toLocaleString("en-US")} / {total.toLocaleString("en-US")} {strings.placesCount}
         </span>
         {(query || city || priceBand || koOnly || beginnerOnly || open24Only || establishedOnly || activeOnly) && (
           <button
@@ -403,7 +403,7 @@ export default function CategoryClient({
                 onClick={() => { loadAll(); setVisibleCount((v) => v + PAGE_SIZE); }}
                 className="rounded-xl border border-ink-200 bg-white px-6 py-2.5 text-sm font-bold transition hover:border-emerald-400 hover:text-emerald-700 dark:border-ink-700 dark:bg-ink-900 dark:hover:text-emerald-400"
               >
-                {strings.loadMore} ({Math.max((awaitingAll ? total : filtered.length) - visibleCount, 0).toLocaleString()})
+                {strings.loadMore} ({Math.max((awaitingAll ? total : filtered.length) - visibleCount, 0).toLocaleString("en-US")})
               </button>
             </div>
           )}
@@ -481,7 +481,7 @@ function FeaturedListCard({ p, lang, fallbackEmoji }: { p: PlaceCardData; lang: 
           {p.rating != null && (
             <span className="shrink-0 font-bold text-amber-600 dark:text-amber-400">
               ★ {p.rating.toFixed(1)}
-              {p.review_count ? <span className="ml-1 font-normal muted">({p.review_count.toLocaleString()})</span> : null}
+              {p.review_count ? <span className="ml-1 font-normal muted">({p.review_count.toLocaleString("en-US")})</span> : null}
             </span>
           )}
         </div>
@@ -546,14 +546,14 @@ function PlaceCard({ p, lang, fallbackEmoji, filterBeginner }: { p: PlaceCardDat
             {p.rating != null && (
               <span className="shrink-0 font-semibold text-amber-600 dark:text-amber-400">
                 ★ {p.rating.toFixed(1)}
-                {p.review_count ? <span className="ml-0.5 font-normal muted">({p.review_count.toLocaleString()})</span> : null}
+                {p.review_count ? <span className="ml-0.5 font-normal muted">({p.review_count.toLocaleString("en-US")})</span> : null}
               </span>
             )}
           </div>
           {p.price_min_thb > 0 ? (
             <span className="shrink-0 font-black tabular-nums text-emerald-700 dark:text-emerald-400">
-              ฿{p.price_min_thb.toLocaleString()}
-              {p.price_max_thb > p.price_min_thb ? `–${p.price_max_thb.toLocaleString()}` : ""}
+              ฿{p.price_min_thb.toLocaleString("en-US")}
+              {p.price_max_thb > p.price_min_thb ? `–${p.price_max_thb.toLocaleString("en-US")}` : ""}
             </span>
           ) : (
             <span className="shrink-0 text-[10px] muted italic">price on inquiry</span>

@@ -65,7 +65,7 @@ function Row({ e, lang, tone }: { e: SocialEntry; lang: Lang; tone: "thin" | "ok
           <span className="block truncate text-xs muted">
             {p.city ? `${p.city} · ` : ""}
             {nicheName(p.niche, lang)} · {tf("soc_sources_short", lang, { n: e.sources })}
-            {p.review_count ? ` · ${p.review_count.toLocaleString()} reviews` : ""}
+            {p.review_count ? ` · ${p.review_count.toLocaleString("en-US")} reviews` : ""}
           </span>
         </span>
         <span className="shrink-0 text-xs muted" aria-hidden>
@@ -85,7 +85,7 @@ export default function SocialPage({ params }: { params: { lang: Lang } }) {
   return (
     <main className="mx-auto max-w-4xl px-4 py-10">
       <h1 className="text-3xl font-black tracking-tight sm:text-4xl">{t("soc_h1", lang)}</h1>
-      <p className="mt-3 text-base muted">{tf("soc_sub", lang, { total: total.toLocaleString() })}</p>
+      <p className="mt-3 text-base muted">{tf("soc_sub", lang, { total: total.toLocaleString("en-US") })}</p>
 
       <Link
         href={`/${lang}/verify/`}
