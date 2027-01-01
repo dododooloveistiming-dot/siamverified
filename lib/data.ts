@@ -237,6 +237,7 @@ export function loadPlaces(): PlacesBundle {
   }
   // Websites arrive from the sidecar above, so this check comes after it.
   bundle.places = bundle.places.filter((p) => !isExcludedListing(p.name, p.website));
+  bundle.total = bundle.places.length;
   // The scrape filed about 100 venues under two categories. Both pages stay;
   // the fuller one is the main listing.
   const byMapsId = new Map<string, Place[]>();

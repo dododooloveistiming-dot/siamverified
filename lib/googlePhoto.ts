@@ -10,7 +10,7 @@ const GOOGLE_PHOTO_SUFFIX = /=w\d+-h\d+[a-z0-9-]*$/i;
 export function resizeGooglePhoto(url: string | undefined | null, width: number): string | undefined {
   if (!url) return url ?? undefined;
   if (!GOOGLE_PHOTO_SUFFIX.test(url)) return url;
-  return url.replace(GOOGLE_PHOTO_SUFFIX, `=w${width}`);
+  return url.replace(GOOGLE_PHOTO_SUFFIX, `=w${width}-l75-rj`); // JPEG at quality 75: PNG originals come back 5-15x smaller
 }
 
 // 32×32 (and similarly tiny) crops are avatar/icon photos that slipped into

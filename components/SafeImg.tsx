@@ -75,6 +75,10 @@ export default function SafeImg({
       loading={loading}
       decoding={decoding}
       fetchPriority={fetchPriority}
+      // A photo can fail before React attaches onError, so check on mount too.
+      ref={(el) => {
+        if (el?.complete && el.naturalWidth === 0) setBroken(true);
+      }}
       onError={() => setBroken(true)}
     />
   );

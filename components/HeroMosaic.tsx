@@ -111,6 +111,9 @@ export default function HeroMosaic({
             loading="eager"
             fetchPriority="high"
             decoding="async"
+            ref={(el) => {
+              if (el?.complete && el.naturalWidth === 0) dropPhoto(hero);
+            }}
             onError={() => dropPhoto(hero)}
           />
         </button>
@@ -140,6 +143,9 @@ export default function HeroMosaic({
                     alt={`${alt} photo ${idx + 1}`}
                     className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.04]"
                     loading={i < 2 ? "eager" : "lazy"}
+                    ref={(el) => {
+                      if (el?.complete && el.naturalWidth === 0) dropPhoto(src);
+                    }}
                     onError={() => dropPhoto(src)}
                   />
                   {showOverlay && (
