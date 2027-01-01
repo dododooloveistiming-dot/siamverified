@@ -3,13 +3,14 @@ import AdSlot from "@/components/AdSlot";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPlacesByNiche } from "@/lib/data";
-import { SITE, SUPPORTED_LANGS, t, tf, withXDefault } from "@/lib/i18n";
+import { SITE, SUPPORTED_LANGS, t, tf } from "@/lib/i18n";
 import { genericOgImage } from "@/lib/og";
 import type { Lang, Niche } from "@/lib/types";
 import { NICHE_META, nicheName } from "@/lib/types";
 import SafeImg from "@/components/SafeImg";
 import WishlistButton from "@/components/WishlistButton";
-import { isIndexablePlace } from "@/lib/reviews";
+import { cityNicheAlternates, cityNicheUrl } from "@/lib/city-niche";
+import { getCityBySlug } from "@/lib/cities";
 import {
   CITY_SLUGS,
   NICHE_SLUGS,
@@ -17,6 +18,7 @@ import {
   parseGuideSlug,
   placesInGuideCity,
   hasEnoughGuidePlaces,
+  isGuideIndexable,
 } from "@/lib/guides";
 import { BEST_KINDS, bestSlug, hasEnoughBestPlaces } from "@/lib/best";
 
@@ -57,14 +59,10 @@ export async function generateMetadata({
   return {
     title,
     description,
-    // A top-10 whose entries have next to no evidence behind them is not a
-    // ranking worth a search result; it stays reachable from the city page.
-    ...(cityPlaces.slice(0, 10).filter(isIndexablePlace).length < 3 ? { robots: { index: false, follow: true } } : {}),
+    ...(!isGuideIndexable(city, niche) ? { robots: { index: false, follow: true } } : {}),
     alternates: {
-      canonical: url,
-      languages: withXDefault(Object.fromEntries(
-        SUPPORTED_LANGS.map((l) => [l, `${SITE.origin}/${l}/guide/${params.slug}/`]),
-      )),
+      canonical: cityNicheUrl(params.lang, city.slug, niche),
+      languages: cityNicheAlternates(getCityBySlug(city.slug)!, niche),
     },
     openGraph: { title, description, url, type: "article", images: genericOgImage(title, description, NICHE_META[niche].emoji) },
   };

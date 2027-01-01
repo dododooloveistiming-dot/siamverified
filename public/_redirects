@@ -8,3 +8,6 @@
 /for-business/* /en/about/ 302
 /dashboard/* /en/about/ 302
 /auth/* /en/about/ 302
+/about/ /en/about/ 301
+/contact/ /en/contact/ 301
+/terms/ /en/terms/ 301

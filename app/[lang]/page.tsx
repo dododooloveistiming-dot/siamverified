@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AdSlot from "@/components/AdSlot";
 import { OWNER_BACKEND } from "@/lib/features";
 import Link from "next/link";
-import { loadPlaces, getTopPlacesPerNiche, getTopPlaces, getPlacesByNiche } from "@/lib/data";
+import { loadPlaces, getTopPlacesPerNiche, getTopPlaces, getPlaceBySlug } from "@/lib/data";
 import { SITE, SUPPORTED_LANGS, TRUST_SOURCES, t, tf, withXDefault } from "@/lib/i18n";
 import type { Lang, Niche, Place } from "@/lib/types";
 import { NICHE_META, nicheName, nicheTagline } from "@/lib/types";
@@ -48,6 +48,8 @@ const FEATURED_CITIES: Array<{ slug: string; label: string; emoji: string }> = [
   { slug: "koh-samui", label: "Koh Samui", emoji: "🌴" },
 ];
 
+const HERO_SLUG = "wellness-treasure-spa-massage-bts-siam-sq1-zpr-vi";
+
 export default function LandingPage({ params }: { params: { lang: Lang } }) {
   const { lang } = params;
   const bundle = loadPlaces();
@@ -59,25 +61,9 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
   const activeCount = bundle.places.filter((p) => p.is_active_recently).length;
   const koCount = bundle.places.filter((p) => p.languages?.ko).length;
 
-  // Hero photo: walk a curated niche preference (aspirational first), grabbing
-  // the highest-trust place that has a photo. spa/diving/coworking have ZERO
-  // photos in current data (see by_niche photo counts), so they fall through.
-  const HERO_NICHE_PREFERENCE: Niche[] = [
-    "wellness",
-    "yoga-pilates",
-    "cooking",
-    "spa",
-    "diving",
-    "muay-thai",
-    "coworking",
-  ];
-  let heroPlace: Place | undefined;
-  for (const n of HERO_NICHE_PREFERENCE) {
-    const candidate = getPlacesByNiche(n)
-      .filter((p) => p.top_photo_url)
-      .sort((a, b) => b.trust_score - a.trust_score)[0];
-    if (candidate) { heroPlace = candidate; break; }
-  }
+  // Chosen by hand: a massage photo from a Bangkok spa. The automatic pick
+  // was a golf resort outside the city.
+  const heroPlace = getPlaceBySlug(HERO_SLUG);
 
   // Editor's picks: top trust-score places overall (with photos)
   const editorsPicks = getTopPlaces(200)
@@ -102,7 +88,7 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
               alt="Thailand"
               fallbackClassName="h-full w-full"
               className="h-full w-full object-cover"
-              size="xl"
+              size="lg"
               loading="eager"
               fetchPriority="high"
               decoding="async"

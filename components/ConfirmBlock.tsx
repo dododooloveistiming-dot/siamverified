@@ -1,5 +1,6 @@
 import type { Lang, Place } from "@/lib/types";
 import { t, tf } from "@/lib/i18n";
+import { monthYear } from "@/lib/dates";
 
 // What the public record did and did not show for this venue, side by side.
 // Gaps are listed rather than hidden: that is the page's main use.
@@ -14,9 +15,7 @@ export default function ConfirmBlock({ place, lang, hasHours }: { place: Place; 
     [t("cb_rating", lang), place.rating != null],
     [t("cb_talk", lang), b.google_reviews + b.reddit + b.naver + b.pantip > 0],
   ];
-  const date = place.checked_on
-    ? new Intl.DateTimeFormat(lang === "ar" ? "ar-u-nu-latn" : lang === "th" ? "th-u-ca-gregory" : lang, { year: "numeric", month: "long" }).format(new Date(place.checked_on))
-    : null;
+  const date = place.checked_on ? monthYear(place.checked_on, lang) : null;
   return (
     <section className="mt-6 rounded-2xl border border-ink-100 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
       <h2 className="text-lg font-bold">{t("cb_title", lang)}</h2>
@@ -31,6 +30,7 @@ export default function ConfirmBlock({ place, lang, hasHours }: { place: Place; 
           </div>
         ))}
       </dl>
+      <p className="mt-3 text-sm leading-relaxed muted">{t("cb_how", lang)}</p>
     </section>
   );
 }

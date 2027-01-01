@@ -1,4 +1,5 @@
 import "server-only";
+import { isIndexablePlace } from "./reviews";
 import { cleanMentionText, coordsOf, correctCity, inThailand, mentionsPlace } from "./place-facts.mjs";
 import { cleanPostBody } from "./blog-clean";
 import fs from "node:fs";
@@ -145,6 +146,9 @@ export function loadPlaces(): PlacesBundle {
   const hours = loadJsonOrEmpty<Record<string, HoursRecord>>(
     path.join(process.cwd(), "public", "data", "per_place_hours.json"),
   );
+  const prices = loadJsonOrEmpty<Record<string, { min: number; max?: number; unit?: string; checked_on: string }>>(
+    path.join(process.cwd(), "public", "data", "checked_prices.json"),
+  );
   const google = loadJsonOrEmpty<Record<string, { address?: string; phone?: string; website?: string; scraped_at?: string }>>(
     path.join(process.cwd(), "public", "data", "per_place_google.json"),
   );
@@ -191,9 +195,20 @@ export function loadPlaces(): PlacesBundle {
       if (!/^https?:\/\//i.test(place.website)) place.website = "";
       if (g.scraped_at) place.checked_on = g.scraped_at.slice(0, 10);
     }
+    // Scraped prices came without a source, unit or date (one cooking school
+    // at ฿70), so none are shown. Add confirmed ones to checked_prices.json:
+    // { "<place id>": { "min": 400, "max": 600, "unit": "hour", "checked_on": "2027-01-15" } }
+    // For most listings the scraper stored the first digit of the rating
+    // (4.8 -> 4) as the review count.
+    if (place.review_count != null && place.review_count <= 5) place.review_count = null;
+    const price = prices[place.id];
+    place.price_min_thb = price?.min ?? 0;
+    place.price_max_thb = price?.max ?? price?.min ?? 0;
+    place.price_unit = (price?.unit ?? "unknown") as Place["price_unit"];
+    if (!price) place.price_band = "unknown";
     const pin = coordsOf(place);
     if (pin) [place.lat, place.lng] = pin;
-    place.city = correctCity(place.city, pin);
+    place.city = correctCity(place.city, pin, place.address);
     if (place.community_mentions) {
       place.community_mentions = place.community_mentions
         .map((m) => ({ ...m, title: cleanMentionText(m.title), snippet: cleanMentionText(m.snippet) }))
@@ -219,6 +234,21 @@ export function loadPlaces(): PlacesBundle {
       if (Object.keys(map).length) place.opening_hours_json = JSON.stringify(map);
     }
     trustSum += place.trust_score;
+  }
+  // Websites arrive from the sidecar above, so this check comes after it.
+  bundle.places = bundle.places.filter((p) => !isExcludedListing(p.name, p.website));
+  // The scrape filed about 100 venues under two categories. Both pages stay;
+  // the fuller one is the main listing.
+  const byMapsId = new Map<string, Place[]>();
+  for (const p of bundle.places) {
+    const id = /!1s(0x[0-9a-f]+:0x[0-9a-f]+)/.exec(p.google_maps_url || "")?.[1];
+    if (id) byMapsId.set(id, [...(byMapsId.get(id) ?? []), p]);
+  }
+  for (const group of byMapsId.values()) {
+    if (group.length < 2) continue;
+    const rank = (p: Place) => (isIndexablePlace(p) ? 1000 : 0) + p.trust_score;
+    const [main, ...rest] = [...group].sort((a, b) => rank(b) - rank(a));
+    for (const p of rest) p.duplicate_of = main.slug;
   }
   bundle.avg_trust = bundle.places.length
     ? Math.round((trustSum / bundle.places.length) * 10) / 10
@@ -355,7 +385,21 @@ export function getTopPlaces(limit = 12): Place[] {
  * Used for the "Similar places" section on the place detail page.
  */
 export function getSimilarPlaces(place: Place, limit = 4): Place[] {
-  const peers = getPlacesByNiche(place.niche).filter((p) => p.id !== place.id);
+  const main = place.duplicate_of ?? place.slug;
+  const peers = getPlacesByNiche(place.niche).filter((p) => p.id !== place.id && !p.duplicate_of && p.slug !== main);
+  // Nearest alternatives first when the map pins allow it; pages with enough
+  // detail to compare come before thin ones.
+  if (place.lat != null && place.lng != null) {
+    const cos = Math.cos((place.lat * Math.PI) / 180);
+    const near = peers
+      .filter((p) => p.lat != null && p.lng != null && isIndexablePlace(p))
+      .map((p) => ({ p, km: 111.2 * Math.hypot(p.lat! - place.lat!, (p.lng! - place.lng!) * cos) }))
+      .filter((x) => x.km <= 15)
+      .sort((a, b) => a.km - b.km)
+      .slice(0, limit)
+      .map((x) => x.p);
+    if (near.length >= Math.min(3, limit)) return near;
+  }
   const sameCity = peers.filter((p) => p.city === place.city);
   const otherCity = peers.filter((p) => p.city !== place.city);
   // Rank by trust score within each bucket
@@ -371,7 +415,7 @@ export function getNearbyPlaces(place: Place, limit = 6, maxKm = 3): Array<{ pla
   const cos = Math.cos(place.lat * rad);
   const out: Array<{ place: Place; km: number }> = [];
   for (const p of loadPlaces().places) {
-    if (p.id === place.id || p.lat == null || p.lng == null) continue;
+    if (p.id === place.id || p.duplicate_of || p.slug === place.duplicate_of || p.lat == null || p.lng == null) continue;
     const km = 111.2 * Math.hypot(p.lat - place.lat, (p.lng - place.lng) * cos);
     if (km <= maxKm && (p.trust_score >= 30 || p.address)) out.push({ place: p, km });
   }

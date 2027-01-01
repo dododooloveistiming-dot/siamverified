@@ -63,10 +63,10 @@ export default function SiteFooter({ lang }: { lang: Lang }) {
           <div>
             <div className="mb-2 font-bold uppercase tracking-wide text-ink-700 dark:text-ink-300">Guides</div>
             <ul className="space-y-1">
-              <li><a href={`/${lang}/guide/bangkok-yoga-pilates/`} className="hover:underline">Bangkok yoga</a></li>
-              <li><a href={`/${lang}/guide/phuket-spa/`} className="hover:underline">Phuket spa</a></li>
-              <li><a href={`/${lang}/guide/chiang-mai-muay-thai/`} className="hover:underline">Chiang Mai Muay Thai</a></li>
-              <li><a href={`/${lang}/guide/bangkok-spa/`} className="hover:underline">Bangkok spa</a></li>
+              <li><a href={lang === "en" ? "/en/c/yoga-pilates/bangkok/" : `/${lang}/guide/bangkok-yoga-pilates/`} className="hover:underline">Bangkok yoga</a></li>
+              <li><a href={lang === "en" ? "/en/c/spa/phuket/" : `/${lang}/guide/phuket-spa/`} className="hover:underline">Phuket spa</a></li>
+              <li><a href={lang === "en" ? "/en/c/muay-thai/chiang-mai/" : `/${lang}/guide/chiang-mai-muay-thai/`} className="hover:underline">Chiang Mai Muay Thai</a></li>
+              <li><a href={lang === "en" ? "/en/c/spa/bangkok/" : `/${lang}/guide/bangkok-spa/`} className="hover:underline">Bangkok spa</a></li>
               <li><a href={`/${lang}/guide/bangkok-coworking/`} className="hover:underline">Bangkok coworking</a></li>
             </ul>
           </div>
@@ -103,9 +103,11 @@ export default function SiteFooter({ lang }: { lang: Lang }) {
             {t("footer_blurb", lang)}
           </p>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-x-4">
               <span>© {new Date().getFullYear()} {SITE.name}</span>
-              <a href="/privacy/" className="hover:underline">Privacy Policy</a>
+              {(["about", "contact", "privacy", "terms"] as const).map((p) => (
+                <a key={p} href={`/${lang}/${p}/`} className="inline-flex min-h-[32px] items-center hover:underline">{t(`ft_${p}`, lang)}</a>
+              ))}
             </div>
             <div>Sources: {TRUST_SOURCES.join(" · ")}</div>
           </div>

@@ -37,6 +37,54 @@ if (redirects.length) {
   fs.writeFileSync(f, redirects.join("\n") + "\n" + fs.readFileSync(f, "utf-8"));
 }
 
+// Thin places exist in English and Korean only. Point other languages' links
+// at the English page. Language codes are all two letters, so the byte
+// lengths inside the page payload stay valid.
+const built = new Map();
+const hasPage = (lang, slug) => {
+  const k = `${lang}/${slug}`;
+  if (!built.has(k)) built.set(k, fs.existsSync(path.join(OUT, lang, "place", decodeURIComponent(slug), "index.html")));
+  return built.get(k);
+};
+let relinked = 0;
+(function walk(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) { walk(p); continue; }
+    if (!/^index\.(html|txt)$/.test(e.name)) continue;
+    const before = fs.readFileSync(p, "utf-8");
+    const after = before.replace(/(["(])\/(th|zh|ja|ar|id|vi)\/place\/([^"\\/]+)\//g, (m, q, lang, slug) => {
+      if (hasPage(lang, slug)) return m;
+      relinked++;
+      return `${q}/en/place/${slug}/`;
+    });
+    if (after !== before) fs.writeFileSync(p, after);
+  }
+})(OUT);
+console.log(`place links pointed at English: ${relinked}`);
+
+// Every sitemap entry must be a built page that is indexable and canonical to
+// itself; otherwise the build fails here instead of in Search Console.
+const bad = [];
+let listed = 0;
+for (const f of fs.readdirSync(path.join(OUT, "sitemaps"))) {
+  const xml = fs.readFileSync(path.join(OUT, "sitemaps", f), "utf-8");
+  for (const [, loc] of xml.matchAll(/<url><loc>([^<]+)<\/loc>/g)) {
+    listed++;
+    const file = path.join(OUT, decodeURI(new URL(loc.replace(/&amp;/g, "&")).pathname), "index.html");
+    if (!fs.existsSync(file)) { bad.push(`missing ${loc}`); continue; }
+    const head = fs.readFileSync(file, "utf-8");
+    const canonical = /<link rel="canonical" href="([^"]+)"/.exec(head)?.[1]?.replace(/&amp;/g, "&");
+    if (/<meta name="robots" content="[^"]*noindex/.test(head)) bad.push(`noindex ${loc}`);
+    else if (!canonical || decodeURI(canonical) !== decodeURI(loc.replace(/&amp;/g, "&"))) bad.push(`canonical ${loc} -> ${canonical}`);
+  }
+}
+console.log(`sitemaps: ${listed} URLs, ${bad.length} problems`);
+if (bad.length) {
+  console.error(bad.slice(0, 20).join("\n"));
+  process.exit(1);
+}
+
 let files = 0, bytes = 0, html = 0;
 const tooBig = [];
 (function walk(dir) {

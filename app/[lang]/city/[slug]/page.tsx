@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { COMPARE_PAIRS } from "@/lib/cities";
 import Link from "next/link";
+import { hasCityNiche } from "@/lib/city-niche";
 import { notFound } from "next/navigation";
 import { loadPlaces, getPlacesByNiche, toMapMarker } from "@/lib/data";
 import { SITE, SUPPORTED_LANGS, t, tf, withXDefault } from "@/lib/i18n";
@@ -273,7 +274,7 @@ export default function CityHubPage({
               return (
                 <Link
                   key={n}
-                  href={guideReady ? `/${lang}/guide/${city.slug}-${n}/` : `/${lang}/c/${n}/?city=${city.slug}`}
+                  href={hasCityNiche(lang, city.slug, n) ? `/${lang}/c/${n}/${city.slug}/` : guideReady ? `/${lang}/guide/${city.slug}-${n}/` : `/${lang}/c/${n}/?city=${city.slug}`}
                   className="group relative block aspect-[5/3] overflow-hidden rounded-2xl transition hover:-translate-y-0.5 hover:shadow-xl"
                 >
                   <SafeImg

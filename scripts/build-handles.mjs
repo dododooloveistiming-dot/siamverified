@@ -23,10 +23,13 @@ const readJson = (f, fallback = {}) => {
 const bundle = readJson("places.json", { places: [] });
 // Same name rule as lib/excluded.ts, read from it so the two can't drift.
 const EXCLUDED = new RegExp(fs.readFileSync(path.join(process.cwd(), "lib/excluded.ts"), "utf-8").match(/^ {2}\/(.+)\/i;$/m)[1], "i");
+const EXCLUDED_SITE = new RegExp(fs.readFileSync(path.join(process.cwd(), "lib/excluded.ts"), "utf-8").match(/EXCLUDED_SITE = \/(.+)\/i;/)[1], "i");
+const GOOGLE = readJson("per_place_google.json");
 const places = (Array.isArray(bundle) ? bundle : bundle.places || []).filter((p) => {
   const pin = coordsOf(p);
-  if (EXCLUDED.test(p.name) || (pin && !inThailand(pin))) return false;
-  p.city = correctCity(p.city, pin);
+  if (EXCLUDED.test(p.name) || EXCLUDED_SITE.test(p.website || GOOGLE[p.id]?.website || "") || (pin && !inThailand(pin))) return false;
+  p.city = correctCity(p.city, pin, p.address);
+  if (p.review_count <= 5) p.review_count = null; // rating digit, see lib/data.ts
   const kept = (p.community_mentions || []).filter((m) => mentionsPlace(p.name, `${m.title} ${m.snippet || ""}`));
   if (p.community_mentions && p.source_badges) {
     p.source_badges.reddit = kept.filter((m) => m.kind === "reddit").length;

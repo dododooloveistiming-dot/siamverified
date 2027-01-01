@@ -1,5 +1,6 @@
 import type { Niche, Place } from "./types";
 import { getPlacesByNiche } from "./data";
+import { isIndexablePlace } from "./reviews";
 
 // ─── Shared by app/[lang]/guide/[slug]/page.tsx and app/sitemap.ts ─────────
 // /[lang]/guide/[city]-[niche]/ — auto-generated city × niche guide.
@@ -50,4 +51,13 @@ export const MIN_GUIDE_PLACES = 3;
 
 export function hasEnoughGuidePlaces(city: GuideCitySlug, niche: Niche): boolean {
   return placesInGuideCity(getPlacesByNiche(niche), city).length >= MIN_GUIDE_PLACES;
+}
+
+// A top-10 whose entries have next to no evidence behind them is not a
+// ranking worth a search result; it stays reachable from the city page.
+export function isGuideIndexable(city: GuideCitySlug, niche: Niche): boolean {
+  return placesInGuideCity(getPlacesByNiche(niche), city)
+    .sort((a, b) => b.trust_score - a.trust_score)
+    .slice(0, 10)
+    .filter(isIndexablePlace).length >= 3;
 }

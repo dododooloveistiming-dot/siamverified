@@ -73,3 +73,16 @@ export function toHoursMap(days: DayHours[]): Record<string, string> {
   }
   return out;
 }
+
+/** "Mon–Sat 9 AM to 6 PM; Sun Closed" — runs of equal days are merged. */
+export function formatHours(map: Record<string, string>): string {
+  const runs: Array<{ from: string; to: string; hours: string }> = [];
+  for (const [day, hours] of Object.entries(map)) {
+    const d = day.slice(0, 3);
+    const last = runs[runs.length - 1];
+    if (last && last.hours === hours) last.to = d;
+    else runs.push({ from: d, to: d, hours });
+  }
+  if (runs.length === 1) return `Daily ${runs[0].hours}`;
+  return runs.map((r) => `${r.from === r.to ? r.from : `${r.from}–${r.to}`} ${r.hours}`).join("; ");
+}

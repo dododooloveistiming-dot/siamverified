@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { cityNicheCombos } from "@/lib/city-niche";
 import { notFound } from "next/navigation";
 import { loadPlaces, getPlacesByNiche, loadCommunity, toPlaceCard } from "@/lib/data";
 import { SITE, SUPPORTED_LANGS, T, t, withXDefault, resolveCategoryStrings } from "@/lib/i18n";
@@ -107,13 +108,13 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
   if (activeCount > 0) {
     aeoFaqs.push({
       q: `Which ${nName} venues are still active today?`,
-      a: `${activeCount.toLocaleString("en-US")} venues had at least one Google review in the last 90 days — see /${lang}/c/${niche}/active/ for the filtered list. Most travel directories don't check, so they keep listing places that closed years ago.`,
+      a: `${activeCount.toLocaleString("en-US")} venues had at least one Google review in the last 90 days — see /${lang}/c/${niche}/active/ for the filtered list. A recent review is a sign of activity, not proof that a place is open today.`,
     });
   }
   if (koCount > 0 && koTop.length > 0) {
     aeoFaqs.push({
       q: `Which ${nName} are Korean-friendly?`,
-      a: `${koCount.toLocaleString("en-US")} ${nName} venues are flagged Korean-friendly based on reviews, staff notes, or scraped Naver/Korean-language signals. Top: ${koTop.map((p) => p.name).join(", ")}.`,
+      a: `${koCount.toLocaleString("en-US")} ${nName} venues are marked Korean-friendly because Korean-language posts or pages mention them. Ask the venue whether staff speak Korean. Top: ${koTop.map((p) => p.name).join(", ")}.`,
     });
   }
   aeoFaqs.push({
@@ -176,6 +177,26 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
           {/* DISCOVERY — visual entry points (featured, by city, top rated, ko-friendly, bookable) */}
           <CategoryDiscovery places={places} lang={lang} niche={niche} />
 
+          {/* Plain links, so every listing is reachable without the "Load more" button. */}
+          {lang === "en" && (
+            <nav className="mt-12" aria-label="By city">
+              <ul className="flex flex-wrap gap-2 text-sm">
+                {cityNicheCombos().filter((c) => c.niche === niche).map(({ city }) => (
+                  <li key={city.slug}>
+                    <Link href={`/en/c/${niche}/${city.slug}/`} className="inline-flex min-h-[44px] items-center rounded-xl border border-ink-200 px-4 font-semibold hover:border-emerald-400 dark:border-ink-700">
+                      {nicheName(niche, lang)} in {city.label}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href={`/en/c/${niche}/all/`} className="inline-flex min-h-[44px] items-center rounded-xl border border-ink-200 px-4 font-semibold hover:border-emerald-400 dark:border-ink-700">
+                    Full list by city
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+          )}
+
           {/* BROWSE ALL — filterable grid */}
           <section className="mt-16 border-t border-ink-100 pt-10 dark:border-ink-800">
             <div className="text-xs font-black uppercase tracking-[0.15em] text-emerald-700 dark:text-emerald-400">
@@ -229,7 +250,6 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
                           r/{t.subreddit || "all"} {t.score ? `· ${t.score}↑` : ""} {t.comments ? `· ${t.comments} comments` : ""}
                         </div>
                         <div className="mt-1 line-clamp-2 text-sm font-medium leading-snug">{t.title}</div>
-                        {t.snippet && <div className="mt-1 line-clamp-2 text-xs muted">{t.snippet}</div>}
                       </a>
                     </li>
                   ))}
@@ -250,7 +270,6 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
                           Pantip {t.score ? `· ${t.score}♥` : ""} {t.comments ? `· ${t.comments} replies` : ""}
                         </div>
                         <div className="mt-1 line-clamp-2 text-sm font-medium leading-snug">{t.title}</div>
-                        {t.snippet && <div className="mt-1 line-clamp-2 text-xs muted">{t.snippet}</div>}
                       </a>
                     </li>
                   ))}
@@ -268,10 +287,9 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
                     <li key={`n-${i}`}>
                       <a href={t.url} target="_blank" rel="nofollow noopener" className="block rounded-xl border border-ink-100 bg-white p-3 transition hover:border-emerald-400 hover:shadow dark:border-ink-800 dark:bg-ink-900">
                         <div className="text-xs muted">
-                          Naver {t.author ? `· ${t.author}` : ""} {t.date ? `· ${t.date}` : ""}
+                          Naver {t.date ? `· ${t.date}` : ""}
                         </div>
                         <div className="mt-1 line-clamp-2 text-sm font-medium leading-snug">{t.title}</div>
-                        {t.snippet && <div className="mt-1 line-clamp-2 text-xs muted">{t.snippet}</div>}
                       </a>
                     </li>
                   ))}
@@ -290,7 +308,7 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
             About {nicheName(niche, lang)} in Thailand
           </h2>
           <p className="mt-1 text-sm muted">
-            Answers come from our scrape — no opinions, just data.
+            Answers are counted from our listings.
           </p>
           <dl className="mt-6 space-y-4">
             {aeoFaqs.map((f, i) => (

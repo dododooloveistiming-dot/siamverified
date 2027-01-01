@@ -3,10 +3,10 @@ import { OWNER_BACKEND } from "@/lib/features";
 import { placeOgImage } from "@/lib/og";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { loadPlaces, getPlaceBySlug, getSimilarPlaces, getNearbyPlaces, getPlaceMentions, getOwnerProfile, getReplyTimeStats, getReviewKo, getYoutubeSearch, toMapMarker } from "@/lib/data";
+import { loadPlaces, getPlaceBySlug, getSimilarPlaces, getNearbyPlaces, getPlaceMentions, getOwnerProfile, getReplyTimeStats, getYoutubeSearch, toMapMarker } from "@/lib/data";
 import { getPlaceSignals, emailProviderLabel, trustBreakdown, formatSubs } from "@/lib/signals";
 import { SITE, SUPPORTED_LANGS, T, t, tf, withXDefault } from "@/lib/i18n";
-import { isIndexablePlace } from "@/lib/reviews";
+import { hasEnoughDetail, isIndexablePlace } from "@/lib/reviews";
 import { buildPlaceFaqs } from "@/lib/place-faqs";
 import { placeHighlights } from "@/lib/highlights";
 import PlaceHighlights from "@/components/PlaceHighlights";
@@ -28,6 +28,9 @@ import ViewPing from "@/components/ViewPing";
 import RecentlyViewed from "@/components/RecentlyViewed";
 import { cityForPlace } from "@/lib/cities";
 import { hasEnoughGuidePlaces } from "@/lib/guides";
+import { hasCityNiche } from "@/lib/city-niche";
+import { areaOf, nearestStation } from "@/lib/area";
+import { monthYear } from "@/lib/dates";
 import ShareButton from "@/components/ShareButton";
 import WishlistButton from "@/components/WishlistButton";
 import PlaceMap from "@/components/PlaceMap";
@@ -50,7 +53,7 @@ export const dynamicParams = false;
 const FULL_PLACE_LANGS: Lang[] = ["en", "ko"];
 
 function placeLangs(place: Place): Lang[] {
-  return isIndexablePlace(place) ? SUPPORTED_LANGS : FULL_PLACE_LANGS;
+  return hasEnoughDetail(place) ? SUPPORTED_LANGS : FULL_PLACE_LANGS;
 }
 
 export function generateStaticParams() {
@@ -76,11 +79,12 @@ export async function generateMetadata({ params }: { params: { lang: Lang; slug:
       if (place.price_min_thb > 0) parts.push(`from ฿${place.price_min_thb.toLocaleString("en-US")}`);
       return parts.join(" · ") + ". " + t("sources_pitch", params.lang) + ".";
     })(),
-    robots: isIndexablePlace(place)
+    robots: isIndexablePlace(place) || place.duplicate_of
       ? undefined
       : { index: false, follow: true },
     alternates: {
-      canonical: url,
+      // A second listing of the same venue points to the main one.
+      canonical: place.duplicate_of ? `${SITE.origin}/${params.lang}/place/${place.duplicate_of}/` : url,
       languages: withXDefault(Object.fromEntries(placeLangs(place).map((l) => [l, `${SITE.origin}/${l}/place/${place.slug}/`]))),
     },
     openGraph: {
@@ -108,6 +112,8 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
   const meta = NICHE_META[place.niche];
   const ytVideos = getYoutubeSearch(place.id).slice(0, 4);
   const similar = getSimilarPlaces(place, 4);
+  const area = areaOf(place);
+  const station = nearestStation(place);
   const hubCity = cityForPlace(place); // for place → guide → city cross-links
   const mentions = getPlaceMentions(place.id);
   // Owner-facing tables (listingProfiles, inquiries, placeViews) are all
@@ -118,7 +124,6 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
   const replyStats = ownerProfile ? await getReplyTimeStats(place.slug) : null;
   const signals = getPlaceSignals(place.id);
   const highlights = placeHighlights(place, lang, signals);
-  const reviewKo = lang === "ko" ? getReviewKo(place.id) : null;
 
   // Owner-controlled overlays (live DB) take precedence over scraped values
   const displayHours = ownerProfile?.hours || null;
@@ -161,6 +166,8 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
   // FAQPage JSON-LD (the AEO payload). Built from structured data in one place.
   const faqs = buildPlaceFaqs(place, lang);
 
+  const crumbHref = hubCity && hasCityNiche(lang, hubCity.slug, place.niche) ? `/${lang}/c/${place.niche}/${hubCity.slug}/` : `/${lang}/c/${place.niche}/`;
+
   // Photos for the mosaic — owner uploads first, otherwise scraped
   const mosaicPhotos = displayPhotos.slice(0, 30);
 
@@ -177,7 +184,13 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
           <nav className="text-xs muted">
             <Link href={`/${lang}/`} className="hover:underline">{SITE.name}</Link>
             <span className="mx-2">/</span>
-            <Link href={`/${lang}/c/${place.niche}/`} className="hover:underline">{nicheName(place.niche, lang)}</Link>
+            {hubCity && (
+              <>
+                <Link href={`/${lang}/city/${hubCity.slug}/`} className="hover:underline">{hubCity.label}</Link>
+                <span className="mx-2">/</span>
+              </>
+            )}
+            <Link href={crumbHref} className="hover:underline">{nicheName(place.niche, lang)}</Link>
             <span className="mx-2">/</span>
             <span className="truncate">{place.name}</span>
           </nav>
@@ -258,7 +271,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                 className="rounded-full bg-amber-100 px-2.5 py-0.5 font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-300"
                 title={`First archived ${signals.foundingYear} (${signals.ageYears}y online)`}
               >
-                🏛 Since {signals.foundingYear}
+                🏛 {tf("hl_since", lang, { y: signals.foundingYear })}
               </span>
             )}
             {signals.ageTier === "established" && signals.foundingYear && (
@@ -266,7 +279,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                 className="rounded-full bg-ink-100 px-2.5 py-0.5 font-semibold dark:bg-ink-800"
                 title={`First archived ${signals.foundingYear} (${signals.ageYears}y online)`}
               >
-                📅 Since {signals.foundingYear}
+                📅 {tf("hl_since", lang, { y: signals.foundingYear })}
               </span>
             )}
             {place.price_band !== "unknown" && place.price_min_thb > 0 && (
@@ -305,6 +318,13 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
             )}
           </div>
         </section>
+
+        {/* Direct answer: what, where, when checked. */}
+        <p className="mx-auto mt-4 max-w-5xl px-4 text-base leading-relaxed">
+          {tf("pl_answer", lang, { name: place.name, niche: nicheName(place.niche, lang), where: [area, place.city || t("country_thailand", lang)].filter(Boolean).join(", ") })}
+          {station && ` ${tf("pl_station", lang, { station: station.name, m: station.meters })}`}
+          {place.checked_on && ` ${tf("pl_checked", lang, { date: monthYear(place.checked_on, lang) })}`}
+        </p>
 
         {/* IN-PAGE NAV — anchor TOC for long detail pages (native smooth scroll) */}
         <nav className="mx-auto mt-4 max-w-5xl px-4">
@@ -402,6 +422,12 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
             {place.address && (
               <div><dt className="muted">{t("address_label", lang)}</dt><dd>{place.address}</dd></div>
             )}
+            {area && (
+              <div><dt className="muted">{t("pl_area", lang)}</dt><dd>{area}</dd></div>
+            )}
+            {station && (
+              <div><dt className="muted">{t("pl_station_label", lang)}</dt><dd>{station.name}, {station.meters} m (<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" className="underline">© OpenStreetMap</a>)</dd></div>
+            )}
             {place.phone && (
               <div><dt className="muted">{t("phone_label", lang)}</dt><dd><a href={`tel:${place.phone}`} className="text-emerald-700 hover:underline dark:text-emerald-400">{place.phone}</a></dd></div>
             )}
@@ -417,12 +443,6 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
         <NearbyPlaces items={getNearbyPlaces(place)} name={place.name} lang={lang} />
 
         {OWNER_BACKEND && <PrimaryCTA lang={lang} />}
-        {reviewKo && (
-          <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50/60 px-5 py-4 dark:border-blue-900/40 dark:bg-blue-950/20">
-            <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-blue-500">🇰🇷 한국어 리뷰 요약</p>
-            <p className="text-sm leading-relaxed text-ink-800 dark:text-ink-200">{reviewKo}</p>
-          </div>
-        )}
         {lang === "ko" && <KoreanProof naver={mentions.naver} cafe={mentions.cafe} />}
 
         {/* REVIEW ACTIVITY — recency bars (unique: TripAdvisor doesn't show this) */}
@@ -479,7 +499,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                       {place.rating >= 4.7 ? t("rate_exceptional", lang) : place.rating >= 4.3 ? t("rate_excellent", lang) : place.rating >= 3.8 ? t("rate_verygood", lang) : t("rate_good", lang)}
                     </div>
                     <div className="text-xs muted">
-                      {(place.review_count ?? 0).toLocaleString("en-US")} Google reviews
+                      {place.review_count ? `${place.review_count.toLocaleString("en-US")} Google reviews` : "Google"}
                     </div>
                   </div>
                 </div>
@@ -719,13 +739,10 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                     className="block rounded-xl border border-ink-100 bg-white p-3 transition hover:border-emerald-400 dark:border-ink-800 dark:bg-ink-900"
                   >
                     <div className="text-xs muted">
-                      Naver Blog{b.blogger_name ? ` · ${b.blogger_name}` : ""}
+                      Naver Blog
                       {b.blog_date ? ` · ${b.blog_date}` : ""}
                     </div>
                     <div className="mt-1 text-sm font-medium">{b.blog_title}</div>
-                    {b.blog_snippet && (
-                      <p className="mt-1 line-clamp-2 text-xs muted">{b.blog_snippet}</p>
-                    )}
                   </a>
                 </li>
               ))}
@@ -742,9 +759,6 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                       {c.post_date ? ` · ${c.post_date}` : ""}
                     </div>
                     <div className="mt-1 text-sm font-medium">{c.post_title}</div>
-                    {c.post_snippet && (
-                      <p className="mt-1 line-clamp-2 text-xs muted">{c.post_snippet}</p>
-                    )}
                   </a>
                 </li>
               ))}
@@ -904,7 +918,6 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                         {m.date ? <span>· {/^\d{9,}$/.test(m.date) ? new Date(Number(m.date) * 1000).toISOString().slice(0, 10) : m.date}</span> : null}
                       </div>
                       <div className="mt-1 text-sm font-medium leading-snug">{m.title}</div>
-                      {m.snippet && <div className="mt-1 line-clamp-2 text-xs muted">{m.snippet}</div>}
                     </a>
                   </li>
                 );
@@ -958,9 +971,9 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
           <section className="mt-12">
             <h2 className="mb-3 text-lg font-bold">{t("pl_explore_more", lang)}</h2>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {hasEnoughGuidePlaces(hubCity, place.niche) && (
+              {(hasCityNiche(lang, hubCity.slug, place.niche) || hasEnoughGuidePlaces(hubCity, place.niche)) && (
                 <Link
-                  href={`/${lang}/guide/${hubCity.slug}-${place.niche}/`}
+                  href={hasCityNiche(lang, hubCity.slug, place.niche) ? `/${lang}/c/${place.niche}/${hubCity.slug}/` : `/${lang}/guide/${hubCity.slug}-${place.niche}/`}
                   className="rounded-xl border border-ink-100 bg-white p-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow dark:border-ink-800 dark:bg-ink-900"
                 >
                   {NICHE_META[place.niche].emoji}{" "}
@@ -1041,9 +1054,10 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
               "@type": "BreadcrumbList",
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: SITE.name, item: `${SITE.origin}/${lang}/` },
-                { "@type": "ListItem", position: 2, name: nicheName(place.niche, lang), item: `${SITE.origin}/${lang}/c/${place.niche}/` },
-                { "@type": "ListItem", position: 3, name: place.name, item: `${SITE.origin}/${lang}/place/${place.slug}/` },
-              ],
+                ...(hubCity ? [{ name: hubCity.label, item: `${SITE.origin}/${lang}/city/${hubCity.slug}/` }] : []),
+                { name: nicheName(place.niche, lang), item: SITE.origin + crumbHref },
+                { name: place.name, item: `${SITE.origin}/${lang}/place/${place.slug}/` },
+              ].map((x, i) => ("@type" in x ? x : { "@type": "ListItem", position: i + 2, ...x })),
             }),
           }}
         />

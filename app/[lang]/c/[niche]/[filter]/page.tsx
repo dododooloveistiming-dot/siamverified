@@ -7,6 +7,11 @@ import type { Lang, Loc, Niche, Place } from "@/lib/types";
 import { NICHE_META, nicheName } from "@/lib/types";
 import SafeImg from "@/components/SafeImg";
 import { genericOgImage } from "@/lib/og";
+import CityNichePage from "@/components/CityNichePage";
+import NicheIndexPage from "@/components/NicheIndexPage";
+import { cityNicheAlternates, cityNicheCombos, cityNichePlaces, hasCityNiche, CITY_NICHE_LANGS } from "@/lib/city-niche";
+import { NICHE_NOUN } from "@/lib/city-niche-copy";
+import { getCityBySlug } from "@/lib/cities";
 
 // Filter-specific niche sub-pages. Path-based (not query params) so each
 // gets its own static HTML — query-param filters can't be SEO assets on
@@ -40,7 +45,7 @@ const FILTERS: Record<FilterSlug, FilterDef> = {
     predicate: (p) => p.is_established === true,
     h1: {
       en: (n) => `Established ${n} (5+ years online)`,
-      ko: (n) => `5년+ 운영 ${n}`,
+      ko: (n) => `웹사이트 5년 이상 된 ${n}`,
       th: (n) => `${n} ที่ดำเนินกิจการมา 5 ปีขึ้นไป`,
       zh: (n) => `经营 5 年以上的${n}`,
       ja: (n) => `5年以上の老舗${n}`,
@@ -49,8 +54,8 @@ const FILTERS: Record<FilterSlug, FilterDef> = {
       vi: (n) => `${n} lâu đời (5+ năm trực tuyến)`,
     },
     metaTitle: {
-      en: (n) => `Established ${n} in Thailand — 5+ years operating | Verified Thai`,
-      ko: (n) => `5년+ 운영 ${n} (태국) | Verified Thai`,
+      en: (n) => `Established ${n} in Thailand — 5+ years online | Verified Thai`,
+      ko: (n) => `웹사이트 5년 이상 된 ${n} (태국) | Verified Thai`,
       th: (n) => `${n} ที่ดำเนินกิจการมานานกว่า 5 ปี ในไทย | Verified Thai`,
       zh: (n) => `泰国营业 5 年以上的${n} | Verified Thai`,
       ja: (n) => `5年以上の老舗${n}（タイ） | Verified Thai`,
@@ -160,7 +165,12 @@ const FILTERS: Record<FilterSlug, FilterDef> = {
 const FILTER_SLUGS = Object.keys(FILTERS) as FilterSlug[];
 
 export function generateStaticParams() {
-  const params: Array<{ lang: Lang; niche: Niche; filter: FilterSlug }> = [];
+  const params: Array<{ lang: Lang; niche: Niche; filter: string }> = [];
+  // The same segment also serves /c/{niche}/{city}/ and /en/c/{niche}/all/.
+  for (const lang of CITY_NICHE_LANGS) {
+    for (const { city, niche } of cityNicheCombos()) params.push({ lang, niche, filter: city.slug });
+  }
+  for (const niche of NICHES) params.push({ lang: "en", niche, filter: "all" });
   for (const lang of SUPPORTED_LANGS) {
     for (const niche of NICHES) {
       for (const filter of FILTER_SLUGS) {
@@ -179,6 +189,27 @@ export async function generateMetadata({
   params: { lang: Lang; niche: Niche; filter: FilterSlug };
 }): Promise<Metadata> {
   const { lang, niche, filter } = params;
+  const city = getCityBySlug(filter);
+  if (city && hasCityNiche(lang, city.slug, niche)) {
+    const noun = NICHE_NOUN[niche]!;
+    const count = cityNichePlaces(city.slug, niche).length;
+    const title = `${noun.title} in ${city.label}: ${count} places by area | ${SITE.name}`;
+    const description = `Compare ${count} ${noun.plural} in ${city.label} by neighbourhood, opening hours and the date we checked. Missing details are marked, not guessed.`;
+    const cityUrl = `${SITE.origin}/${lang}/c/${niche}/${city.slug}/`;
+    return {
+      title,
+      description,
+      alternates: { canonical: cityUrl, languages: cityNicheAlternates(city, niche) },
+      openGraph: { title, description, url: cityUrl, images: genericOgImage(title, description, NICHE_META[niche].emoji) },
+    };
+  }
+  if ((filter as string) === "all") {
+    return {
+      title: `${nicheName(niche, lang)} in Thailand: full list by city | ${SITE.name}`,
+      description: `Every ${nicheName(niche, lang)} listing with enough detail to compare, grouped by city.`,
+      alternates: { canonical: `${SITE.origin}/en/c/${niche}/all/` },
+    };
+  }
   const def = FILTERS[filter];
   if (!def || !NICHES.includes(niche)) return {};
   const nName = nicheName(niche, lang);
@@ -209,6 +240,9 @@ export default function FilteredNichePage({
   params: { lang: Lang; niche: Niche; filter: FilterSlug };
 }) {
   const { lang, niche, filter } = params;
+  const city = getCityBySlug(filter);
+  if (city && hasCityNiche(lang, city.slug, niche)) return <CityNichePage lang={lang} niche={niche} city={city} />;
+  if ((filter as string) === "all") return <NicheIndexPage lang={lang} niche={niche} />;
   const def = FILTERS[filter];
   if (!def || !NICHES.includes(niche)) notFound();
 

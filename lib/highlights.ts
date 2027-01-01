@@ -29,8 +29,7 @@ export function placeHighlights(place: Place, lang: Lang, signals: PlaceSignals)
   }
 
   if (signals.foundingYear) {
-    const age = signals.ageYears ? ` · ${fmt("hl_years", lang, { n: signals.ageYears })}` : "";
-    out.push({ icon: "🏛", label: `${fmt("hl_since", lang, { y: signals.foundingYear })}${age}`, tone: "default" });
+    out.push({ icon: "🏛", label: fmt("hl_since", lang, { y: signals.foundingYear }), tone: "default" });
   }
 
   if (signals.recencyTier === "very_active") {
