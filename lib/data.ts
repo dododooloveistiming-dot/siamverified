@@ -1,7 +1,7 @@
 import "server-only";
 import { isIndexablePlace } from "./reviews";
 import { cleanMentionText, coordsOf, correctCity, inThailand, mentionsPlace } from "./place-facts.mjs";
-import { cleanPostBody } from "./blog-clean";
+import { blogBody, type PostPick } from "./blog-body";
 import fs from "node:fs";
 import path from "node:path";
 import type { PlacesBundle, Place, PlaceCard, MapMarker, Niche, CommunityBundle } from "./types";
@@ -108,6 +108,13 @@ function deriveCity(address: string | undefined | null, fallback: string): strin
   return fallback;
 }
 
+// Naver results are raw searches: 480 of the 587 venues with results had no
+// post that names them (noodle shops in Nha Trang, fortune tellers).
+function isKoreanPostAbout(name: string, title = "", snippet = ""): boolean {
+  const text = cleanMentionText(`${title} ${snippet}`);
+  return isThaiRelevantText(text) && mentionsPlace(name, text);
+}
+
 export function loadPlaces(): PlacesBundle {
   if (cache) return cache;
   const p = path.join(process.cwd(), "public", "data", "places.json");
@@ -133,10 +140,10 @@ export function loadPlaces(): PlacesBundle {
   }
   // Load Korean-mention counts (naver blog + cafe) so cards can surface a
   // KR-discovery badge. Read once before the per-place loop to amortize.
-  const naverHits = loadJsonOrEmpty<Record<string, unknown[]>>(
+  const naverHits = loadJsonOrEmpty<Record<string, PerPlaceNaverHit[]>>(
     path.join(process.cwd(), "public", "data", "per_place_naver.json"),
   );
-  const cafeHits = loadJsonOrEmpty<Record<string, unknown[]>>(
+  const cafeHits = loadJsonOrEmpty<Record<string, PerPlaceCafeHit[]>>(
     path.join(process.cwd(), "public", "data", "per_place_naver_cafe.json"),
   );
   // Opening hours. build-data.mjs sets is_open_24h from a master-CSV column
@@ -225,8 +232,10 @@ export function loadPlaces(): PlacesBundle {
     if (signals.recencyTier === "very_active") place.is_very_active = true;
     if (signals.recencyTier === "very_active" || signals.recencyTier === "active") place.is_active_recently = true;
     if (signals.foundingYear) place.founding_year = signals.foundingYear;
-    const krCount = (naverHits[place.id] || []).length + (cafeHits[place.id] || []).length;
+    const krCount = (naverHits[place.id] || []).filter((h) => isKoreanPostAbout(place.name, h.blog_title, h.blog_snippet)).length
+      + (cafeHits[place.id] || []).filter((h) => isKoreanPostAbout(place.name, h.post_title, h.post_snippet)).length;
     if (krCount > 0) place.kr_mentions = krCount;
+    place.source_badges.naver = krCount + (place.community_mentions ?? []).filter((m) => m.kind === "naver").length;
     const hoursRec = hours[place.id];
     if (hoursRec) {
       place.is_open_24h = hoursRec.open_24h;
@@ -250,6 +259,9 @@ export function loadPlaces(): PlacesBundle {
     const rank = (p: Place) => (isIndexablePlace(p) ? 1000 : 0) + p.trust_score;
     const [main, ...rest] = [...group].sort((a, b) => rank(b) - rank(a));
     for (const p of rest) p.duplicate_of = main.slug;
+    // One venue, one score, whichever of its pages a visitor lands on.
+    const score = Math.max(...group.map((p) => p.trust_score));
+    for (const p of group) p.trust_score = score;
   }
   bundle.avg_trust = bundle.places.length
     ? Math.round((trustSum / bundle.places.length) * 10) / 10
@@ -489,18 +501,17 @@ export function getPlaceMentions(placeId: string): {
   pantip: PerPlacePantipHit[];
   cafe: PerPlaceCafeHit[];
 } {
+  const name = loadPlaces().places.find((p) => p.id === placeId)?.name ?? "";
   const naverRaw = (loadPerPlace("naver")[placeId] as PerPlaceNaverHit[]) ?? [];
   const cafeRaw = (loadPerPlace("naver_cafe")[placeId] as PerPlaceCafeHit[]) ?? [];
   return {
-    // Korean matches are fuzzy — keep only ones whose title/snippet actually
-    // reference Thailand, so same-named Korean businesses are filtered out.
-    naver: naverRaw.filter((h) => isThaiRelevantText(`${h.blog_title ?? ""} ${h.blog_snippet ?? ""}`)),
+    naver: naverRaw.filter((h) => isKoreanPostAbout(name, h.blog_title, h.blog_snippet)),
     youtube: (loadPerPlace("youtube")[placeId] as PerPlaceYoutubeHit[]) ?? [],
     // Raw search results: most only share a word with the venue's name.
     pantip: ((loadPerPlace("pantip")[placeId] as PerPlacePantipHit[]) ?? [])
       .map((h) => ({ ...h, title: cleanMentionText(h.title), summary: cleanMentionText(h.summary) }))
-      .filter((h) => mentionsPlace(loadPlaces().places.find((p) => p.id === placeId)?.name ?? "", `${h.title} ${h.summary}`)),
-    cafe: cafeRaw.filter((h) => isThaiRelevantText(`${h.post_title ?? ""} ${h.post_snippet ?? ""}`)),
+      .filter((h) => mentionsPlace(name, `${h.title} ${h.summary}`)),
+    cafe: cafeRaw.filter((h) => isKoreanPostAbout(name, h.post_title, h.post_snippet)),
   };
 }
 
@@ -549,7 +560,36 @@ export type BlogPost = {
   place_slugs: string[];
   body_md: string;
   generated_at: string;
+  /** Offered to search and shown in the index. The rest are near-copies. */
+  listed: boolean;
+  /** The post search engines should use instead; its own slug when listed. */
+  canonical_slug: string;
 };
+
+const MIN_POST_PICKS = 5;
+
+// Ten title variants per city and activity ("weekend", "couple", "solo"...)
+// picked the same venues as "best", and "budget"/"premium" rested on prices
+// nobody confirmed. Only "best" and "naver" have a list of their own.
+function preparePost(x: BlogPost): BlogPost {
+  const inCity = getPlacesByNiche(x.niche as Niche).filter((p) => x.city === "thailand" || p.city.toLowerCase() === x.city);
+  // A spa filed first under wellness still belongs in the spa post, by way of
+  // its main page.
+  const good = [...new Set(inCity.map((p) => (p.duplicate_of ? getPlaceBySlug(p.duplicate_of) ?? p : p)))].filter((p) => isIndexablePlace(p));
+  const own: PostPick[] =
+    x.audience === "best" ? good.slice(0, 10).map((place) => ({ place, naver: 0 }))
+    : x.audience === "naver" ? good.map((place) => ({ place, naver: place.kr_mentions ?? 0 })).filter((k) => k.naver > 0).sort((a, b) => b.naver - a.naver).slice(0, 10)
+    : x.place_slugs.flatMap((s) => { const place = getPlaceBySlug(s); return place ? [{ place, naver: 0 }] : []; }).sort((a, b) => b.place.trust_score - a.place.trust_score);
+  const listed = (x.audience === "best" || x.audience === "naver") && own.length >= MIN_POST_PICKS;
+  return {
+    ...x,
+    title: x.audience === "best" ? `${x.city_ko} ${x.niche_ko} ${own.length}곳 비교` : x.title,
+    place_slugs: own.map((k) => k.place.slug),
+    body_md: blogBody(x, own, inCity.length),
+    listed,
+    canonical_slug: listed ? x.slug : `${x.slug.slice(0, -x.audience.length)}best`,
+  };
+}
 
 let postsCache: BlogPost[] | null = null;
 export function loadBlogPosts(): BlogPost[] {
@@ -564,11 +604,11 @@ export function loadBlogPosts(): BlogPost[] {
     // "Bookable on Klook" posts rested on a search link, not on a real booking
     // option, so they are left out (postbuild redirects them to the blog).
     const posts = (data.posts ?? []).filter((x) => !x.slug.endsWith("-bookable"));
-    const slugs = new Set(posts.map((x) => x.slug));
-    const places = new Set(loadPlaces().places.map((x) => x.slug));
-    postsCache = posts.map((x) => ({ ...x, body_md: cleanPostBody(x.body_md, (k) => slugs.has(k), (k) => places.has(k)) }));
-  } catch {
-    postsCache = [];
+    const ready = posts.map(preparePost);
+    const listed = new Set(ready.filter((x) => x.listed).map((x) => x.slug));
+    postsCache = ready.map((x) => (listed.has(x.canonical_slug) ? x : { ...x, canonical_slug: x.slug }));
+  } catch (e) {
+    throw new Error(`posts_ko.json could not be used: ${e}`);
   }
   return postsCache;
 }

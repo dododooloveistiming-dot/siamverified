@@ -1,3 +1,4 @@
+/ /en/ 301
 /en/blog/* /ko/blog/:splat 301
 /th/blog/* /ko/blog/:splat 301
 /zh/blog/* /ko/blog/:splat 301

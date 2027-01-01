@@ -165,6 +165,9 @@ function nameMap(idx: HandleIndex): Map<string, number[]> {
 
 const NAME_LIMIT = 6;
 
+// A venue filed under two categories has two rows that share a page.
+const uniqueHits = (hits: VerifyHit[]) => hits.filter((h, i) => hits.findIndex((x) => x.slug === h.slug) === i);
+
 export function lookup(idx: HandleIndex, raw: string): VerifyResult | null {
   const parsed = parseInput(raw);
   if (!parsed.key) return null;
@@ -186,7 +189,7 @@ export function lookup(idx: HandleIndex, raw: string): VerifyResult | null {
   if (needle) {
     const exact = nameMap(idx).get(needle);
     if (exact?.length) {
-      return { kind: "name", query: parsed.raw, hits: exact.slice(0, NAME_LIMIT).map((i) => toHit(idx, i)) };
+      return { kind: "name", query: parsed.raw, hits: uniqueHits(exact.map((i) => toHit(idx, i))).slice(0, NAME_LIMIT) };
     }
     if (needle.length >= 3) {
       const compact = needle.replace(/\s+/g, "");
@@ -198,7 +201,7 @@ export function lookup(idx: HandleIndex, raw: string): VerifyResult | null {
       if (partial.length) {
         // Best-scored first — trust score is the site's whole premise.
         const hits = partial.map((i) => toHit(idx, i)).sort((a, b) => b.trust - a.trust);
-        return { kind: "name", query: parsed.raw, hits: hits.slice(0, NAME_LIMIT) };
+        return { kind: "name", query: parsed.raw, hits: uniqueHits(hits).slice(0, NAME_LIMIT) };
       }
     }
   }

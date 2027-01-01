@@ -90,16 +90,23 @@ function NavDropdown({
   );
 }
 
+export type HeaderLabels = Record<
+  "cities" | "guides" | "popular" | "reference" | "allFaq" | "compare" | "more" | "categories" | "explore" | "about" | "language",
+  string
+>;
+
 export default function Header({
   lang,
   navForBusiness,
   navSaved,
   navVerify,
+  labels,
 }: {
   lang: Lang;
   navForBusiness: string;
   navSaved: string;
   navVerify: string;
+  labels: HeaderLabels;
 }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -161,9 +168,9 @@ export default function Header({
           ))}
 
           {/* Cities dropdown — promoted to primary nav because /city hub pages are high-AEO landing pages */}
-          <NavDropdown label="Cities" icon="🏙️">
+          <NavDropdown label={labels.cities} icon="🏙️">
             <div className="border-b border-ink-100 bg-ink-50/50 px-3 py-2 text-xs font-black uppercase tracking-wider text-ink-500 dark:border-ink-800 dark:bg-ink-950/40 dark:text-ink-400">
-              Cities
+              {labels.cities}
             </div>
             <div className="p-1.5">
               {HEADER_CITIES.map((c) => (
@@ -180,9 +187,9 @@ export default function Header({
           </NavDropdown>
 
           {/* Guides dropdown — surface wiki content (currently 252 city×niche pages buried) */}
-          <NavDropdown label="Guides" icon="📖" width="w-[260px]">
+          <NavDropdown label={labels.guides} icon="📖" width="w-[260px]">
             <div className="border-b border-ink-100 bg-ink-50/50 px-3 py-2 text-xs font-black uppercase tracking-wider text-ink-500 dark:border-ink-800 dark:bg-ink-950/40 dark:text-ink-400">
-              Popular guides
+              {labels.popular}
             </div>
             <div className="p-1.5">
               {[
@@ -203,7 +210,7 @@ export default function Header({
               ))}
             </div>
             <div className="border-t border-ink-100 bg-ink-50/50 px-3 py-2 text-xs font-black uppercase tracking-wider text-ink-500 dark:border-ink-800 dark:bg-ink-950/40 dark:text-ink-400">
-              Reference
+              {labels.reference}
             </div>
             <div className="p-1.5">
               <Link
@@ -211,22 +218,22 @@ export default function Header({
                 className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/40"
               >
                 <span className="text-base">❓</span>
-                <span>All FAQs</span>
+                <span>{labels.allFaq}</span>
               </Link>
               <Link
                 href={`/${lang}/compare/bangkok-vs-chiang-mai/`}
                 className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/40"
               >
                 <span className="text-base">⚖️</span>
-                <span>City vs city</span>
+                <span>{labels.compare}</span>
               </Link>
             </div>
           </NavDropdown>
 
           {/* More — leftover niches + blog */}
-          <NavDropdown label="More" width="w-[260px]">
+          <NavDropdown label={labels.more} width="w-[260px]">
             <div className="border-b border-ink-100 bg-ink-50/50 px-3 py-2 text-xs font-black uppercase tracking-wider text-ink-500 dark:border-ink-800 dark:bg-ink-950/40 dark:text-ink-400">
-              More categories
+              {labels.categories}
             </div>
             <div className="p-1.5">
               {/* diving lives in primary already; show wellness/cooking/coworking + the 4th primary fallback */}
@@ -249,7 +256,7 @@ export default function Header({
               ))}
             </div>
             <div className="border-t border-ink-100 bg-ink-50/50 px-3 py-2 text-xs font-black uppercase tracking-wider text-ink-500 dark:border-ink-800 dark:bg-ink-950/40 dark:text-ink-400">
-              Explore
+              {labels.explore}
             </div>
             <div className="p-1.5">
               {lang === "ko" && (<Link
@@ -257,7 +264,7 @@ export default function Header({
                 className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-bold text-emerald-700 transition hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-950/40"
               >
                 <span className="text-base">✍️</span>
-                <span>Korean Travel Blog</span>
+                <span>태국 여행 블로그</span>
               </Link>)}
               {OWNER_BACKEND && (<Link
                 href="/for-business"
@@ -271,7 +278,7 @@ export default function Header({
                 className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/40"
               >
                 <span className="text-base">ℹ️</span>
-                <span>About &amp; Contact</span>
+                <span>{labels.about}</span>
               </Link>
             </div>
           </NavDropdown>
@@ -290,7 +297,7 @@ export default function Header({
             value={lang}
             onChange={(e) => switchLang(e.target.value)}
             className="hidden rounded-md border border-ink-200 bg-transparent px-2 py-1.5 text-xs font-semibold dark:border-ink-700 sm:block"
-            aria-label="Language"
+            aria-label={labels.language}
           >
             {SUPPORTED_LANGS.map((l) => <option key={l} value={l}>{l.toUpperCase()}</option>)}
           </select>
@@ -328,7 +335,7 @@ export default function Header({
           >
             {/* Cities first — most useful nav for tourists */}
             <div className="px-4 pb-1 pt-4 text-xs font-black uppercase tracking-wider muted">
-              🏙️ Cities
+              🏙️ {labels.cities}
             </div>
             <ul className="grid grid-cols-2 gap-2 px-4 pb-3">
               {HEADER_CITIES.map((c) => (
@@ -346,7 +353,7 @@ export default function Header({
             </ul>
 
             <div className="border-t border-ink-100 px-4 pb-1 pt-3 text-xs font-black uppercase tracking-wider muted dark:border-ink-800">
-              🏷️ Categories
+              🏷️ {labels.categories}
             </div>
             <ul className="grid grid-cols-2 gap-2 px-4 pb-3">
               {NAV_NICHES.map((n) => (
@@ -364,7 +371,7 @@ export default function Header({
             </ul>
 
             <div className="border-t border-ink-100 px-4 pb-2 pt-3 text-xs font-black uppercase tracking-wider muted dark:border-ink-800">
-              📖 Wiki / Reference
+              📖 {labels.guides}
             </div>
             <div className="px-4 pb-3">
               <Link
@@ -372,7 +379,7 @@ export default function Header({
                 onClick={() => setOpen(false)}
                 className="mb-1.5 flex items-center justify-between rounded-xl border border-ink-100 bg-white px-3 py-3 text-sm font-medium dark:border-ink-800 dark:bg-ink-900"
               >
-                <span>🧘 Sample guide — Bangkok yoga</span>
+                <span>🧘 Bangkok yoga</span>
                 <span className="text-ink-400">→</span>
               </Link>
               <Link
@@ -380,7 +387,7 @@ export default function Header({
                 onClick={() => setOpen(false)}
                 className="mb-1.5 flex items-center justify-between rounded-xl border border-ink-100 bg-white px-3 py-3 text-sm font-medium dark:border-ink-800 dark:bg-ink-900"
               >
-                <span>❓ All FAQs</span>
+                <span>❓ {labels.allFaq}</span>
                 <span className="text-ink-400">→</span>
               </Link>
               <Link
@@ -388,7 +395,7 @@ export default function Header({
                 onClick={() => setOpen(false)}
                 className="mb-1.5 flex items-center justify-between rounded-xl border border-ink-100 bg-white px-3 py-3 text-sm font-medium dark:border-ink-800 dark:bg-ink-900"
               >
-                <span>⚖️ Compare cities</span>
+                <span>⚖️ {labels.compare}</span>
                 <span className="text-ink-400">→</span>
               </Link>
               {lang === "ko" && (<Link
@@ -396,7 +403,7 @@ export default function Header({
                 onClick={() => setOpen(false)}
                 className="mb-1.5 flex items-center justify-between rounded-xl border border-ink-100 bg-white px-3 py-3 text-sm font-bold dark:border-ink-800 dark:bg-ink-900"
               >
-                <span>✍️ Korean Travel Blog</span>
+                <span>✍️ 태국 여행 블로그</span>
                 <span className="text-ink-400">→</span>
               </Link>)}
             </div>
@@ -410,7 +417,7 @@ export default function Header({
                 <span>🏢 For Business — Claim your listing</span>
                 <span>→</span>
               </Link>)}
-              <div className="muted mb-2 text-xs">Language</div>
+              <div className="muted mb-2 text-xs">{labels.language}</div>
               <div className="flex flex-wrap gap-1.5">
                 {SUPPORTED_LANGS.map((l) => (
                   <button

@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
   const T: Loc<{ title: string; desc: string }> = {
     en: {
       title: `Trust Score methodology — how we rank ${SITE.name} listings`,
-      desc: `How Verified Thai computes its 0-100 trust score: cross-source verification (Google + Reddit + Naver + Pantip + YouTube + website) plus enrichment signals (archive.org age, DNS infrastructure, review recency).`,
+      desc: `How the 0-100 Verified Thai score is built from public sources, what raises or lowers it, and what it does not tell you about a venue.`,
     },
     ko: {
       title: `신뢰 점수 산정 방법 — Verified Thai는 어떻게 순위를 매기는가`,

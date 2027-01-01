@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaSentences } from "@/lib/meta-text";
 import { COMPARE_PAIRS } from "@/lib/cities";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -126,7 +127,7 @@ export async function generateMetadata({
   const md = tf("cmp_meta_desc", params.lang, { a: a.label, b: b.label });
   return {
     title: `${tf("cmp_meta_title", params.lang, { a: a.label, b: b.label })} · ${SITE.name}`,
-    description: md,
+    description: metaSentences(md),
     alternates: {
       canonical: url,
       languages: withXDefault(Object.fromEntries(
@@ -135,7 +136,7 @@ export async function generateMetadata({
     },
     openGraph: {
       title: tf("city_vs", params.lang, { a: a.label, b: b.label }),
-      description: md,
+      description: metaSentences(md),
       url,
       type: "article",
       images: genericOgImage(tf("city_vs", params.lang, { a: a.label, b: b.label }), md, "⚖️"),

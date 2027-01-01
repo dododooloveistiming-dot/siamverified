@@ -19,9 +19,9 @@ export async function generateMetadata({
 }: {
   params: { lang: Lang };
 }): Promise<Metadata> {
-  const title = `Korean travel blog — ${SITE.name}`;
+  const title = `태국 여행 블로그 — 스파·무에타이·요가·다이빙 | ${SITE.name}`;
   const description =
-    "태국 여행자를 위한 무에타이 / 요가 / 다이빙 / 스파 추천 가이드. 데이터 기반, 광고비 없음.";
+    "방콕·치앙마이·푸켓·파타야의 스파, 무에타이, 요가, 다이빙, 쿠킹 클래스를 공개 자료로 비교했습니다. 확인된 정보와 확인하지 못한 정보를 함께 적었습니다.";
   const url = `${SITE.origin}/${params.lang}/blog/`;
   return {
     title,
@@ -34,7 +34,7 @@ export async function generateMetadata({
 }
 
 export default function BlogIndex({ params }: { params: { lang: Lang } }) {
-  const posts = loadBlogPosts();
+  const posts = loadBlogPosts().filter((p) => p.listed);
 
   // Group by niche for browsing
   const byNiche = new Map<string, typeof posts>();
@@ -47,11 +47,11 @@ export default function BlogIndex({ params }: { params: { lang: Lang } }) {
     <main className="mx-auto max-w-5xl px-4 py-10">
       <header>
         <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
-          Korean travel blog
+          태국 여행 블로그
         </h1>
         <p className="mt-2 text-sm muted">
-          한국 여행자를 위한 태국 무에타이 / 요가 / 다이빙 / 스파 추천 가이드.
-          데이터 기반, 광고비 없음. <span className="font-bold">{posts.length}개 글</span>.
+          스파, 무에타이, 요가, 다이빙, 쿠킹 클래스를 공개 자료로 비교합니다.
+          돈을 받고 순서를 정하지 않습니다. <span className="font-bold">{posts.length}개 글</span>.
         </p>
       </header>
 
@@ -93,7 +93,7 @@ export default function BlogIndex({ params }: { params: { lang: Lang } }) {
                             {post.title}
                           </h3>
                           <div className="mt-1 text-xs muted">
-                            {post.place_slugs.length}곳 추천
+                            {post.place_slugs.length}곳 비교
                           </div>
                         </div>
                       </Link>

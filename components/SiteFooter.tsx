@@ -9,7 +9,7 @@ export default function SiteFooter({ lang }: { lang: Lang }) {
         {/* From our family — sibling sites */}
         <div className="mb-8">
           <div className="mb-3 text-xs uppercase tracking-wide font-bold text-ink-900 dark:text-ink-100">
-            From our family
+            {t("ui_family", lang)}
           </div>
           <div className="grid gap-3 sm:grid-cols-3 text-xs">
             <a
@@ -20,7 +20,7 @@ export default function SiteFooter({ lang }: { lang: Lang }) {
               <div className="mt-1 leading-snug">
                 Yoga · spa · muay thai · diving · cooking · coworking · wellness directory.
               </div>
-              <div className="mt-1 text-xs uppercase tracking-wide opacity-60">You are here</div>
+              <div className="mt-1 text-xs uppercase tracking-wide opacity-60">{t("ui_here", lang)}</div>
             </a>
             <a
               href="https://thailandgolfguide.com"
@@ -50,49 +50,49 @@ export default function SiteFooter({ lang }: { lang: Lang }) {
         {/* Wiki / guides navigation */}
         <div className="mb-6 grid grid-cols-2 gap-4 text-xs sm:grid-cols-5">
           <div>
-            <div className="mb-2 font-bold uppercase tracking-wide text-ink-700 dark:text-ink-300">Cities</div>
-            <ul className="space-y-1">
-              <li><a href={`/${lang}/city/bangkok/`} className="hover:underline">🏙️ Bangkok</a></li>
-              <li><a href={`/${lang}/city/chiang-mai/`} className="hover:underline">🏔️ Chiang Mai</a></li>
-              <li><a href={`/${lang}/city/phuket/`} className="hover:underline">🏝️ Phuket</a></li>
-              <li><a href={`/${lang}/city/pattaya/`} className="hover:underline">🏖️ Pattaya</a></li>
-              <li><a href={`/${lang}/city/hua-hin/`} className="hover:underline">🌅 Hua Hin</a></li>
-              <li><a href={`/${lang}/city/koh-samui/`} className="hover:underline">🌴 Koh Samui</a></li>
+            <div className="mb-2 font-bold uppercase tracking-wide text-ink-700 dark:text-ink-300">{t("ui_cities", lang)}</div>
+            <ul>
+              <li><a href={`/${lang}/city/bangkok/`} className="inline-flex min-h-[32px] items-center hover:underline">🏙️ Bangkok</a></li>
+              <li><a href={`/${lang}/city/chiang-mai/`} className="inline-flex min-h-[32px] items-center hover:underline">🏔️ Chiang Mai</a></li>
+              <li><a href={`/${lang}/city/phuket/`} className="inline-flex min-h-[32px] items-center hover:underline">🏝️ Phuket</a></li>
+              <li><a href={`/${lang}/city/pattaya/`} className="inline-flex min-h-[32px] items-center hover:underline">🏖️ Pattaya</a></li>
+              <li><a href={`/${lang}/city/hua-hin/`} className="inline-flex min-h-[32px] items-center hover:underline">🌅 Hua Hin</a></li>
+              <li><a href={`/${lang}/city/koh-samui/`} className="inline-flex min-h-[32px] items-center hover:underline">🌴 Koh Samui</a></li>
             </ul>
           </div>
           <div>
-            <div className="mb-2 font-bold uppercase tracking-wide text-ink-700 dark:text-ink-300">Guides</div>
-            <ul className="space-y-1">
-              <li><a href={lang === "en" ? "/en/c/yoga-pilates/bangkok/" : `/${lang}/guide/bangkok-yoga-pilates/`} className="hover:underline">Bangkok yoga</a></li>
-              <li><a href={lang === "en" ? "/en/c/spa/phuket/" : `/${lang}/guide/phuket-spa/`} className="hover:underline">Phuket spa</a></li>
-              <li><a href={lang === "en" ? "/en/c/muay-thai/chiang-mai/" : `/${lang}/guide/chiang-mai-muay-thai/`} className="hover:underline">Chiang Mai Muay Thai</a></li>
-              <li><a href={lang === "en" ? "/en/c/spa/bangkok/" : `/${lang}/guide/bangkok-spa/`} className="hover:underline">Bangkok spa</a></li>
-              <li><a href={`/${lang}/guide/bangkok-coworking/`} className="hover:underline">Bangkok coworking</a></li>
+            <div className="mb-2 font-bold uppercase tracking-wide text-ink-700 dark:text-ink-300">{t("ui_guides", lang)}</div>
+            <ul>
+              <li><a href={lang === "en" ? "/en/c/yoga-pilates/bangkok/" : `/${lang}/guide/bangkok-yoga-pilates/`} className="inline-flex min-h-[32px] items-center hover:underline">Bangkok yoga</a></li>
+              <li><a href={lang === "en" ? "/en/c/spa/phuket/" : `/${lang}/guide/phuket-spa/`} className="inline-flex min-h-[32px] items-center hover:underline">Phuket spa</a></li>
+              <li><a href={lang === "en" ? "/en/c/muay-thai/chiang-mai/" : `/${lang}/guide/chiang-mai-muay-thai/`} className="inline-flex min-h-[32px] items-center hover:underline">Chiang Mai Muay Thai</a></li>
+              <li><a href={lang === "en" ? "/en/c/spa/bangkok/" : `/${lang}/guide/bangkok-spa/`} className="inline-flex min-h-[32px] items-center hover:underline">Bangkok spa</a></li>
+              <li><a href={`/${lang}/guide/bangkok-coworking/`} className="inline-flex min-h-[32px] items-center hover:underline">Bangkok coworking</a></li>
             </ul>
           </div>
           <div>
-            <div className="mb-2 font-bold uppercase tracking-wide text-ink-700 dark:text-ink-300">Compare</div>
-            <ul className="space-y-1">
-              <li><a href={`/${lang}/compare/bangkok-vs-chiang-mai/`} className="hover:underline">Bangkok vs Chiang Mai</a></li>
-              <li><a href={`/${lang}/compare/phuket-vs-koh-samui/`} className="hover:underline">Phuket vs Koh Samui</a></li>
-              <li><a href={`/${lang}/compare/bangkok-vs-phuket/`} className="hover:underline">Bangkok vs Phuket</a></li>
+            <div className="mb-2 font-bold uppercase tracking-wide text-ink-700 dark:text-ink-300">{t("ui_compare", lang)}</div>
+            <ul>
+              <li><a href={`/${lang}/compare/bangkok-vs-chiang-mai/`} className="inline-flex min-h-[32px] items-center hover:underline">Bangkok vs Chiang Mai</a></li>
+              <li><a href={`/${lang}/compare/phuket-vs-koh-samui/`} className="inline-flex min-h-[32px] items-center hover:underline">Phuket vs Koh Samui</a></li>
+              <li><a href={`/${lang}/compare/bangkok-vs-phuket/`} className="inline-flex min-h-[32px] items-center hover:underline">Bangkok vs Phuket</a></li>
             </ul>
           </div>
           <div>
             <div className="mb-2 font-bold uppercase tracking-wide text-ink-700 dark:text-ink-300">FAQ</div>
-            <ul className="space-y-1">
-              <li><a href={`/${lang}/faq/`} className="hover:underline">All FAQs</a></li>
-              <li><a href={`/${lang}/faq/padi-cost-thailand/`} className="hover:underline">PADI cost?</a></li>
-              <li><a href={`/${lang}/faq/thai-massage-price/`} className="hover:underline">Thai massage price?</a></li>
-              <li><a href={`/${lang}/faq/yoga-retreat-thailand-cost/`} className="hover:underline">Yoga retreat cost?</a></li>
+            <ul>
+              <li><a href={`/${lang}/faq/`} className="inline-flex min-h-[32px] items-center hover:underline">{t("ui_all_faq", lang)}</a></li>
+              <li><a href={`/${lang}/faq/padi-cost-thailand/`} className="inline-flex min-h-[32px] items-center hover:underline">PADI cost?</a></li>
+              <li><a href={`/${lang}/faq/thai-massage-price/`} className="inline-flex min-h-[32px] items-center hover:underline">Thai massage price?</a></li>
+              <li><a href={`/${lang}/faq/yoga-retreat-thailand-cost/`} className="inline-flex min-h-[32px] items-center hover:underline">Yoga retreat cost?</a></li>
             </ul>
           </div>
           <div>
-            <div className="mb-2 font-bold uppercase tracking-wide text-ink-700 dark:text-ink-300">Business</div>
-            <ul className="space-y-1">
-              <li><a href={`/${lang}/about/`} className="hover:underline">About &amp; Contact</a></li>
-              {OWNER_BACKEND && <li><a href="/dashboard" className="hover:underline">Claim your listing</a></li>}
-              {OWNER_BACKEND && <li><a href="/auth/signin" className="hover:underline">Sign in</a></li>}
+            <div className="mb-2 font-bold uppercase tracking-wide text-ink-700 dark:text-ink-300">{SITE.name}</div>
+            <ul>
+              <li><a href={`/${lang}/about/`} className="inline-flex min-h-[32px] items-center hover:underline">{t("ui_about", lang)}</a></li>
+              {OWNER_BACKEND && <li><a href="/dashboard" className="inline-flex min-h-[32px] items-center hover:underline">Claim your listing</a></li>}
+              {OWNER_BACKEND && <li><a href="/auth/signin" className="inline-flex min-h-[32px] items-center hover:underline">Sign in</a></li>}
             </ul>
           </div>
         </div>
@@ -109,7 +109,7 @@ export default function SiteFooter({ lang }: { lang: Lang }) {
                 <a key={p} href={`/${lang}/${p}/`} className="inline-flex min-h-[32px] items-center hover:underline">{t(`ft_${p}`, lang)}</a>
               ))}
             </div>
-            <div>Sources: {TRUST_SOURCES.join(" · ")}</div>
+            <div>{t("ui_sources", lang)} {TRUST_SOURCES.join(" · ")}</div>
           </div>
         </div>
       </div>

@@ -564,7 +564,7 @@ function PlaceCard({ p, lang, fallbackEmoji, filterBeginner }: { p: PlaceCardDat
               className="rounded-full bg-rose-50 px-2 py-0.5 font-bold text-rose-800 dark:bg-rose-950/30 dark:text-rose-300"
               title={`${p.kr_mentions} mentions across Naver blogs + cafes`}
             >
-              🇰🇷 {p.kr_mentions} mentions
+              🇰🇷 Naver {p.kr_mentions}
             </span>
           )}
           {p.languages.ja && (

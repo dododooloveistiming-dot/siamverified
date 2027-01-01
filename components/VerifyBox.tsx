@@ -65,7 +65,7 @@ function HitCard({
           </div>
           <div className="text-sm muted">
             {hit.rating
-              ? fill(s.googleLine, { rating: hit.rating, n: hit.reviewCount.toLocaleString("en-US") })
+              ? !hit.reviewCount ? `★ ${hit.rating} (Google)` : fill(s.googleLine, { rating: hit.rating, n: hit.reviewCount.toLocaleString("en-US") })
               : s.noRating}
           </div>
           {badges(hit, s).length > 0 && (
@@ -109,7 +109,7 @@ export default function VerifyBox({
     loadStarted.current = true;
     setLoading(true);
     try {
-      const res = await fetch("/data/handles.json");
+      const res = await fetch("/verify-index.json");
       if (res.ok) setIndex((await res.json()) as HandleIndex);
     } catch {
       loadStarted.current = false;   // let a later keystroke retry

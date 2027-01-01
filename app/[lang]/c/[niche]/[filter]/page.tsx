@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaSentences } from "@/lib/meta-text";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPlacesByNiche } from "@/lib/data";
@@ -218,7 +219,7 @@ export async function generateMetadata({
   const md = def.metaDesc[lang] ?? def.metaDesc.en;
   return {
     title: mt(nName),
-    description: md(nName),
+    description: metaSentences(md(nName)),
     alternates: {
       canonical: url,
       languages: withXDefault(Object.fromEntries(
@@ -227,7 +228,7 @@ export async function generateMetadata({
     },
     openGraph: {
       title: mt(nName),
-      description: md(nName),
+      description: metaSentences(md(nName)),
       url,
       images: genericOgImage(mt(nName), md(nName), NICHE_META[niche].emoji),
     },

@@ -3,11 +3,13 @@ import AdSlot from "@/components/AdSlot";
 import { OWNER_BACKEND } from "@/lib/features";
 import Link from "next/link";
 import { loadPlaces, getTopPlacesPerNiche, getTopPlaces, getPlaceBySlug } from "@/lib/data";
-import { SITE, SUPPORTED_LANGS, TRUST_SOURCES, t, tf, withXDefault } from "@/lib/i18n";
+import { SITE, SUPPORTED_LANGS, TRUST_SOURCES, resolveVerifyStrings, t, tf, withXDefault } from "@/lib/i18n";
 import type { Lang, Niche, Place } from "@/lib/types";
 import { NICHE_META, nicheName, nicheTagline } from "@/lib/types";
 import { orderedNiches, isKoreanPopular } from "@/lib/niches";
 import SafeImg from "@/components/SafeImg";
+import VerifyBox from "@/components/VerifyBox";
+import JsonLd, { ORGANIZATION } from "@/components/JsonLd";
 import WishlistButton from "@/components/WishlistButton";
 import RecentlyViewed from "@/components/RecentlyViewed";
 import { currentSeason, monthName, MONTH_SLUGS } from "@/lib/seasons";
@@ -73,12 +75,19 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
 
   // Trending in Bangkok: top places in Bangkok across all niches
   const bangkokPicks = loadPlaces().places
-    .filter((p) => p.city?.toLowerCase() === "bangkok" && p.top_photo_url)
+    .filter((p) => p.city?.toLowerCase() === "bangkok" && p.top_photo_url && !p.duplicate_of)
     .sort((a, b) => b.trust_score - a.trust_score)
     .slice(0, 6);
 
   return (
     <main className="pb-20">
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          ORGANIZATION,
+          { "@type": "WebSite", "@id": `${SITE.origin}/#website`, name: SITE.name, url: SITE.origin, inLanguage: SUPPORTED_LANGS, publisher: { "@id": ORGANIZATION["@id"] } },
+        ],
+      }} />
       {/* HERO — full-bleed photo with overlay */}
       <section className="relative isolate overflow-hidden">
         <div className="absolute inset-0">
@@ -117,12 +126,12 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
           {/* Primary CTA — the verify tool. Social referrals arrive with a
               specific venue in mind, so give them the lookup before the
               browse links. */}
-          <Link
-            href={`/${lang}/verify/`}
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-emerald-500/25 transition hover:bg-emerald-400"
-          >
-            🔎 {t("verify_h1", lang)}
-          </Link>
+          <div className="mt-8 max-w-2xl rounded-2xl bg-white p-4 text-ink-900 shadow-lg dark:bg-ink-900 dark:text-ink-50">
+            <Link href={`/${lang}/verify/`} className="mb-2 inline-flex min-h-[32px] items-center font-bold hover:underline">
+              🔎 {t("verify_h1", lang)}
+            </Link>
+            <VerifyBox lang={lang} strings={resolveVerifyStrings(lang, bundle.total)} />
+          </div>
 
           {/* Quick paths — the collections people arrive searching for
               (sauna, pilates) rather than our internal niche buckets, plus a
@@ -368,7 +377,7 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
                     <div className="mt-3 flex items-center gap-1 text-xs text-white/75">
                       <span>★</span>
                       <span className="truncate">{topThree[0].name}</span>
-                      {topThree[1] && <span className="ml-1">+ {topThree.length - 1} more</span>}
+                      {topThree[1] && <span className="ml-1 shrink-0">{tf("ui_n_more", lang, { n: count - 1 })}</span>}
                     </div>
                   )}
                   {!isReady && (

@@ -1,4 +1,5 @@
 import type { Lang } from "./types";
+import { EXTRA } from "./i18n-extra";
 import uiI18n from "../public/data/ui_i18n.json";
 import { DEFAULT_LANG } from "./site";
 import type { VerifyStrings } from "./verify";
@@ -887,7 +888,7 @@ export function t(key: TKey, lang: Lang): string {
   // where `k` comes from scraped data) can bypass that guarantee at
   // runtime — fall back to the raw key instead of crashing on `undefined[lang]`.
   if (!node) return String(key);
-  return node[lang] ?? UI_I18N[key as string]?.[lang] ?? node[DEFAULT_LANG];
+  return node[lang] ?? UI_I18N[key as string]?.[lang] ?? EXTRA[lang]?.[key as string] ?? node[DEFAULT_LANG];
 }
 
 // Strings CategoryClient ("use client") needs, pre-resolved server-side by
@@ -941,6 +942,15 @@ export function resolveCategoryStrings(lang: Lang): CategoryStrings {
     noMatches: t("no_matches", lang),
     tryRemoveFilters: t("try_remove_filters", lang),
     loadMore: t("load_more", lang),
+  };
+}
+
+// Header is a client component, so its words are resolved here too.
+export function resolveHeaderLabels(lang: Lang) {
+  return {
+    cities: t("ui_cities", lang), guides: t("ui_guides", lang), popular: t("ui_popular", lang), reference: t("ui_reference", lang),
+    allFaq: t("ui_all_faq", lang), compare: t("ui_compare", lang), more: t("ui_more", lang), categories: t("ui_categories", lang),
+    explore: t("ui_explore", lang), about: t("ui_about", lang), language: t("ui_language", lang),
   };
 }
 

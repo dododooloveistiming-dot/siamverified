@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaSentences } from "@/lib/meta-text";
 import Link from "next/link";
 import { SITE, SUPPORTED_LANGS, t, tf, withXDefault } from "@/lib/i18n";
 import type { Lang } from "@/lib/types";
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
   const { lang } = params;
   const url = `${SITE.origin}/${lang}/w/`;
   const title = `${t("coll_hub_h1", lang)} — ${SITE.name}`;
-  const description = t("coll_hub_sub", lang);
+  const description = metaSentences(t("coll_hub_sub", lang));
   return {
     title,
     description,

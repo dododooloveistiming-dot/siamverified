@@ -191,21 +191,21 @@ export default function GuidePage({
           <h2 className="text-xl font-bold tracking-tight">{t("g_summary", lang)}</h2>
           <dl className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
             <SummaryCard label={t("g_card_verified", lang)} value={places.length} />
-            <SummaryCard
+            {koFriendlyCount > 0 && <SummaryCard
               label={t("filter_korean_friendly", lang)}
               value={koFriendlyCount}
               sub={tf("g_of_top", lang, { n: places.length })}
-            />
-            <SummaryCard
+            />}
+            {beginnerCount > 0 && <SummaryCard
               label={t("filter_beginner", lang)}
               value={beginnerCount}
               sub={tf("g_of_top", lang, { n: places.length })}
-            />
-            <SummaryCard
+            />}
+            {priceLo ? <SummaryCard
               label={t("g_card_price", lang)}
-              value={priceLo ? `฿${priceLo.toLocaleString("en-US")}+` : "—"}
-              sub={priceHi && priceLo ? tf("g_to_price", lang, { n: priceHi.toLocaleString("en-US") }) : ""}
-            />
+              value={`฿${priceLo.toLocaleString("en-US")}+`}
+              sub={priceHi ? tf("g_to_price", lang, { n: priceHi.toLocaleString("en-US") }) : ""}
+            /> : null}
           </dl>
         </section>
 
@@ -215,7 +215,7 @@ export default function GuidePage({
             {tf("g_list_title", lang, { n: places.length })}
           </h2>
           <p className="mt-1 text-sm muted">
-            {t("g_list_sub", lang)}
+            {t("score_note", lang)}
           </p>
           <ol className="mt-5 space-y-3">
             {places.map((p, i) => (

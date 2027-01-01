@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaSentences } from "@/lib/meta-text";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadPlaces, getPlacesByNiche, toMapMarker } from "@/lib/data";
@@ -94,7 +95,7 @@ const CONTENT: Record<Kind, Loc<Content>> = {
     en: {
       h1: (c, n) => `Most established ${n} in ${c} (5+ years operating)`,
       intro: (c, n, k) => `${k} ${n} venues in ${c} have a documented archive.org footprint going back at least 5 years. We surface them here because long-tenure is one of the few trust signals that can't be manufactured overnight — and most travel directories don't check.`,
-      desc: (c, n) => `Long-running ${n} venues in ${c}, verified via archive.org footprint. Cross-checked across Google · Reddit · Naver · Pantip · YouTube. No paid placement.`,
+      desc: (c, n) => `${n} venues in ${c} whose websites have been online for 5 years or more, according to archive.org. No paid placement.`,
       crumbLabel: "Established",
       heroBgLight: "from-amber-50/60",
       heroBgDark: "dark:from-amber-950/20",
@@ -266,14 +267,14 @@ export async function generateMetadata({
   const title = `${content.h1(city.label, nName)} | ${SITE.name}`;
   return {
     title,
-    description: content.desc(city.label, nName),
+    description: metaSentences(content.desc(city.label, nName)),
     alternates: {
       canonical: url,
       languages: withXDefault(Object.fromEntries(
         SUPPORTED_LANGS.map((l) => [l, `${SITE.origin}/${l}/best/${params.slug}/`]),
       )),
     },
-    openGraph: { title, description: content.desc(city.label, nName), url, type: "article", images: genericOgImage(title, content.desc(city.label, nName), NICHE_META[parsed.niche].emoji) },
+    openGraph: { title, description: metaSentences(content.desc(city.label, nName)), url, type: "article", images: genericOgImage(title, metaSentences(content.desc(city.label, nName)), NICHE_META[parsed.niche].emoji) },
   };
 }
 
@@ -400,7 +401,8 @@ export default function BestPage({ params }: { params: { lang: Lang; slug: strin
             );
           })()}
 
-          <ol className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <p className="mt-8 text-sm muted">{t("score_note", lang)}</p>
+          <ol className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {places.map((p, i) => (
               <li key={p.id}>
                 <Link

@@ -8,6 +8,7 @@ import { NICHE_META, nicheName } from "@/lib/types";
 import SafeImg from "@/components/SafeImg";
 import BlogMarkdown from "@/components/BlogMarkdown";
 import { genericOgImage } from "@/lib/og";
+import { metaSentences } from "@/lib/meta-text";
 
 export const dynamic = "force-static";
 
@@ -29,18 +30,14 @@ export async function generateMetadata({
   // URLs as full hreflang alternates was 1,368 near-duplicate pages with a
   // mismatched inLanguage signal. Only /ko/ is the real page; every other
   // locale canonicalizes to it and is noindexed so it can't rank/duplicate.
-  const koUrl = `${SITE.origin}/ko/blog/${post.slug}/`;
+  const koUrl = `${SITE.origin}/ko/blog/${post.canonical_slug}/`;
   const url = `${SITE.origin}/${params.lang}/blog/${post.slug}/`;
-  const description = post.body_md
-    .replace(/[#*>\-`\[\]()]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 160);
+  const description = metaSentences(post.body_md.split("\n\n")[0]);
   return {
     title: `${post.title} | ${SITE.name}`,
     description,
     alternates: { canonical: koUrl },
-    ...(params.lang !== "ko" ? { robots: { index: false, follow: true } } : {}),
+    ...(params.lang !== "ko" || !post.listed ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: post.title,
       description,
@@ -116,7 +113,7 @@ export default function BlogPostPage({
               </Link>
               <span className="mx-2">/</span>
               <Link href={`/${params.lang}/blog/`} className="hover:underline">
-                Blog
+                블로그
               </Link>
               <span className="mx-2">/</span>
               <span className="truncate">{post.title}</span>
@@ -135,6 +132,14 @@ export default function BlogPostPage({
 
         {/* BODY + picks */}
         <article className="mx-auto max-w-3xl px-4">
+          {post.canonical_slug !== post.slug && (
+            <p className="mt-6 rounded-xl border border-ink-200 p-4 text-sm dark:border-ink-700">
+              이 글은 대표 글로 합쳤습니다.{" "}
+              <Link href={`/ko/blog/${post.canonical_slug}/`} className="font-bold text-emerald-700 underline dark:text-emerald-400">
+                {getBlogPostBySlug(post.canonical_slug)?.title}
+              </Link>
+            </p>
+          )}
           <BlogMarkdown source={post.body_md} lang={params.lang} />
 
           {/* CTA — go to listings */}
@@ -157,7 +162,7 @@ export default function BlogPostPage({
           {/* BACK */}
           <div className="mt-8 text-xs muted">
             <Link href={`/${params.lang}/blog/`} className="hover:underline">
-              ← Korean blog 인덱스
+              ← 블로그 전체 글
             </Link>
           </div>
         </article>

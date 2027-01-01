@@ -4,7 +4,7 @@ import { placeOgImage } from "@/lib/og";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadPlaces, getPlaceBySlug, getSimilarPlaces, getNearbyPlaces, getPlaceMentions, getOwnerProfile, getReplyTimeStats, getYoutubeSearch, toMapMarker } from "@/lib/data";
-import { getPlaceSignals, emailProviderLabel, trustBreakdown, formatSubs } from "@/lib/signals";
+import { getPlaceSignals, trustBreakdown, formatSubs } from "@/lib/signals";
 import { SITE, SUPPORTED_LANGS, T, t, tf, withXDefault } from "@/lib/i18n";
 import { hasEnoughDetail, isIndexablePlace } from "@/lib/reviews";
 import { buildPlaceFaqs } from "@/lib/place-faqs";
@@ -31,6 +31,7 @@ import { hasEnoughGuidePlaces } from "@/lib/guides";
 import { hasCityNiche } from "@/lib/city-niche";
 import { areaOf, nearestStation } from "@/lib/area";
 import { monthYear } from "@/lib/dates";
+import { metaText } from "@/lib/meta-text";
 import ShareButton from "@/components/ShareButton";
 import WishlistButton from "@/components/WishlistButton";
 import PlaceMap from "@/components/PlaceMap";
@@ -66,19 +67,15 @@ export async function generateMetadata({ params }: { params: { lang: Lang; slug:
   if (!place) return {};
   const url = `${SITE.origin}/${params.lang}/place/${place.slug}/`;
   const cat = nicheName(place.niche, params.lang);
+  const station = nearestStation(place);
   return {
     title: `${place.name} — ${cat} | ${SITE.name}`,
-    description: (() => {
-      const parts: string[] = [];
-      parts.push(`${cat} in ${place.city}, Thailand`);
-      if (place.rating && place.review_count) parts.push(`★ ${place.rating.toFixed(1)} · ${place.review_count.toLocaleString("en-US")} reviews`);
-      if (place.trust_score) parts.push(`Trust ${place.trust_score}/100`);
-      if (place.is_beginner_friendly) parts.push("Beginner-friendly");
-      const signals = getPlaceSignals(place.id);
-      if (signals.govCert?.type === "sha") parts.push("SHA Certified");
-      if (place.price_min_thb > 0) parts.push(`from ฿${place.price_min_thb.toLocaleString("en-US")}`);
-      return parts.join(" · ") + ". " + t("sources_pitch", params.lang) + ".";
-    })(),
+    description: metaText([
+      tf("pl_answer", params.lang, { name: place.name, niche: cat, where: [areaOf(place), place.city || t("country_thailand", params.lang)].filter(Boolean).join(", ") }),
+      station && tf("pl_station", params.lang, { station: station.name, m: station.meters }),
+      place.checked_on && tf("pl_checked", params.lang, { date: monthYear(place.checked_on, params.lang) }),
+      `${t("trust_score", params.lang)}: ${place.trust_score}/100.`,
+    ]),
     robots: isIndexablePlace(place) || place.duplicate_of
       ? undefined
       : { index: false, follow: true },
@@ -293,22 +290,22 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
             )}
             {place.is_beginner_friendly && (
               <span className="rounded-full bg-sky-100 px-2.5 py-0.5 font-semibold text-sky-800 dark:bg-sky-950/40 dark:text-sky-300">
-                🟢 Beginner-friendly
+                🟢 {t("filter_beginner", lang)}
               </span>
             )}
             {place.languages.ko && (
               <span className="rounded-full bg-ink-100 px-2.5 py-0.5 font-semibold dark:bg-ink-800">
-                🇰🇷 Korean OK
+                🇰🇷 {t("filter_korean_friendly", lang)}
               </span>
             )}
             {place.languages.ja && (
               <span className="rounded-full bg-ink-100 px-2.5 py-0.5 font-semibold dark:bg-ink-800">
-                🇯🇵 Japanese OK
+                🇯🇵 {t("ui_ja_ok", lang)}
               </span>
             )}
             {place.is_open_24h && (
               <span className="rounded-full bg-ink-100 px-2.5 py-0.5 font-semibold dark:bg-ink-800">
-                🌙 24h
+                🌙 {t("filter_24h", lang)}
               </span>
             )}
             {place.is_suspected_viral && (
@@ -336,7 +333,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
               ...(OWNER_BACKEND ? [{ href: "#book", label: `📩 ${t("toc_book", lang)}` }] : []),
             ].map((a) => (
               <li key={a.href}>
-                <a href={a.href} className="inline-block rounded-full border border-ink-200 px-3 py-1 text-ink-700 transition hover:border-emerald-400 hover:text-emerald-700 dark:border-ink-700 dark:text-ink-300">
+                <a href={a.href} className="inline-flex min-h-[32px] items-center rounded-full border border-ink-200 px-3 text-ink-700 transition hover:border-emerald-400 hover:text-emerald-700 dark:border-ink-700 dark:text-ink-300">
                   {a.label}
                 </a>
               </li>
@@ -355,6 +352,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
             <HeroMosaic
               photos={mosaicPhotos}
               alt={place.name}
+              showAll={t("ui_all_photos", lang)}
               placeholder={<PlacePlaceholder niche={place.niche} size="xl" />}
             />
           )}
@@ -375,15 +373,6 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                   <span>{s.name}</span>
                 </span>
               ))}
-              {signals.emailProvider && (
-                <span
-                  className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1 font-medium text-sky-800 dark:bg-sky-950/40 dark:text-sky-300"
-                  title={`Business email runs on ${emailProviderLabel(signals.emailProvider)} — sign of a real, maintained operation`}
-                >
-                  <span>📧</span>
-                  <span>{emailProviderLabel(signals.emailProvider)}</span>
-                </span>
-              )}
               {signals.instagram && (
                 <a
                   href={signals.instagram.url}
@@ -407,7 +396,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
               )}
             </div>
             <span className="muted hidden sm:inline">
-              {place.photos_count} photos · {place.videos_count} videos
+              {tf("ui_media", lang, { p: place.photos_count, v: place.videos_count })}
             </span>
           </div>
         </section>

@@ -7,6 +7,8 @@ import { SITE, SUPPORTED_LANGS, t, withXDefault } from "@/lib/i18n";
 import type { Lang } from "@/lib/types";
 import { NICHE_META } from "@/lib/types";
 import { genericOgImage } from "@/lib/og";
+import JsonLd, { breadcrumbs } from "@/components/JsonLd";
+import { metaSentences } from "@/lib/meta-text";
 
 export const dynamic = "force-static";
 
@@ -35,7 +37,7 @@ export async function generateMetadata({
   const translatedLangs = faqTranslatedLangs(raw, SUPPORTED_LANGS);
   return {
     title: `${faq.question} — ${SITE.name}`,
-    description: faq.shortAnswer,
+    description: metaSentences(faq.shortAnswer),
     robots: indexable ? undefined : { index: false, follow: true },
     alternates: {
       canonical: url,
@@ -75,6 +77,24 @@ export default function FaqDetailPage({
 
   return (
     <main className="pb-20">
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          breadcrumbs([
+            [SITE.name, `${SITE.origin}/${lang}/`],
+            [t("nav_faq", lang), `${SITE.origin}/${lang}/faq/`],
+            [faq.question, `${SITE.origin}/${lang}/faq/${params.slug}/`],
+          ]),
+          {
+            "@type": "FAQPage",
+            mainEntity: [{
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: { "@type": "Answer", text: [faq.shortAnswer, ...paragraphs].join("\n\n").replace(/\*\*/g, "") },
+            }],
+          },
+        ],
+      }} />
       <section className="relative isolate overflow-hidden bg-gradient-to-br from-ink-50 to-emerald-50 py-12 dark:from-ink-900 dark:to-emerald-950/40 sm:py-16">
         <div className="relative mx-auto max-w-3xl px-4">
           <nav className="text-xs muted">

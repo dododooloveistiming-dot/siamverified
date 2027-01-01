@@ -73,7 +73,7 @@ function places(lang: Lang): Entry[] {
 function blog(): Entry[] {
   return [
     { path: "/ko/blog/" },
-    ...loadBlogPosts().map((p) => ({ path: `/ko/blog/${p.slug}/`, lastmod: new Date(p.generated_at).toISOString() })),
+    ...loadBlogPosts().filter((p) => p.listed).map((p) => ({ path: `/ko/blog/${p.slug}/`, lastmod: new Date(p.generated_at).toISOString() })),
   ];
 }
 

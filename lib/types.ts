@@ -209,12 +209,12 @@ export const NICHE_META: Record<Niche, NicheMeta> = {
       ar: "اليوغا والبيلاتس",
     },
     tagline: {
-      en: "Studios verified by real practitioners",
-      ko: "실제 수련자들이 검증한 스튜디오",
-      th: "สตูดิโอที่ผู้ฝึกตัวจริงตรวจสอบแล้ว",
-      zh: "由真实练习者验证的工作室",
-      ja: "実際の練習者が検証したスタジオ",
-      ar: "استوديوهات تحقق منها ممارسون حقيقيون",
+      en: "Yoga and Pilates studios across Thailand",
+      ko: "태국 전역의 요가·필라테스 스튜디오",
+      th: "สตูดิโอโยคะและพิลาทิสทั่วประเทศไทย",
+      zh: "泰国各地的瑜伽与普拉提工作室",
+      ja: "タイ各地のヨガ・ピラティススタジオ",
+      ar: "استوديوهات اليوغا والبيلاتس في أنحاء تايلاند",
     },
   },
   "wellness": {

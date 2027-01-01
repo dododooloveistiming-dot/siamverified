@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaSentences } from "@/lib/meta-text";
 import Link from "next/link";
 import { cityNicheCombos } from "@/lib/city-niche";
 import { notFound } from "next/navigation";
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: { params: { lang: Lang; niche
   if (!NICHES.includes(niche)) return {};
   const url = `${SITE.origin}/${lang}/c/${niche}/`;
   const title = `${nicheName(niche, lang)} — ${SITE.name}`;
-  const description = `${nicheTagline(niche, lang)} · ${t("sources_pitch", lang)}`;
+  const description = metaSentences(`${nicheTagline(niche, lang)}. ${t("g_sub", lang)}`);
   return {
     title,
     description,

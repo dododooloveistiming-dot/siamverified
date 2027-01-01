@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { metaSentences } from "@/lib/meta-text";
 import Link from "next/link";
 import { SITE, SUPPORTED_LANGS, t, withXDefault } from "@/lib/i18n";
 import type { Lang } from "@/lib/types";
 import ContactCards from "@/components/ContactCards";
+import JsonLd, { ORGANIZATION } from "@/components/JsonLd";
 
 export const dynamic = "force-static";
 
@@ -18,7 +20,7 @@ export async function generateMetadata({
   const url = `${SITE.origin}/${params.lang}/about/`;
   return {
     title: `${t("ab_meta_title", params.lang)} — ${SITE.name}`,
-    description: t("ab_meta_desc", params.lang),
+    description: metaSentences(t("ab_meta_desc", params.lang)),
     alternates: {
       canonical: url,
       languages: withXDefault(Object.fromEntries(
@@ -32,6 +34,7 @@ export default function AboutPage({ params }: { params: { lang: Lang } }) {
   const { lang } = params;
   return (
     <main className="pb-20">
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "AboutPage", url: `${SITE.origin}/${lang}/about/`, inLanguage: lang, mainEntity: ORGANIZATION }} />
       <section className="relative isolate overflow-hidden bg-gradient-to-br from-emerald-600 via-emerald-700 to-emerald-900 py-14 text-white sm:py-20">
         <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-amber-400/30 blur-3xl" />
         <div className="absolute -bottom-24 -left-12 h-80 w-80 rounded-full bg-emerald-300/20 blur-3xl" />

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaSentences } from "@/lib/meta-text";
 import Link from "next/link";
 import { SITE, SUPPORTED_LANGS, t, tf, withXDefault } from "@/lib/i18n";
 import type { Lang } from "@/lib/types";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: { lang: Lang } }): 
   const { lang } = params;
   const url = `${SITE.origin}/${lang}/social/`;
   const title = t("soc_meta_title", lang);
-  const description = tf("soc_sub", lang, { total: socialEntries().length });
+  const description = metaSentences(tf("soc_sub", lang, { total: socialEntries().length }));
   return {
     title,
     description,

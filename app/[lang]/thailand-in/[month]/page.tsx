@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaSentences } from "@/lib/meta-text";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPlacesByNiche } from "@/lib/data";
@@ -55,7 +56,7 @@ export async function generateMetadata({
   const label = monthName(monthNum, lang);
   const url = `${SITE.origin}/${lang}/thailand-in/${params.month}/`;
   const title = tf("season_meta_title", lang, { month: label });
-  const description = (season.context[lang] ?? season.context.en).slice(0, 200);
+  const description = metaSentences(season.context[lang] ?? season.context.en);
   return {
     title,
     description,

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { metaSentences } from "@/lib/meta-text";
 import Link from "next/link";
 import { listFaqs, localizeFaq, type ResolvedFaq } from "@/lib/faqs";
 import { SITE, SUPPORTED_LANGS, t, tf, withXDefault } from "@/lib/i18n";
 import type { Lang } from "@/lib/types";
 import { NICHE_META } from "@/lib/types";
 import { genericOgImage } from "@/lib/og";
+import JsonLd, { breadcrumbs } from "@/components/JsonLd";
 
 export const dynamic = "force-static";
 
@@ -19,7 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const url = `${SITE.origin}/${params.lang}/faq/`;
   const title = `${t("faq_index_title", params.lang)} · ${SITE.name}`;
-  const description = tf("faq_index_desc", params.lang, { n: listFaqs().length });
+  const description = metaSentences(tf("faq_index_desc", params.lang, { n: listFaqs().length }));
   return {
     title,
     description,
@@ -42,6 +44,7 @@ export default function FaqIndexPage({ params }: { params: { lang: Lang } }) {
 
   return (
     <main className="pb-20">
+      <JsonLd data={{ "@context": "https://schema.org", ...breadcrumbs([[SITE.name, `${SITE.origin}/${lang}/`], [t("nav_faq", lang), `${SITE.origin}/${lang}/faq/`]]) }} />
       <section className="relative isolate overflow-hidden bg-gradient-to-br from-emerald-600 via-emerald-700 to-emerald-900 py-14 text-white sm:py-20">
         <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-amber-400/30 blur-3xl" />
         <div className="absolute -bottom-24 -left-12 h-80 w-80 rounded-full bg-emerald-300/20 blur-3xl" />

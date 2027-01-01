@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaSentences } from "@/lib/meta-text";
 import { COMPARE_PAIRS } from "@/lib/cities";
 import Link from "next/link";
 import { hasCityNiche } from "@/lib/city-niche";
@@ -42,7 +43,7 @@ export async function generateMetadata({
   const cityPlaces = placesInCity(bundle.places, city);
   const url = `${SITE.origin}/${params.lang}/city/${city.slug}/`;
   const title = `${tf("city_meta_title", params.lang, { city: city.label, n: cityPlaces.length })} · ${SITE.name}`;
-  const description = (city.blurb[params.lang] || city.blurb.en) ?? "";
+  const description = metaSentences((city.blurb[params.lang] || city.blurb.en) ?? "");
   return {
     title,
     description,

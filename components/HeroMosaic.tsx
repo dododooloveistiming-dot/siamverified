@@ -15,10 +15,12 @@ export default function HeroMosaic({
   photos: initialPhotos,
   alt,
   placeholder,
+  showAll = "Show all {n} photos",
 }: {
   photos: string[];
   alt: string;
   placeholder?: React.ReactNode;
+  showAll?: string;
 }) {
   // Google's `/gps-cs-s/` photo URLs are session tokens that expire after a
   // few weeks, so a meaningful fraction 403 by the time a visitor loads the
@@ -168,7 +170,7 @@ export default function HeroMosaic({
             onClick={() => setActive(0)}
             className="rounded-full border border-ink-900/10 bg-white/95 px-4 py-2 text-xs font-bold text-ink-900 shadow-lg backdrop-blur hover:bg-white dark:border-white/10 dark:bg-ink-900/90 dark:text-white"
           >
-            ▦ Show all {total} photos
+            ▦ {showAll.replace("{n}", String(total))}
           </button>
         </div>
       )}

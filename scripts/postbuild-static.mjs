@@ -6,9 +6,8 @@ import path from "node:path";
 const OUT = path.resolve("out");
 const MAX_FILES = 19_500;
 const MAX_BYTES = 25 * 1024 * 1024;
-// The only dataset the browser fetches (components/VerifyBox.tsx). The rest
-// of public/data is build input.
-const KEEP_DATA = new Set(["handles.json"]);
+// public/data is build input. The browser reads /verify-index.json instead.
+const KEEP_DATA = new Set();
 
 for (const name of fs.readdirSync(path.join(OUT, "data"))) {
   if (!KEEP_DATA.has(name)) fs.rmSync(path.join(OUT, "data", name), { recursive: true });
@@ -47,17 +46,18 @@ const hasPage = (lang, slug) => {
   return built.get(k);
 };
 let relinked = 0;
-(function walk(dir) {
+(function walk(dir, lang = "en") {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) { walk(p); continue; }
+    if (e.isDirectory()) { walk(p, dir === OUT && /^[a-z]{2}$/.test(e.name) ? e.name : lang); continue; }
     if (!/^index\.(html|txt)$/.test(e.name)) continue;
     const before = fs.readFileSync(p, "utf-8");
     const after = before.replace(/(["(])\/(th|zh|ja|ar|id|vi)\/place\/([^"\\/]+)\//g, (m, q, lang, slug) => {
       if (hasPage(lang, slug)) return m;
       relinked++;
       return `${q}/en/place/${slug}/`;
-    });
+    // app/layout.tsx can only write lang="en"; crawlers read this tag as is.
+    }).replace('<html lang="en"', `<html lang="${lang}"${lang === "ar" ? ' dir="rtl"' : ""}`);
     if (after !== before) fs.writeFileSync(p, after);
   }
 })(OUT);
@@ -78,6 +78,15 @@ for (const f of fs.readdirSync(path.join(OUT, "sitemaps"))) {
     if (/<meta name="robots" content="[^"]*noindex/.test(head)) bad.push(`noindex ${loc}`);
     else if (!canonical || decodeURI(canonical) !== decodeURI(loc.replace(/&amp;/g, "&"))) bad.push(`canonical ${loc} -> ${canonical}`);
   }
+}
+// Scraped Google review cards must never reach a page again.
+for (const { slug } of posts) {
+  const f = path.join(OUT, "ko", "blog", slug, "index.html");
+  if (fs.existsSync(f) && /รีวิว · |คำตอบจากเจ้าของ|เดือนที่แล้ว/.test(fs.readFileSync(f, "utf-8"))) bad.push(`review text ${slug}`);
+}
+for (const lang of ["en", "ko", "ar"]) {
+  const tag = lang === "ar" ? '<html lang="ar" dir="rtl"' : `<html lang="${lang}"`;
+  if (!fs.readFileSync(path.join(OUT, lang, "index.html"), "utf-8").includes(tag)) bad.push(`html lang ${lang}`);
 }
 console.log(`sitemaps: ${listed} URLs, ${bad.length} problems`);
 if (bad.length) {
