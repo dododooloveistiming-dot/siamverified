@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { COMPARE_PAIRS } from "@/lib/cities";
 import { OWNER_BACKEND } from "@/lib/features";
 import { loadPlaces, loadBlogPosts, getPlacesByNiche } from "@/lib/data";
 import { CITIES as CITY_DEFS, placesInCity } from "@/lib/cities";
@@ -19,14 +20,6 @@ const CITIES = [
 ];
 // koh-tao has no city hub (lib/cities.ts) and ~0 places in the dataset — a
 // "phuket vs koh-tao" compare page would render with an empty second column.
-const COMPARE_PAIRS: Array<[string, string]> = [
-  ["bangkok", "chiang-mai"],
-  ["bangkok", "phuket"],
-  ["chiang-mai", "pattaya"],
-  ["bangkok", "koh-samui"],
-  ["pattaya", "hua-hin"],
-  ["phuket", "koh-samui"],
-];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = SITE.origin;

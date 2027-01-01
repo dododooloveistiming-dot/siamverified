@@ -108,7 +108,7 @@ export default function FaqDetailPage({
             // Render simple **bold** within paragraphs
             const parts = p.split(/(\*\*[^*]+\*\*)/g);
             return (
-              <p key={i} className="text-base leading-relaxed">
+              <p key={i} className="mb-5 whitespace-pre-line text-base leading-relaxed">
                 {parts.map((part, j) => {
                   if (part.startsWith("**") && part.endsWith("**")) {
                     return (

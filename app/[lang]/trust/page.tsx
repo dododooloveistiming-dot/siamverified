@@ -159,7 +159,7 @@ export default function TrustPage({ params }: { params: { lang: Lang } }) {
             <ul className="mt-4 space-y-2 text-sm">
               {[
                 ["+12", t("tr_b1_n", lang), t("tr_b1_d", lang)],
-                ["+10", t("tr_b2_n", lang), t("tr_b2_d", lang)],
+                ...(activeRecent > 0 ? [["+10", t("tr_b2_n", lang), t("tr_b2_d", lang)]] : []),
                 ["+8", t("tr_b3_n", lang), t("tr_b3_d", lang)],
                 ["+6", t("tr_b4_n", lang), t("tr_b4_d", lang)],
                 ["+5", t("tr_b5_n", lang), t("tr_b5_d", lang)],

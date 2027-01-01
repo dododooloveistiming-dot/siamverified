@@ -147,8 +147,8 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
                 label: `${c.emoji} ${collectionName(c, lang)}`,
                 href: `/${lang}/w/${c.slug}/`,
               })),
-              { label: "🥊 Muay thai camps", href: `/${lang}/c/muay-thai/` },
-              { label: "🍜 Cooking class", href: `/${lang}/guide/bangkok-cooking/` },
+              { label: `🥊 ${nicheName("muay-thai", lang)}`, href: `/${lang}/c/muay-thai/` },
+              { label: `🍜 ${nicheName("cooking", lang)}`, href: `/${lang}/guide/bangkok-cooking/` },
             ].map((p) => (
               <Link
                 key={p.label}
@@ -180,7 +180,7 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
           </div>
           <div className="mt-4 text-center text-xs muted">
             <Link href={`/${lang}/trust/`} className="text-emerald-700 hover:underline dark:text-emerald-400">
-              See how trust is calculated →
+              {t("tr_how", lang)} →
             </Link>
           </div>
         </div>

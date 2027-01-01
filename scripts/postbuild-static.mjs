@@ -26,6 +26,11 @@ for (const lang of fs.readdirSync(OUT).filter((d) => /^[a-z]{2}$/.test(d))) {
     }
   }
 }
+// Retired Klook posts (see loadBlogPosts). Covers the old locale copies too.
+const posts = JSON.parse(fs.readFileSync("public/data/posts_ko.json", "utf-8")).posts || [];
+for (const { slug } of posts.filter((p) => p.slug.endsWith("-bookable"))) {
+  redirects.push(`/ko/blog/${slug}/ /ko/blog/ 301`);
+}
 if (redirects.length) {
   const f = path.join(OUT, "_redirects");
   // Exact rules go first: Cloudflare uses the first match.

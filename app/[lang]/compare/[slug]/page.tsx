@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { COMPARE_PAIRS } from "@/lib/cities";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadPlaces } from "@/lib/data";
@@ -76,14 +77,6 @@ const CITIES: CityDef[] = [
 // ~0 places in the dataset (see lib/data.ts city derivation) — a
 // phuket-vs-koh-tao page would render with an empty second column, so it's
 // excluded until real Koh Tao coverage exists.
-const COMPARE_PAIRS: Array<[string, string]> = [
-  ["bangkok", "chiang-mai"],
-  ["bangkok", "phuket"],
-  ["chiang-mai", "pattaya"],
-  ["bangkok", "koh-samui"],
-  ["pattaya", "hua-hin"],
-  ["phuket", "koh-samui"],
-];
 
 function parsePair(slug: string): { a: CityDef; b: CityDef } | null {
   const match = slug.match(/^([a-z-]+)-vs-([a-z-]+)$/);

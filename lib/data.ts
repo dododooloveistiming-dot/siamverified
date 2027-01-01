@@ -1,4 +1,6 @@
 import "server-only";
+import { cleanMentionText, coordsOf, correctCity, inThailand, mentionsPlace } from "./place-facts.mjs";
+import { cleanPostBody } from "./blog-clean";
 import fs from "node:fs";
 import path from "node:path";
 import type { PlacesBundle, Place, PlaceCard, MapMarker, Niche, CommunityBundle } from "./types";
@@ -121,8 +123,14 @@ export function loadPlaces(): PlacesBundle {
   }
   const raw = fs.readFileSync(p, "utf-8");
   const bundle = JSON.parse(raw) as PlacesBundle;
-  bundle.places = bundle.places.filter((p) => !isExcludedListing(p.name));
+  bundle.places = bundle.places.filter((p) => {
+    const pin = coordsOf(p);
+    return !isExcludedListing(p.name) && (!pin || inThailand(pin));
+  });
   bundle.total = bundle.places.length;
+  for (const n of Object.keys(bundle.by_niche) as Niche[]) {
+    bundle.by_niche[n] = bundle.places.filter((p) => p.niche === n).length;
+  }
   // Load Korean-mention counts (naver blog + cafe) so cards can surface a
   // KR-discovery badge. Read once before the per-place loop to amortize.
   const naverHits = loadJsonOrEmpty<Record<string, unknown[]>>(
@@ -181,9 +189,16 @@ export function loadPlaces(): PlacesBundle {
       if (!/^https?:\/\//i.test(place.website)) place.website = "";
       if (g.scraped_at) place.checked_on = g.scraped_at.slice(0, 10);
     }
-    if (place.lat == null || place.lng == null) {
-      const c = /!3d(-?[\d.]+)!4d(-?[\d.]+)/.exec(place.google_maps_url || "");
-      if (c) { place.lat = Number(c[1]); place.lng = Number(c[2]); }
+    const pin = coordsOf(place);
+    if (pin) [place.lat, place.lng] = pin;
+    place.city = correctCity(place.city, pin);
+    if (place.community_mentions) {
+      place.community_mentions = place.community_mentions
+        .map((m) => ({ ...m, title: cleanMentionText(m.title), snippet: cleanMentionText(m.snippet) }))
+        .filter((m) => mentionsPlace(place.name, `${m.title} ${m.snippet}`));
+      // These two counts were exactly the attached posts, so recount them.
+      place.source_badges.reddit = place.community_mentions.filter((m) => m.kind === "reddit").length;
+      place.source_badges.pantip = place.community_mentions.filter((m) => m.kind === "pantip").length;
     }
     const signals = getPlaceSignals(place.id);
     const boost = computeTrustBoost(signals);
@@ -434,7 +449,10 @@ export function getPlaceMentions(placeId: string): {
     // reference Thailand, so same-named Korean businesses are filtered out.
     naver: naverRaw.filter((h) => isThaiRelevantText(`${h.blog_title ?? ""} ${h.blog_snippet ?? ""}`)),
     youtube: (loadPerPlace("youtube")[placeId] as PerPlaceYoutubeHit[]) ?? [],
-    pantip: (loadPerPlace("pantip")[placeId] as PerPlacePantipHit[]) ?? [],
+    // Raw search results: most only share a word with the venue's name.
+    pantip: ((loadPerPlace("pantip")[placeId] as PerPlacePantipHit[]) ?? [])
+      .map((h) => ({ ...h, title: cleanMentionText(h.title), summary: cleanMentionText(h.summary) }))
+      .filter((h) => mentionsPlace(loadPlaces().places.find((p) => p.id === placeId)?.name ?? "", `${h.title} ${h.summary}`)),
     cafe: cafeRaw.filter((h) => isThaiRelevantText(`${h.post_title ?? ""} ${h.post_snippet ?? ""}`)),
   };
 }
@@ -496,7 +514,12 @@ export function loadBlogPosts(): BlogPost[] {
   }
   try {
     const data = JSON.parse(fs.readFileSync(p, "utf-8")) as { posts?: BlogPost[] };
-    postsCache = data.posts ?? [];
+    // "Bookable on Klook" posts rested on a search link, not on a real booking
+    // option, so they are left out (postbuild redirects them to the blog).
+    const posts = (data.posts ?? []).filter((x) => !x.slug.endsWith("-bookable"));
+    const slugs = new Set(posts.map((x) => x.slug));
+    const places = new Set(loadPlaces().places.map((x) => x.slug));
+    postsCache = posts.map((x) => ({ ...x, body_md: cleanPostBody(x.body_md, (k) => slugs.has(k), (k) => places.has(k)) }));
   } catch {
     postsCache = [];
   }

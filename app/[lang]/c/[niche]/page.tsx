@@ -156,7 +156,7 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
             <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm ring-1 ring-white/30">
               <span>{places.length.toLocaleString("en-US")} places listed</span>
               <span>·</span>
-              <span>6 sources</span>
+              <span>{t("cb_checked_short", lang)}</span>
               <span>·</span>
               <span>No paid promotion</span>
             </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { COMPARE_PAIRS } from "@/lib/cities";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadPlaces, getPlacesByNiche, toMapMarker } from "@/lib/data";
@@ -426,14 +427,14 @@ export default function CityHubPage({
         <section className="mt-10 text-center">
           <p className="text-xs muted">
             {t("city_compare", lang)}{" "}
-            {CITIES.filter((c) => c.slug !== city.slug).slice(0, 3).map((c, i) => (
-              <span key={c.slug}>
+            {COMPARE_PAIRS.filter((pair) => pair.includes(city.slug)).map(([x, y], i) => (
+              <span key={`${x}-${y}`}>
                 {i > 0 && " · "}
                 <Link
-                  href={`/${lang}/compare/${city.slug}-vs-${c.slug}/`}
-                  className="text-emerald-700 hover:underline dark:text-emerald-400"
+                  href={`/${lang}/compare/${x}-vs-${y}/`}
+                  className="inline-block py-2 text-emerald-700 hover:underline dark:text-emerald-400"
                 >
-                  {tf("city_vs", lang, { a: city.label, b: c.label })}
+                  {tf("city_vs", lang, { a: CITIES.find((c) => c.slug === x)!.label, b: CITIES.find((c) => c.slug === y)!.label })}
                 </Link>
               </span>
             ))}

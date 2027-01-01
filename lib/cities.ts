@@ -99,6 +99,16 @@ export function getCityBySlug(slug: string): CitySlug | undefined {
   return CITIES.find((c) => c.slug === slug);
 }
 
+// Comparison pages that exist. Links and the sitemap read this list.
+export const COMPARE_PAIRS: Array<[string, string]> = [
+  ["bangkok", "chiang-mai"],
+  ["bangkok", "phuket"],
+  ["chiang-mai", "pattaya"],
+  ["bangkok", "koh-samui"],
+  ["pattaya", "hua-hin"],
+  ["phuket", "koh-samui"],
+];
+
 // The hub city a place belongs to (one of the 6 CITIES), or undefined if it
 // sits outside our city-hub set. Used to cross-link place → guide → city.
 export function cityForPlace(place: Place): CitySlug | undefined {

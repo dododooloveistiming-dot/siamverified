@@ -10,6 +10,7 @@
 // Run: node scripts/build-handles.mjs   (wired into `npm run data`)
 
 import fs from "node:fs";
+import { coordsOf, correctCity, inThailand, mentionsPlace } from "../lib/place-facts.mjs";
 import path from "node:path";
 
 const DATA = path.join(process.cwd(), "public", "data");
@@ -22,7 +23,17 @@ const readJson = (f, fallback = {}) => {
 const bundle = readJson("places.json", { places: [] });
 // Same name rule as lib/excluded.ts, read from it so the two can't drift.
 const EXCLUDED = new RegExp(fs.readFileSync(path.join(process.cwd(), "lib/excluded.ts"), "utf-8").match(/^ {2}\/(.+)\/i;$/m)[1], "i");
-const places = (Array.isArray(bundle) ? bundle : bundle.places || []).filter((p) => !EXCLUDED.test(p.name));
+const places = (Array.isArray(bundle) ? bundle : bundle.places || []).filter((p) => {
+  const pin = coordsOf(p);
+  if (EXCLUDED.test(p.name) || (pin && !inThailand(pin))) return false;
+  p.city = correctCity(p.city, pin);
+  const kept = (p.community_mentions || []).filter((m) => mentionsPlace(p.name, `${m.title} ${m.snippet || ""}`));
+  if (p.community_mentions && p.source_badges) {
+    p.source_badges.reddit = kept.filter((m) => m.kind === "reddit").length;
+    p.source_badges.pantip = kept.filter((m) => m.kind === "pantip").length;
+  }
+  return true;
+});
 const social = readJson("per_place_social.json");
 const instagram = readJson("per_place_instagram.json");
 const recency = readJson("per_place_recency.json");

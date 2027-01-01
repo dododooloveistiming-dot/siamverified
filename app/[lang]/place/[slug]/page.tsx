@@ -961,7 +961,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                         <span className="font-semibold">{sourceLabel}</span>
                         {m.score ? <span>· {m.score}↑</span> : null}
                         {m.comments ? <span>· {m.comments} comments</span> : null}
-                        {m.date ? <span>· {m.date}</span> : null}
+                        {m.date ? <span>· {/^\d{9,}$/.test(m.date) ? new Date(Number(m.date) * 1000).toISOString().slice(0, 10) : m.date}</span> : null}
                       </div>
                       <div className="mt-1 text-sm font-medium leading-snug">{m.title}</div>
                       {m.snippet && <div className="mt-1 line-clamp-2 text-xs muted">{m.snippet}</div>}

@@ -140,11 +140,11 @@ export default function BlogPostPage({
           {/* CTA — go to listings */}
           <div className="mt-12 rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-5 dark:border-emerald-700 dark:bg-emerald-950/20">
             <div className="text-base font-black">
-              마음에 드는 곳 있으면 무료 inquiry 보내세요 📩
+              더 많은 곳을 비교해 보세요
             </div>
             <p className="mt-1 text-sm text-ink-700 dark:text-ink-300">
-              한국어로 작성하셔도 자동 영어 번역 후 업체에 전달됩니다.
-              답변은 보통 24시간 이내. 수수료 0%.
+              장소마다 확인된 정보와 확인하지 못한 정보를 함께 보여드립니다.
+              예약은 매장에 직접 하세요.
             </p>
             <Link
               href={`/${params.lang}/c/${post.niche}/`}

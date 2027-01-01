@@ -15,8 +15,7 @@ export function buildPlaceFaqs(place: Place, lang: Lang): PlaceFaq[] {
   faqs.push({
     q: tf("pf_loc_q", lang, { name }),
     a:
-      tf("pf_loc_a", lang, { addr: place.address || place.city || "Thailand" }) +
-      (place.google_maps_url ? tf("pf_loc_maps", lang, { url: place.google_maps_url }) : ""),
+      tf("pf_loc_a", lang, { addr: place.address || place.city || "Thailand" }),
   });
 
   // Booking / contact — always present.
