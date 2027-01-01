@@ -21,7 +21,7 @@ export default function PrivacyPage() {
       </nav>
 
       <h1 className="mt-3 text-2xl font-black tracking-tight">Privacy Policy</h1>
-      <p className="mt-1 text-xs text-ink-500">Last updated: 2026</p>
+      <p className="mt-1 text-xs text-ink-500">Last updated: 1 January 2027</p>
 
       <p className="mt-6">
         {SITE.name} ({SITE.origin}) is an independent directory of Thailand-based businesses
@@ -36,7 +36,7 @@ export default function PrivacyPage() {
         photos — is aggregated from public sources (Google Maps/Search, Reddit, Naver, Pantip,
         YouTube) and describes businesses, not individual site visitors. If you believe your
         personal information appears on this site in a review excerpt or photo and want it
-        removed, contact us (see Section 7).
+        removed, contact us (see Section 5).
       </p>
 
       <h2 className="mt-8 text-lg font-bold">2. Analytics</h2>
@@ -48,7 +48,8 @@ export default function PrivacyPage() {
         <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" className="text-emerald-700 underline dark:text-emerald-400">
           Google's Privacy Policy
         </a>{" "}
-        for how Google handles this data.
+        for how Google handles this data. For visitors in the EEA, the UK and Switzerland,
+        analytics and advertising cookies stay off unless you agree to them.
       </p>
 
       <h2 className="mt-8 text-lg font-bold">3. Advertising</h2>
@@ -69,30 +70,14 @@ export default function PrivacyPage() {
         .
       </p>
 
-      <h2 className="mt-8 text-lg font-bold">4. Inquiry and booking forms</h2>
-      <p className="mt-2">
-        When you send an inquiry or booking request to a listed business through this site,
-        we collect the name, email, phone number, and message you provide. This is sent
-        directly to the business (and, for operational monitoring, to us) so they can respond
-        to you — it is not sold or used for advertising. We keep a record of inquiries to
-        prevent abuse (rate limiting) and to show business owners their inquiry history.
-      </p>
-
-      <h2 className="mt-8 text-lg font-bold">5. Account sign-in</h2>
-      <p className="mt-2">
-        Business owners who claim a listing sign in via a one-time email link (no password).
-        We store your email address and account activity (claims, listing edits) in our
-        database to operate the owner dashboard. We do not share this with advertisers.
-      </p>
-
-      <h2 className="mt-8 text-lg font-bold">6. Local storage (wishlist, recently viewed)</h2>
+      <h2 className="mt-8 text-lg font-bold">4. Local storage (wishlist, recently viewed)</h2>
       <p className="mt-2">
         Features like your saved wishlist and recently-viewed places are stored only in your
         browser's local storage — never sent to our servers. Clearing your browser data
         removes them.
       </p>
 
-      <h2 className="mt-8 text-lg font-bold">7. Your choices &amp; contact</h2>
+      <h2 className="mt-8 text-lg font-bold">5. Your choices &amp; contact</h2>
       <p className="mt-2">
         You can use most of this site without providing any personal information. To ask
         about data we hold about you, request removal of content, or ask a question about
@@ -101,7 +86,7 @@ export default function PrivacyPage() {
         page.
       </p>
 
-      <h2 className="mt-8 text-lg font-bold">8. Changes to this policy</h2>
+      <h2 className="mt-8 text-lg font-bold">6. Changes to this policy</h2>
       <p className="mt-2">
         We may update this policy as the site's analytics or advertising setup changes.
         Material changes will update the "Last updated" date above.

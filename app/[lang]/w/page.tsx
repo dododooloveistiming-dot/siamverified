@@ -68,7 +68,7 @@ export default function CollectionsHub({ params }: { params: { lang: Lang } }) {
       </ul>
 
       <div className="mt-10">
-        <AdSlot slot="collections-hub" />
+        <AdSlot name="list" />
       </div>
     </main>
   );

@@ -155,7 +155,7 @@ export default function CollectionPage({ params }: { params: { lang: Lang; colle
       </section>
 
       <div className="mt-10">
-        <AdSlot slot="collection-footer" />
+        <AdSlot name="list" />
       </div>
     </main>
   );

@@ -589,7 +589,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
 )}
 
         {/* AD SLOT — reclaimed from the removed Klook affiliate offer */}
-        <AdSlot slot="0000000000" className="mt-6 min-h-[250px]" />
+        {isIndexablePlace(place) && <AdSlot name="placeMid" />}
 
         {/* OWNER-WRITTEN DESCRIPTION */}
         {displayDescription && (
@@ -975,7 +975,7 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
         </section>
 
         {/* AD SLOT — reclaimed from the removed affiliate-CTA fallback */}
-        <AdSlot slot="0000000001" className="mt-8 min-h-[250px]" />
+        {isIndexablePlace(place) && <AdSlot name="placeEnd" />}
 
         {/* FAQ — accordion + FAQPage JSON-LD for SEO/AEO */}
         {faqs.length > 0 && (

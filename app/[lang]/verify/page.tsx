@@ -7,7 +7,6 @@ import {
 import type { Lang } from "@/lib/types";
 import { genericOgImage } from "@/lib/og";
 import VerifyBox from "@/components/VerifyBox";
-import AdSlot from "@/components/AdSlot";
 
 // The entry point for the traffic this site is actually built for: someone
 // sees a sauna / ice bath / pilates studio / dive shop on Instagram or TikTok
@@ -101,7 +100,6 @@ export default function VerifyPage({ params }: { params: { lang: Lang } }) {
       </section>
 
       <div className="mt-10">
-        <AdSlot slot="verify-footer" />
       </div>
     </main>
   );

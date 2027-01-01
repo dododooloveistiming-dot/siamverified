@@ -12,6 +12,15 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-BMPFKJMKJT";
 // when there's nothing to serve yet.
 const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
 
+// Visitors here get no analytics or ad cookies unless a consent message says
+// otherwise: EEA, UK and Switzerland. AdSense's own message (Privacy &
+// messaging) updates these values once the account has it switched on.
+const CONSENT_REGIONS = [
+  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU",
+  "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES",
+  "SE", "IS", "LI", "NO", "GB", "CH",
+];
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.origin),
   // Every page-level title already appends SITE.name itself (see place,
@@ -79,6 +88,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
+            gtag('consent', 'default', {
+              ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+              analytics_storage: 'denied', wait_for_update: 500,
+              region: ${JSON.stringify(CONSENT_REGIONS)}
+            });
+            gtag('consent', 'default', {
+              ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted',
+              analytics_storage: 'granted'
+            });
             gtag('js', new Date());
             gtag('config', '${GA_ID}');
           `}

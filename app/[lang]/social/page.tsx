@@ -103,7 +103,7 @@ export default function SocialPage({ params }: { params: { lang: Lang } }) {
       </section>
 
       <div className="my-10">
-        <AdSlot slot="social-mid" />
+        <AdSlot name="article" />
       </div>
 
       <section className="mt-4">
@@ -117,7 +117,7 @@ export default function SocialPage({ params }: { params: { lang: Lang } }) {
       </section>
 
       <div className="mt-10">
-        <AdSlot slot="social-footer" />
+        <AdSlot name="articleEnd" />
       </div>
     </main>
   );

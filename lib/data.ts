@@ -6,6 +6,7 @@ import { getPlaceSignals, computeTrustBoost } from "./signals";
 import { isThaiRelevantText } from "@/lib/mentions";
 import { isTinyGooglePhoto } from "@/lib/googlePhoto";
 import { toHoursMap } from "@/lib/hours";
+import { isExcludedListing } from "@/lib/excluded";
 import type { HoursRecord } from "@/lib/hours";
 
 // Project a full Place down to the fields card/grid UI actually renders —
@@ -120,6 +121,8 @@ export function loadPlaces(): PlacesBundle {
   }
   const raw = fs.readFileSync(p, "utf-8");
   const bundle = JSON.parse(raw) as PlacesBundle;
+  bundle.places = bundle.places.filter((p) => !isExcludedListing(p.name));
+  bundle.total = bundle.places.length;
   // Load Korean-mention counts (naver blog + cafe) so cards can surface a
   // KR-discovery badge. Read once before the per-place loop to amortize.
   const naverHits = loadJsonOrEmpty<Record<string, unknown[]>>(
