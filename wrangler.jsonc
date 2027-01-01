@@ -2,6 +2,13 @@
   "name": "verifiedthai",
   "account_id": "1db54bead2f9dfd45e7e56913d0a1a3e",
   "compatibility_date": "2026-12-01",
+  // Routes sit in front of the existing proxied DNS records, so removing
+  // them is enough to detach the site.
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "verifiedthai.com/*", "zone_name": "verifiedthai.com" },
+    { "pattern": "www.verifiedthai.com/*", "zone_name": "verifiedthai.com" }
+  ],
   "assets": {
     "directory": "./out",
     "html_handling": "force-trailing-slash",
