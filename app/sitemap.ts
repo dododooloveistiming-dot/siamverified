@@ -30,7 +30,9 @@ const COMPARE_PAIRS: Array<[string, string]> = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = SITE.origin;
-  const now = new Date();
+  // When the listings last changed. Build time would tell search engines
+  // every page changed on every deploy.
+  const now = new Date(loadPlaces().generated_at);
   const out: MetadataRoute.Sitemap = [];
 
   // Root
@@ -133,6 +135,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       });
       // Filter sub-pages (enrichment-signal driven SEO targets)
       for (const f of ["established", "active"]) {
+        const has = getPlacesByNiche(n).some((p) => (f === "active" ? p.is_active_recently : p.is_established));
+        if (!has) continue;
         out.push({
           url: `${origin}/${lang}/c/${n}/${f}/`,
           lastModified: now,

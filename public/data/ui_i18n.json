@@ -12,8 +12,8 @@
     "vi": "Thái Lan đã xác minh. Không quảng cáo trả tiền."
   },
   "hero_subtitle": {
-    "id": "Kemping. Studio. Retret. Sekolah Memasak. Toko Selam. Spa. Ruang Kerja. Dinilai secara independen dari 6 sumber.",
-    "vi": "Trại. Studio. Không gian tĩnh dưỡng. Trường nấu ăn. Cửa hàng lặn. Spa. Không gian làm việc. Được chấm điểm độc lập từ 6 nguồn."
+    "id": "Kemping. Studio. Retret. Sekolah Memasak. Toko Selam. Spa. Ruang Kerja. Dinilai secara independen dari hingga 6 sumber.",
+    "vi": "Trại. Studio. Không gian tĩnh dưỡng. Trường nấu ăn. Cửa hàng lặn. Spa. Không gian làm việc. Được chấm điểm độc lập từ tối đa 6 nguồn."
   },
   "for_audience": {
     "id": "🧳 Wisatawan  ·  🏠 Ekspatriat  ·  🇹🇭 Penduduk",
@@ -176,8 +176,8 @@
     "vi": "Sắp có"
   },
   "coming_soon_msg": {
-    "id": "Kategori ini sedang diverifikasi di 6 sumber kami. Periksa kembali segera.",
-    "vi": "Danh mục này hiện đang được xác minh từ 6 nguồn của chúng tôi. Hãy quay lại sớm."
+    "id": "Kategori ini sedang diverifikasi di hingga 6 sumber kami. Periksa kembali segera.",
+    "vi": "Danh mục này hiện đang được xác minh từ tối đa 6 nguồn của chúng tôi. Hãy quay lại sớm."
   },
   "no_matches": {
     "id": "Tidak ada kecocokan",
@@ -556,8 +556,8 @@
     "vi": "Những câu trả lời chân thật cho những câu hỏi phổ biến nhất về khóa nghỉ yoga, trại muay thai, giá spa, lặn và cuộc sống của người du mục kỹ thuật số tại Thái Lan."
   },
   "faq_curated_badge": {
-    "id": "{n} pertanyaan yang dikurasi · diperiksa silang dengan 6 sumber",
-    "vi": "{n} câu hỏi đã chọn · đã kiểm tra qua 6 nguồn"
+    "id": "{n} pertanyaan yang dikurasi · diperiksa silang dengan hingga 6 sumber",
+    "vi": "{n} câu hỏi đã chọn · đã kiểm tra qua tối đa 6 nguồn"
   },
   "faq_topic_general": {
     "id": "Umum",
@@ -722,13 +722,13 @@
     "vi": "Có bao nhiêu địa điểm đã xác minh được liệt kê ở {city}?"
   },
   "cf_count_a": {
-    "ko": "{city}에는 {cats} 카테고리에 걸쳐 {n}개의 교차 검증된 장소가 등록되어 있습니다. 각 장소는 6개의 출처(Google, Reddit, Naver, Pantip, YouTube, 공식 사이트)에서 독립적으로 평가되었습니다.",
-    "th": "Verified Thai มีรายชื่อสถานที่ที่ตรวจสอบแล้ว {n} แห่งใน {city} ซึ่งครอบคลุม {cats} หมวดหมู่ แต่ละแห่งถูกให้คะแนนอย่างเป็นอิสระจาก 6 แหล่งข้อมูล (Google, Reddit, Naver, Pantip, YouTube, เว็บไซต์ทางการ)",
-    "zh": "认证的泰国列出 {n} 个经过交叉验证的地点在 {city}，涵盖了 {cats} 个类别。每个地点在6个来源（Google、Reddit、Naver、Pantip、YouTube、官方网站）中独立评分。",
-    "ja": "{city}では、{n} のクロスチェックされたタイの場所がリストされています。{cats} カテゴリーにわたって、各場所は独立して6つの情報源（Google、Reddit、Naver、Pantip、YouTube、公式サイト）でスコア付けされています。",
-    "ar": "قائمة تايلندية موثوقة تضم {n} أماكن تحقق في {city}، تغطي {cats} فئات. كل منها يتم تقييمه بشكل مستقل عبر 6 مصادر (Google، Reddit، Naver، Pantip، YouTube، مواقع رسمية).",
-    "id": "Verified Thai mencantumkan {n} tempat yang diperiksa silang di {city}, mencakup {cats} kategori. Masing-masing dinilai secara independen di 6 sumber (Google, Reddit, Naver, Pantip, YouTube, situs resmi).",
-    "vi": "Verified Thai liệt kê {n} địa điểm đã được kiểm tra tại {city}, trải dài trên {cats} danh mục. Mỗi địa điểm được chấm điểm độc lập từ 6 nguồn (Google, Reddit, Naver, Pantip, YouTube, các trang chính thức)."
+    "ko": "{city}에는 {cats} 카테고리에 걸쳐 {n}개의 교차 검증된 장소가 등록되어 있습니다. 각 장소는 최대 6개의 출처(Google, Reddit, Naver, Pantip, YouTube, 공식 사이트)에서 독립적으로 평가되었습니다.",
+    "th": "Verified Thai มีรายชื่อสถานที่ที่ตรวจสอบแล้ว {n} แห่งใน {city} ซึ่งครอบคลุม {cats} หมวดหมู่ แต่ละแห่งถูกให้คะแนนอย่างเป็นอิสระจากสูงสุด 6 แหล่งข้อมูล (Google, Reddit, Naver, Pantip, YouTube, เว็บไซต์ทางการ)",
+    "zh": "认证的泰国列出 {n} 个经过交叉验证的地点在 {city}，涵盖了 {cats} 个类别。每个地点在最多6个来源（Google、Reddit、Naver、Pantip、YouTube、官方网站）中独立评分。",
+    "ja": "{city}では、{n} のクロスチェックされたタイの場所がリストされています。{cats} カテゴリーにわたって、各場所は独立して最大6つの情報源（Google、Reddit、Naver、Pantip、YouTube、公式サイト）でスコア付けされています。",
+    "ar": "قائمة تايلندية موثوقة تضم {n} أماكن تحقق في {city}، تغطي {cats} فئات. كل منها يتم تقييمه بشكل مستقل عبر ما يصل إلى 6 مصادر (Google، Reddit، Naver، Pantip، YouTube، مواقع رسمية).",
+    "id": "Verified Thai mencantumkan {n} tempat yang diperiksa silang di {city}, mencakup {cats} kategori. Masing-masing dinilai secara independen di hingga 6 sumber (Google, Reddit, Naver, Pantip, YouTube, situs resmi).",
+    "vi": "Verified Thai liệt kê {n} địa điểm đã được kiểm tra tại {city}, trải dài trên {cats} danh mục. Mỗi địa điểm được chấm điểm độc lập từ tối đa 6 nguồn (Google, Reddit, Naver, Pantip, YouTube, các trang chính thức)."
   },
   "cf_korean_q": {
     "ko": "{city}에 한국인 친화적인 옵션이 있나요?",
@@ -938,13 +938,13 @@
     "vi": "Top {n} {niche} tại {city}"
   },
   "g_sub": {
-    "ko": "6개의 출처에서 독립적으로 평가되었습니다. 유료 배치 없음. 지속적으로 업데이트됩니다.",
-    "th": "คะแนนจาก 6 แหล่งข้อมูล ไม่ได้มีการจ่ายเงินเพื่อการโปรโมท อัปเดตอย่างต่อเนื่อง",
-    "zh": "独立评分，基于6个来源。没有付费置顶。持续更新。",
-    "ja": "6つのソースから独立した評価。報酬の掲載はありません。継続的に更新中。",
-    "ar": "تم التقييم بشكل مستقل عبر 6 مصادر. لا يوجد ترتيب مدفوع. يتم تحديثه باستمرار.",
-    "id": "Dinilai secara independen dari 6 sumber. Tidak ada penempatan berbayar. Diperbarui terus-menerus.",
-    "vi": "Được đánh giá độc lập trên 6 nguồn. Không có vị trí trả phí. Cập nhật liên tục."
+    "ko": "최대 6개의 출처에서 독립적으로 평가되었습니다. 유료 배치 없음. 지속적으로 업데이트됩니다.",
+    "th": "คะแนนจากสูงสุด 6 แหล่งข้อมูล ไม่ได้มีการจ่ายเงินเพื่อการโปรโมท อัปเดตอย่างต่อเนื่อง",
+    "zh": "独立评分，基于最多6个来源。没有付费置顶。持续更新。",
+    "ja": "最大6つのソースから独立した評価。報酬の掲載はありません。継続的に更新中。",
+    "ar": "تم التقييم بشكل مستقل عبر ما يصل إلى 6 مصادر. لا يوجد ترتيب مدفوع. يتم تحديثه باستمرار.",
+    "id": "Dinilai secara independen dari hingga 6 sumber. Tidak ada penempatan berbayar. Diperbarui terus-menerus.",
+    "vi": "Được đánh giá độc lập trên tối đa 6 nguồn. Không có vị trí trả phí. Cập nhật liên tục."
   },
   "g_summary": {
     "ko": "간단한 요약",
@@ -1037,13 +1037,13 @@
     "vi": "Top {n} {niche} tại {city}, Thái Lan"
   },
   "g_meta_desc": {
-    "ko": "{city}, 태국의 상위 {niche}에 대한 독립 가이드. 6개 출처를 교차 확인했습니다. 유료 프로모션 없음. 실제 한국어 / 태국어 / 영어 리뷰.",
-    "th": "คู่มืออิสระเกี่ยวกับ {niche} ที่ดีที่สุดใน {city}, ประเทศไทย ตรวจสอบจาก 6 แหล่งข้อมูล ไม่ได้มีการโปรโมทแบบจ่ายเงิน รีวิวจริงจากคนเกาหลี / ไทย / อังกฤษ",
-    "zh": "关于泰国{city}的顶级{niche}的独立指南。经过6个来源交叉检查。没有付费推广。真实的韩国/泰国/英语评论。",
-    "ja": "{city}, タイのトップ{niche}に関する独立したガイド。6つのソースでクロスチェック済み。報酬のプロモーションはありません。実際の韓国語 / タイ語 / 英語のレビュー。",
-    "ar": "دليل مستقل لأفضل {niche} في {city}، تايلاند. تم التحقق منها عبر 6 مصادر. لا ترويج مدفوع. تقييمات حقيقية باللغة الكورية / التايلاندية / الإنجليزية.",
-    "id": "Panduan independen untuk {niche} teratas di {city}, Thailand. Diperiksa dari 6 sumber. Tidak ada promosi berbayar. Ulasan nyata dalam Bahasa Korea / Thai / Inggris.",
-    "vi": "Hướng dẫn độc lập đến {niche} hàng đầu tại {city}, Thái Lan. Đã kiểm tra từ 6 nguồn. Không có quảng cáo trả phí. Đánh giá thật từ Hàn Quốc / Thái Lan / Anh."
+    "ko": "{city}, 태국의 상위 {niche}에 대한 독립 가이드. 최대 6개 출처를 교차 확인했습니다. 유료 프로모션 없음. 실제 한국어 / 태국어 / 영어 리뷰.",
+    "th": "คู่มืออิสระเกี่ยวกับ {niche} ที่ดีที่สุดใน {city}, ประเทศไทย ตรวจสอบจากสูงสุด 6 แหล่งข้อมูล ไม่ได้มีการโปรโมทแบบจ่ายเงิน รีวิวจริงจากคนเกาหลี / ไทย / อังกฤษ",
+    "zh": "关于泰国{city}的顶级{niche}的独立指南。经过最多6个来源交叉检查。没有付费推广。真实的韩国/泰国/英语评论。",
+    "ja": "{city}, タイのトップ{niche}に関する独立したガイド。最大6つのソースでクロスチェック済み。報酬のプロモーションはありません。実際の韓国語 / タイ語 / 英語のレビュー。",
+    "ar": "دليل مستقل لأفضل {niche} في {city}، تايلاند. تم التحقق منها عبر ما يصل إلى 6 مصادر. لا ترويج مدفوع. تقييمات حقيقية باللغة الكورية / التايلاندية / الإنجليزية.",
+    "id": "Panduan independen untuk {niche} teratas di {city}, Thailand. Diperiksa dari hingga 6 sumber. Tidak ada promosi berbayar. Ulasan nyata dalam Bahasa Korea / Thai / Inggris.",
+    "vi": "Hướng dẫn độc lập đến {niche} hàng đầu tại {city}, Thái Lan. Đã kiểm tra từ tối đa 6 nguồn. Không có quảng cáo trả phí. Đánh giá thật từ Hàn Quốc / Thái Lan / Anh."
   },
   "gf_count_q": {
     "ko": "{city}에 인증된 {niche} 장소가 몇 개나 있나요?",
@@ -1523,13 +1523,13 @@
     "vi": "Giới thiệu & Liên hệ"
   },
   "ab_meta_desc": {
-    "ko": "신윤민이 만든 독립적인 태국 디렉토리. 유료 프로모션 없음, 인플루언서 리뷰 없음 — 6개의 교차 검증된 출처의 데이터만 제공합니다.",
-    "th": "ดัชนีประเทศไทยอิสระสร้างโดยชิน ยุนมิน ไม่มีการโปรโมตแบบชำระเงิน ไม่มีรีวิวของผู้มีอิทธิพล — มีแต่ข้อมูลจาก 6 แหล่งข้อมูลที่ตรวจสอบแล้ว.",
+    "ko": "신윤민이 만든 독립적인 태국 디렉토리. 유료 프로모션 없음, 인플루언서 리뷰 없음 — 최대 6개의 교차 검증된 출처의 데이터만 제공합니다.",
+    "th": "ดัชนีประเทศไทยอิสระสร้างโดยชิน ยุนมิน ไม่มีการโปรโมตแบบชำระเงิน ไม่มีรีวิวของผู้มีอิทธิพล — มีแต่ข้อมูลจากสูงสุด 6 แหล่งข้อมูลที่ตรวจสอบแล้ว.",
     "zh": "由申允敏建立的独立泰国目录。没有付费推广，没有影响者评论——只有来自6个交叉验证源的数据。",
-    "ja": "Shin Yunminが構築した独立したタイディレクトリ。広告プロモーションなし、インフルエンサーのレビューなし — 6つのクロス検証済みソースからのデータのみ。",
-    "ar": "دليل تايلاند المستقل الذي أنشأه شين يونمين. بدون ترويج مدفوع، بدون مراجعات المؤثرين - فقط بيانات من 6 مصادر مستقلة.",
-    "id": "Direktori Thailand independen yang dibangun oleh Shin Yunmin. Tanpa promosi berbayar, tanpa ulasan influencer — hanya data dari 6 sumber yang terverifikasi silang.",
-    "vi": "Danh bạ Thái Lan độc lập được xây dựng bởi Shin Yunmin. Không quảng cáo trả phí, không đánh giá của người ảnh hưởng — chỉ có dữ liệu từ 6 nguồn đã được xác minh chéo."
+    "ja": "Shin Yunminが構築した独立したタイディレクトリ。広告プロモーションなし、インフルエンサーのレビューなし — 最大6つのクロス検証済みソースからのデータのみ。",
+    "ar": "دليل تايلاند المستقل الذي أنشأه شين يونمين. بدون ترويج مدفوع، بدون مراجعات المؤثرين - فقط بيانات من ما يصل إلى 6 مصادر مستقلة.",
+    "id": "Direktori Thailand independen yang dibangun oleh Shin Yunmin. Tanpa promosi berbayar, tanpa ulasan influencer — hanya data dari hingga 6 sumber yang terverifikasi silang.",
+    "vi": "Danh bạ Thái Lan độc lập được xây dựng bởi Shin Yunmin. Không quảng cáo trả phí, không đánh giá của người ảnh hưởng — chỉ có dữ liệu từ tối đa 6 nguồn đã được xác minh chéo."
   },
   "ab_crumb": {
     "ko": "정보",
@@ -1577,13 +1577,13 @@
     "vi": "Tại sao Verified Thai tồn tại:"
   },
   "ab_why": {
-    "ko": "인스타그램이나 틱톡을 열고 태국의 요가 스튜디오, 스파 또는 무에타이 체육관을 검색해 보세요 — \"방콕에서의 10대 명소\" 비디오를 찍기 위해 돈을 지불한 인플루언서들이 추천한 동일한 장소들만 나올 것입니다. 실제 최고의 장소는 마케팅 예산을 가진 사람들에 의해 가려져 버립니다. 그래서 저는 6개의 독립적인 출처 — 구글, 레딧, 네이버, 팬픽, 유튜브, 북이미드, 공식 사이트 — 에 맞추어 모든 목록을 교차 확인하고 실제 고객의 의견에 따라 순위를 매겼습니다. 유료 결제 없음. \"대사\" 거래 없음. 필터링된 비디오 없음.",
-    "th": "เปิด Instagram หรือ TikTok และค้นหาสตูดิโอโยคะ สปา หรือยิมมวยไทยในประเทศไทย — คุณจะพบสถานที่เดียวกันไม่กี่แห่งที่มีผู้มีอิทธิพลชำระเงินให้ถ่ายทำวิดีโอ \"10 อันดับที่ดีที่สุดในกรุงเทพฯ\" สถานที่ที่ดีที่สุดจริงๆ จะถูกกลบโดยผู้ที่มีงบประมาณการตลาด ดังนั้นฉันจึงตรวจสอบทุกรายการกับ 6 แหล่งข้อมูลอิสระ — Google, Reddit, Naver, Pantip, YouTube, Bookimed, เว็บไซต์ทางการ — และจัดอันดับตามสิ่งที่ลูกค้าจริงพูด ไม่มีการชำระเงิน ไม่มีดีล \"เอกอัครราชทูต\" ไม่มีรายการที่ทำกรอง.",
-    "zh": "在Instagram或TikTok上搜索泰国的瑜伽工作室、水疗中心或拳击健身房——你会看到一 handful 同样的地方，这些地方付费的影响者拍摄了\"曼谷十大最佳\"短视频。真正最好的地方被拥有营销预算的人掩盖。因此，我将每个列表与6个独立来源进行交叉验证——Google、Reddit、Naver、Pantip、YouTube、Bookimed、官方网站——并根据真实客户的反馈进行排名。没有支付。没有\"大使\"交易。没有经过筛选的短视频。",
-    "ja": "InstagramやTikTokを開いて、タイのヨガスタジオ、スパ、またはムエタイジムを検索してみてください — \"バンコクのベスト10\"のリールを撮影したインフルエンサーが支払った同じ数の場所が表示されます。実際の優れた場所は、マーケティング予算を持つ者に埋もれてしまいます。そこで、私は6つの独立したソース — Google、Reddit、Naver、Pantip、YouTube、Bookimed、公式サイト — との照合を行い、実際の顧客の声に基づいてランキングしました。支払いなし。\"アンバサダー\"契約なし。フィルターされたリールなし。",
-    "ar": "افتح إنستغرام أو تيك توك وابحث عن استوديو يوغا، سبا، أو صالة موياي تاي في تايلاند - ستحصل على نفس handful من الأماكن التي دفعت للمؤثرين لتصوير مقاطع \"أفضل 10 في بانكوك\". الأماكن الأفضل فعليًا تُغمر من قبل من لديهم ميزانية تسويقية. لذا قمت بفحص كل قائمة مقابل 6 مصادر مستقلة - جوجل، رديت، نافر، بانتيب، يوتيوب، بوكيميد، المواقع الرسمية - وقمت بتصنيفها بناءً على ما يقوله العملاء الحقيقيون. لا مدفوعات. لا صفقات \"سفير\". لا مقاطع مصفاة.",
-    "id": "Buka Instagram atau TikTok dan cari studio yoga, spa, atau gym muay thai di Thailand — Anda akan mendapatkan tempat yang sama yang membayar influencer untuk merekam \"10 terbaik di Bangkok\". Tempat terbaik sebenarnya akan tenggelam oleh siapa pun yang memiliki anggaran pemasaran. Jadi saya memeriksa setiap daftar dengan 6 sumber independen — Google, Reddit, Naver, Pantip, YouTube, Bookimed, situs resmi — dan memberi peringkat berdasarkan apa yang dikatakan pelanggan sebenarnya. Tidak ada pembayaran. Tidak ada kesepakatan \"duta\". Tidak ada reel yang difilter.",
-    "vi": "Mở Instagram hoặc TikTok và tìm một studio yoga, spa, hoặc phòng gym muay thái ở Thái Lan — bạn sẽ nhận được cùng một vài địa điểm đã trả tiền cho những người ảnh hưởng để quay các video \"10 địa điểm tốt nhất ở Bangkok\". Những địa điểm thực sự tốt bị lấn át bởi bất kỳ ai có ngân sách tiếp thị. Vì vậy, tôi đã kiểm tra chéo mỗi danh sách với 6 nguồn độc lập — Google, Reddit, Naver, Pantip, YouTube, Bookimed, các trang chính thức — và xếp hạng chúng dựa trên những gì khách hàng thực sự nói. Không thanh toán. Không có thỏa thuận \"đại sứ\". Không video đã lọc."
+    "ko": "인스타그램이나 틱톡을 열고 태국의 요가 스튜디오, 스파 또는 무에타이 체육관을 검색해 보세요 — \"방콕에서의 10대 명소\" 비디오를 찍기 위해 돈을 지불한 인플루언서들이 추천한 동일한 장소들만 나올 것입니다. 실제 최고의 장소는 마케팅 예산을 가진 사람들에 의해 가려져 버립니다. 그래서 저는 최대 6개의 독립적인 출처 — 구글, 레딧, 네이버, 팬픽, 유튜브, 북이미드, 공식 사이트 — 에 맞추어 모든 목록을 교차 확인하고 실제 고객의 의견에 따라 순위를 매겼습니다. 유료 결제 없음. \"대사\" 거래 없음. 필터링된 비디오 없음.",
+    "th": "เปิด Instagram หรือ TikTok และค้นหาสตูดิโอโยคะ สปา หรือยิมมวยไทยในประเทศไทย — คุณจะพบสถานที่เดียวกันไม่กี่แห่งที่มีผู้มีอิทธิพลชำระเงินให้ถ่ายทำวิดีโอ \"10 อันดับที่ดีที่สุดในกรุงเทพฯ\" สถานที่ที่ดีที่สุดจริงๆ จะถูกกลบโดยผู้ที่มีงบประมาณการตลาด ดังนั้นฉันจึงตรวจสอบทุกรายการกับสูงสุด 6 แหล่งข้อมูลอิสระ — Google, Reddit, Naver, Pantip, YouTube, Bookimed, เว็บไซต์ทางการ — และจัดอันดับตามสิ่งที่ลูกค้าจริงพูด ไม่มีการชำระเงิน ไม่มีดีล \"เอกอัครราชทูต\" ไม่มีรายการที่ทำกรอง.",
+    "zh": "在Instagram或TikTok上搜索泰国的瑜伽工作室、水疗中心或拳击健身房——你会看到一 handful 同样的地方，这些地方付费的影响者拍摄了\"曼谷十大最佳\"短视频。真正最好的地方被拥有营销预算的人掩盖。因此，我将每个列表与最多6个独立来源进行交叉验证——Google、Reddit、Naver、Pantip、YouTube、Bookimed、官方网站——并根据真实客户的反馈进行排名。没有支付。没有\"大使\"交易。没有经过筛选的短视频。",
+    "ja": "InstagramやTikTokを開いて、タイのヨガスタジオ、スパ、またはムエタイジムを検索してみてください — \"バンコクのベスト10\"のリールを撮影したインフルエンサーが支払った同じ数の場所が表示されます。実際の優れた場所は、マーケティング予算を持つ者に埋もれてしまいます。そこで、私は最大6つの独立したソース — Google、Reddit、Naver、Pantip、YouTube、Bookimed、公式サイト — との照合を行い、実際の顧客の声に基づいてランキングしました。支払いなし。\"アンバサダー\"契約なし。フィルターされたリールなし。",
+    "ar": "افتح إنستغرام أو تيك توك وابحث عن استوديو يوغا، سبا، أو صالة موياي تاي في تايلاند - ستحصل على نفس handful من الأماكن التي دفعت للمؤثرين لتصوير مقاطع \"أفضل 10 في بانكوك\". الأماكن الأفضل فعليًا تُغمر من قبل من لديهم ميزانية تسويقية. لذا قمت بفحص كل قائمة مقابل ما يصل إلى 6 مصادر مستقلة - جوجل، رديت، نافر، بانتيب، يوتيوب، بوكيميد، المواقع الرسمية - وقمت بتصنيفها بناءً على ما يقوله العملاء الحقيقيون. لا مدفوعات. لا صفقات \"سفير\". لا مقاطع مصفاة.",
+    "id": "Buka Instagram atau TikTok dan cari studio yoga, spa, atau gym muay thai di Thailand — Anda akan mendapatkan tempat yang sama yang membayar influencer untuk merekam \"10 terbaik di Bangkok\". Tempat terbaik sebenarnya akan tenggelam oleh siapa pun yang memiliki anggaran pemasaran. Jadi saya memeriksa setiap daftar dengan hingga 6 sumber independen — Google, Reddit, Naver, Pantip, YouTube, Bookimed, situs resmi — dan memberi peringkat berdasarkan apa yang dikatakan pelanggan sebenarnya. Tidak ada pembayaran. Tidak ada kesepakatan \"duta\". Tidak ada reel yang difilter.",
+    "vi": "Mở Instagram hoặc TikTok và tìm một studio yoga, spa, hoặc phòng gym muay thái ở Thái Lan — bạn sẽ nhận được cùng một vài địa điểm đã trả tiền cho những người ảnh hưởng để quay các video \"10 địa điểm tốt nhất ở Bangkok\". Những địa điểm thực sự tốt bị lấn át bởi bất kỳ ai có ngân sách tiếp thị. Vì vậy, tôi đã kiểm tra chéo mỗi danh sách với tối đa 6 nguồn độc lập — Google, Reddit, Naver, Pantip, YouTube, Bookimed, các trang chính thức — và xếp hạng chúng dựa trên những gì khách hàng thực sự nói. Không thanh toán. Không có thỏa thuận \"đại sứ\". Không video đã lọc."
   },
   "ab_contact": {
     "ko": "연락처",
@@ -1658,13 +1658,13 @@
     "vi": "Cách thức hoạt động của điểm tin cậy {site}"
   },
   "tr_sub": {
-    "ko": "6개의 공개 출처를 통해 모든 장소를 교차 검증하고, 가짜로 만들 수 없는 신뢰 신호 — archive.org 나이, DNS 인프라, 실시간 리뷰 활동 — 를 추가하여 0-100 점수를 만듭니다. 유료 배치 없음. 아래에 전체 방법론이 있습니다.",
-    "th": "เราตรวจสอบทุกสถานที่ทั่วหกแหล่งข้อมูลสาธารณะ จากนั้นเพิ่มสัญญาณที่ไม่สามารถทำเป็นปลอมหรือเห็นได้ชัด — อายุจาก archive.org, โครงสร้างพื้นฐาน DNS, กิจกรรมรีวิวแบบเรียลไทม์ — เพื่อให้ได้คะแนนเดียวในช่วง 0-100 ไม่มีการวางเงินแบบชำระ. รายละเอียดวิธีการทั้งหมดด้านล่าง.",
-    "zh": "我们对每个场所在六个公共来源中进行交叉检查，然后叠加你无法伪造的丰富信号——archive.org 年龄、DNS基础设施、实时评论活动——以生成单一的0-100评分。没有付费位置。完整的方法论在下面。",
-    "ja": "6つの公的ソースにわたってすべての施設をクロスチェックし、その後、偽物を作ることができない強化信号 — archive.orgの年齢、DNSインフラ、リアルタイムのレビューアクティビティ — を重ねて0-100のスコアを生成します。広告掲載なし。完全な方法論は以下。",
-    "ar": "نقوم بفحص كل موقع عبر ستة مصادر عامة، ثم نضيف إشارات تجديد لا يمكن تزويرها - عمر archive.org، بنية DNS، نشاط المراجعة في الوقت الحقيقي - لإنتاج نقطة واحدة من 0-100. لا مش placements مدفوعة. المنهجية الكاملة أدناه.",
-    "id": "Kami memeriksa setiap tempat di enam sumber publik, kemudian menambahkan sinyal pengayaan yang tidak bisa dipalsukan — usia archive.org, infrastruktur DNS, aktivitas ulasan waktu nyata — untuk menghasilkan skor tunggal 0-100. Tanpa penempatan berbayar. Metodologi lengkap di bawah.",
-    "vi": "Chúng tôi kiểm tra chéo mỗi địa điểm qua sáu nguồn công khai, sau đó thêm các tín hiệu làm phong phú mà bạn không thể giả mạo — tuổi archive.org, hạ tầng DNS, hoạt động đánh giá theo thời gian thực — để tạo ra một điểm số duy nhất từ 0-100. Không có vị trí trả phí. Phương pháp đầy đủ bên dưới."
+    "ko": "최대 6개의 공개 출처를 통해 모든 장소를 교차 검증하고, 가짜로 만들 수 없는 신뢰 신호 — archive.org 나이, DNS 인프라, 실시간 리뷰 활동 — 를 추가하여 0-100 점수를 만듭니다. 유료 배치 없음. 아래에 전체 방법론이 있습니다.",
+    "th": "เราตรวจสอบทุกสถานที่สูงสุดหกแหล่งข้อมูลสาธารณะ จากนั้นเพิ่มสัญญาณที่ไม่สามารถทำเป็นปลอมหรือเห็นได้ชัด — อายุจาก archive.org, โครงสร้างพื้นฐาน DNS, กิจกรรมรีวิวแบบเรียลไทม์ — เพื่อให้ได้คะแนนเดียวในช่วง 0-100 ไม่มีการวางเงินแบบชำระ. รายละเอียดวิธีการทั้งหมดด้านล่าง.",
+    "zh": "我们对每个场所在最多六个公共来源中进行交叉检查，然后叠加你无法伪造的丰富信号——archive.org 年龄、DNS基础设施、实时评论活动——以生成单一的0-100评分。没有付费位置。完整的方法论在下面。",
+    "ja": "最大6つの公的ソースにわたってすべての施設をクロスチェックし、その後、偽物を作ることができない強化信号 — archive.orgの年齢、DNSインフラ、リアルタイムのレビューアクティビティ — を重ねて0-100のスコアを生成します。広告掲載なし。完全な方法論は以下。",
+    "ar": "نقوم بفحص كل موقع عبر ما يصل إلى ستة مصادر عامة، ثم نضيف إشارات تجديد لا يمكن تزويرها - عمر archive.org، بنية DNS، نشاط المراجعة في الوقت الحقيقي - لإنتاج نقطة واحدة من 0-100. لا مش placements مدفوعة. المنهجية الكاملة أدناه.",
+    "id": "Kami memeriksa setiap tempat di hingga enam sumber publik, kemudian menambahkan sinyal pengayaan yang tidak bisa dipalsukan — usia archive.org, infrastruktur DNS, aktivitas ulasan waktu nyata — untuk menghasilkan skor tunggal 0-100. Tanpa penempatan berbayar. Metodologi lengkap di bawah.",
+    "vi": "Chúng tôi kiểm tra chéo mỗi địa điểm qua tối đa sáu nguồn công khai, sau đó thêm các tín hiệu làm phong phú mà bạn không thể giả mạo — tuổi archive.org, hạ tầng DNS, hoạt động đánh giá theo thời gian thực — để tạo ra một điểm số duy nhất từ 0-100. Không có vị trí trả phí. Phương pháp đầy đủ bên dưới."
   },
   "tr_coverage": {
     "ko": "현재 범위",
@@ -2000,13 +2000,13 @@
     "vi": "Điểm tin cậy Thái được xác minh được tính như thế nào?"
   },
   "tr_a1": {
-    "ko": "각 장소의 0-100 점수는 두 가지 레이어를 결합합니다. 기본 레이어: 6개의 공개 출처 (구글 리뷰, 레딧 스레드, 네이버 블로그, 판팁 토론, 유튜브 비디오, 장소의 공식 웹사이트)에서의 고유 언급 수. 각 출처는 최대점수까지 기여하기 때문에 어떤 특정 플랫폼이 지배하지 않도록 합니다. 부스트 레이어: 강화 신호 — archive.org 연령, DNS 이메일 인프라, 최근 구글 리뷰 활동, 운영 중인 유튜브 채널 — 최대 25점을 추가하며, 100점으로 제한됩니다.",
-    "th": "คะแนน 0-100 ของแต่ละสถานที่จะรวมสองชั้น ชั้นพื้นฐาน: จำนวนการกล่าวถึงที่ไม่ซ้ำกันจากแหล่งที่สาธารณะ 6 แห่ง (รีวิวจาก Google, กระทู้ Reddit, บล็อก Naver, การสนทนาใน Pantip, วิดีโอ YouTube, เว็บไซต์ของสถานที่) แหล่งแต่ละแห่งมีส่วนช่วยคะแนนสูงสุดเพื่อไม่ให้แพลตฟอร์มใดแพลตฟอร์มหนึ่งครอบงำ ชั้นเพิ่ม: สัญญาณการเสริม — อายุของ archive.org, โครงสร้างพื้นฐานอีเมล DNS, กิจกรรมรีวิว Google ล่าสุด, ช่อง YouTube ที่เป็นเจ้าของ — เพิ่มคะแนนสูงสุด 25 คะแนน จำกัดไว้ที่ 100",
-    "zh": "每个场所的0-100评分结合了两个层次。基础层：在6个公共来源（Google评论、Reddit帖子、Naver博客、Pantip讨论、YouTube视频、场所自有网站）中独特提及的次数。每个来源贡献的分数上限，任何单个平台都无法占主导。提升层：增强信号 — archive.org年龄、DNS邮件基础设施、最近的Google评论活动、拥有的YouTube频道 — 再加最多25个额外分数，最高限于100。",
-    "ja": "各施設の0-100スコアは2つのレイヤーを組み合わせています。基本レイヤー：6つの公開ソース（Googleレビュー、Redditスレッド、Naverブログ、Pantipディスカッション、YouTube動画、施設の公式ウェブサイト）全体でのユニークな言及のカウント。各ソースはポイントを寄与し、特定の上限に達するようにしますので、単一のプラットフォームが支配することはありません。ブーストレイヤー：エンリッチメントシグナル — archive.orgの年齢、DNSメールインフラ、最近のGoogleレビュー活動、運営するYouTubeチャンネル — 最大25ポイント追加され、100ポイントに制限されます。",
-    "ar": "تجمع درجة كل منشأة من 0-100 بين طبقتين. الطبقة الأساسية: عدد الإشارات الفريدة عبر 6 مصادر عامة (مراجعات Google، خيوط Reddit، مدونات Naver، مناقشات Pantip، مقاطع فيديو YouTube، الموقع الخاص بالمنشأة). تساهم كل مصدر بنقاط تصل إلى حد معين حتى لا يمكن أن هيمن منصة واحدة. طبقة التعزيز: إشارات إثراء — عمر archive.org، بنية البريد الإلكتروني DNS، النشاط الحديث لمراجعات Google، قناة YouTube مملوكة — تضيف حتى 25 نقطة إضافية، بحد أقصى 100.",
-    "id": "Skor 0-100 setiap tempat menggabungkan dua lapisan. Lapisan dasar: jumlah sebutan unik di 6 sumber publik (ulasan Google, utas Reddit, blog Naver, diskusi Pantip, video YouTube, situs web resmi tempat). Setiap sumber memberikan poin hingga batas sehingga tidak ada satu platform yang dapat mendominasi. Lapisan tambahan: sinyal peningkatan — usia archive.org, infrastruktur email DNS, aktivitas ulasan Google terbaru, saluran YouTube milik — menambah hingga 25 poin ekstra, dibatasi pada 100.",
-    "vi": "Điểm số từ 0-100 của mỗi địa điểm kết hợp hai lớp. Lớp cơ bản: số lượng đề cập duy nhất từ 6 nguồn công khai (đánh giá Google, chủ đề Reddit, blog Naver, thảo luận Pantip, video YouTube, website của địa điểm). Mỗi nguồn đóng góp điểm đến một giới hạn để không một nền tảng nào có thể thống trị. Lớp tăng cường: tín hiệu làm phong phú — tuổi archive.org, cơ sở hạ tầng email DNS, hoạt động đánh giá Google gần đây, kênh YouTube sở hữu — cộng thêm tối đa 25 điểm, giới hạn ở 100."
+    "ko": "각 장소의 0-100 점수는 두 가지 레이어를 결합합니다. 기본 레이어: 최대 6개의 공개 출처 (구글 리뷰, 레딧 스레드, 네이버 블로그, 판팁 토론, 유튜브 비디오, 장소의 공식 웹사이트)에서의 고유 언급 수. 각 출처는 최대점수까지 기여하기 때문에 어떤 특정 플랫폼이 지배하지 않도록 합니다. 부스트 레이어: 강화 신호 — archive.org 연령, DNS 이메일 인프라, 최근 구글 리뷰 활동, 운영 중인 유튜브 채널 — 최대 25점을 추가하며, 100점으로 제한됩니다.",
+    "th": "คะแนน 0-100 ของแต่ละสถานที่จะรวมสองชั้น ชั้นพื้นฐาน: จำนวนการกล่าวถึงที่ไม่ซ้ำกันจากแหล่งที่สาธารณะสูงสุด 6 แห่ง (รีวิวจาก Google, กระทู้ Reddit, บล็อก Naver, การสนทนาใน Pantip, วิดีโอ YouTube, เว็บไซต์ของสถานที่) แหล่งแต่ละแห่งมีส่วนช่วยคะแนนสูงสุดเพื่อไม่ให้แพลตฟอร์มใดแพลตฟอร์มหนึ่งครอบงำ ชั้นเพิ่ม: สัญญาณการเสริม — อายุของ archive.org, โครงสร้างพื้นฐานอีเมล DNS, กิจกรรมรีวิว Google ล่าสุด, ช่อง YouTube ที่เป็นเจ้าของ — เพิ่มคะแนนสูงสุด 25 คะแนน จำกัดไว้ที่ 100",
+    "zh": "每个场所的0-100评分结合了两个层次。基础层：在最多6个公共来源（Google评论、Reddit帖子、Naver博客、Pantip讨论、YouTube视频、场所自有网站）中独特提及的次数。每个来源贡献的分数上限，任何单个平台都无法占主导。提升层：增强信号 — archive.org年龄、DNS邮件基础设施、最近的Google评论活动、拥有的YouTube频道 — 再加最多25个额外分数，最高限于100。",
+    "ja": "各施設の0-100スコアは2つのレイヤーを組み合わせています。基本レイヤー：最大6つの公開ソース（Googleレビュー、Redditスレッド、Naverブログ、Pantipディスカッション、YouTube動画、施設の公式ウェブサイト）全体でのユニークな言及のカウント。各ソースはポイントを寄与し、特定の上限に達するようにしますので、単一のプラットフォームが支配することはありません。ブーストレイヤー：エンリッチメントシグナル — archive.orgの年齢、DNSメールインフラ、最近のGoogleレビュー活動、運営するYouTubeチャンネル — 最大25ポイント追加され、100ポイントに制限されます。",
+    "ar": "تجمع درجة كل منشأة من 0-100 بين طبقتين. الطبقة الأساسية: عدد الإشارات الفريدة عبر ما يصل إلى 6 مصادر عامة (مراجعات Google، خيوط Reddit، مدونات Naver، مناقشات Pantip، مقاطع فيديو YouTube، الموقع الخاص بالمنشأة). تساهم كل مصدر بنقاط تصل إلى حد معين حتى لا يمكن أن هيمن منصة واحدة. طبقة التعزيز: إشارات إثراء — عمر archive.org، بنية البريد الإلكتروني DNS، النشاط الحديث لمراجعات Google، قناة YouTube مملوكة — تضيف حتى 25 نقطة إضافية، بحد أقصى 100.",
+    "id": "Skor 0-100 setiap tempat menggabungkan dua lapisan. Lapisan dasar: jumlah sebutan unik di hingga 6 sumber publik (ulasan Google, utas Reddit, blog Naver, diskusi Pantip, video YouTube, situs web resmi tempat). Setiap sumber memberikan poin hingga batas sehingga tidak ada satu platform yang dapat mendominasi. Lapisan tambahan: sinyal peningkatan — usia archive.org, infrastruktur email DNS, aktivitas ulasan Google terbaru, saluran YouTube milik — menambah hingga 25 poin ekstra, dibatasi pada 100.",
+    "vi": "Điểm số từ 0-100 của mỗi địa điểm kết hợp hai lớp. Lớp cơ bản: số lượng đề cập duy nhất từ tối đa 6 nguồn công khai (đánh giá Google, chủ đề Reddit, blog Naver, thảo luận Pantip, video YouTube, website của địa điểm). Mỗi nguồn đóng góp điểm đến một giới hạn để không một nền tảng nào có thể thống trị. Lớp tăng cường: tín hiệu làm phong phú — tuổi archive.org, cơ sở hạ tầng email DNS, hoạt động đánh giá Google gần đây, kênh YouTube sở hữu — cộng thêm tối đa 25 điểm, giới hạn ở 100."
   },
   "tr_q2": {
     "ko": "왜 archive.org 연령을 신뢰 신호로 사용하는가요?",
@@ -2072,13 +2072,13 @@
     "vi": "Verified Thai có chấp nhận vị trí trả phí hoặc xếp hạng tài trợ không?"
   },
   "tr_a5": {
-    "ko": "아니요. 목록은 순수하게 신뢰 점수에 따라 순위가 매겨지며, 이 점수는 Google, 네이버, YouTube, Wayback Archive 등 6개의 독립적인 소스로 계산됩니다. 저희는 예약을 진행하지 않고 어떤 업체로부터도 수수료를 받지 않습니다 — 유일한 수익원은 디스플레이 광고이며, 이는 순위에 전혀 영향을 주지 않습니다. 어떤 업체도 비용을 지불해 다른 업체보다 높은 순위를 차지할 수 없습니다.",
-    "th": "ไม่ใช่ รายชื่อจะถูกจัดอันดับโดยพิจารณาจากคะแนนความน่าเชื่อถือเพียงอย่างเดียว ซึ่งคำนวณจาก 6 แหล่งข้อมูลอิสระ (Google, Naver, YouTube, Wayback Archive และอื่น ๆ) เราไม่รับจองและไม่รับค่าคอมมิชชั่นจากธุรกิจใด ๆ — รายได้เดียวของเรามาจากโฆษณาแบบดิสเพลย์ ซึ่งไม่มีผลต่อการจัดอันดับเลย ไม่มีธุรกิจใดสามารถจ่ายเงินให้เราเพื่อให้อันดับสูงกว่าธุรกิจอื่นได้",
-    "zh": "不会。列表仅根据信任评分排名，该评分由6个独立来源计算得出（Google、Naver、YouTube、Wayback Archive 等）。我们不提供预订服务，也不向任何商家收取佣金——我们唯一的收入来自展示广告，且广告完全不影响排名。没有任何场所可以付费超越其他场所。",
-    "ja": "いいえ。掲載は信頼スコアのみに基づいてランク付けされ、このスコアはGoogle、Naver、YouTube、Wayback Archiveなど6つの独立したソースから算出されます。当サイトは予約を仲介せず、どの施設からも手数料を受け取りません — 唯一の収益源はディスプレイ広告であり、ランキングには一切影響しません。どの施設も、支払いによって他の施設より上位に表示されることはできません。",
-    "ar": "لا. يتم ترتيب القوائم بناءً على درجة الثقة فقط، والتي تُحسب من 6 مصادر مستقلة (Google وNaver وYouTube وWayback Archive وغيرها). نحن لا نتعامل مع الحجوزات ولا نأخذ أي عمولة من أي عمل تجاري — مصدر دخلنا الوحيد هو الإعلانات المعروضة، والتي لا تؤثر أبدًا على الترتيب. لا يمكن لأي مكان أن يدفع لنا لتجاوز مكان آخر.",
-    "id": "Tidak. Daftar diurutkan murni berdasarkan skor kepercayaan, yang dihitung dari 6 sumber independen (Google, Naver, YouTube, Wayback Archive, dan lainnya). Kami tidak menangani pemesanan dan tidak mengambil komisi dari bisnis mana pun — satu-satunya pendapatan kami berasal dari iklan display, yang sama sekali tidak memengaruhi peringkat. Tidak ada tempat yang bisa membayar kami untuk mengalahkan tempat lain.",
-    "vi": "Không. Danh sách được xếp hạng hoàn toàn dựa trên điểm tin cậy, được tính từ 6 nguồn độc lập (Google, Naver, YouTube, Wayback Archive và nhiều nguồn khác). Chúng tôi không xử lý đặt chỗ và không nhận hoa hồng từ bất kỳ doanh nghiệp nào — nguồn thu duy nhất của chúng tôi là quảng cáo hiển thị, hoàn toàn không ảnh hưởng đến xếp hạng. Không cơ sở nào có thể trả tiền để được xếp hạng cao hơn cơ sở khác."
+    "ko": "아니요. 목록은 순수하게 신뢰 점수에 따라 순위가 매겨지며, 이 점수는 Google, 네이버, YouTube, Wayback Archive 등 최대 6개의 독립적인 소스로 계산됩니다. 저희는 예약을 진행하지 않고 어떤 업체로부터도 수수료를 받지 않습니다 — 유일한 수익원은 디스플레이 광고이며, 이는 순위에 전혀 영향을 주지 않습니다. 어떤 업체도 비용을 지불해 다른 업체보다 높은 순위를 차지할 수 없습니다.",
+    "th": "ไม่ใช่ รายชื่อจะถูกจัดอันดับโดยพิจารณาจากคะแนนความน่าเชื่อถือเพียงอย่างเดียว ซึ่งคำนวณจากสูงสุด 6 แหล่งข้อมูลอิสระ (Google, Naver, YouTube, Wayback Archive และอื่น ๆ) เราไม่รับจองและไม่รับค่าคอมมิชชั่นจากธุรกิจใด ๆ — รายได้เดียวของเรามาจากโฆษณาแบบดิสเพลย์ ซึ่งไม่มีผลต่อการจัดอันดับเลย ไม่มีธุรกิจใดสามารถจ่ายเงินให้เราเพื่อให้อันดับสูงกว่าธุรกิจอื่นได้",
+    "zh": "不会。列表仅根据信任评分排名，该评分由最多6个独立来源计算得出（Google、Naver、YouTube、Wayback Archive 等）。我们不提供预订服务，也不向任何商家收取佣金——我们唯一的收入来自展示广告，且广告完全不影响排名。没有任何场所可以付费超越其他场所。",
+    "ja": "いいえ。掲載は信頼スコアのみに基づいてランク付けされ、このスコアはGoogle、Naver、YouTube、Wayback Archiveなど最大6つの独立したソースから算出されます。当サイトは予約を仲介せず、どの施設からも手数料を受け取りません — 唯一の収益源はディスプレイ広告であり、ランキングには一切影響しません。どの施設も、支払いによって他の施設より上位に表示されることはできません。",
+    "ar": "لا. يتم ترتيب القوائم بناءً على درجة الثقة فقط، والتي تُحسب من ما يصل إلى 6 مصادر مستقلة (Google وNaver وYouTube وWayback Archive وغيرها). نحن لا نتعامل مع الحجوزات ولا نأخذ أي عمولة من أي عمل تجاري — مصدر دخلنا الوحيد هو الإعلانات المعروضة، والتي لا تؤثر أبدًا على الترتيب. لا يمكن لأي مكان أن يدفع لنا لتجاوز مكان آخر.",
+    "id": "Tidak. Daftar diurutkan murni berdasarkan skor kepercayaan, yang dihitung dari hingga 6 sumber independen (Google, Naver, YouTube, Wayback Archive, dan lainnya). Kami tidak menangani pemesanan dan tidak mengambil komisi dari bisnis mana pun — satu-satunya pendapatan kami berasal dari iklan display, yang sama sekali tidak memengaruhi peringkat. Tidak ada tempat yang bisa membayar kami untuk mengalahkan tempat lain.",
+    "vi": "Không. Danh sách được xếp hạng hoàn toàn dựa trên điểm tin cậy, được tính từ tối đa 6 nguồn độc lập (Google, Naver, YouTube, Wayback Archive và nhiều nguồn khác). Chúng tôi không xử lý đặt chỗ và không nhận hoa hồng từ bất kỳ doanh nghiệp nào — nguồn thu duy nhất của chúng tôi là quảng cáo hiển thị, hoàn toàn không ảnh hưởng đến xếp hạng. Không cơ sở nào có thể trả tiền để được xếp hạng cao hơn cơ sở khác."
   },
   "tr_q6": {
     "ko": "Verified Thai는 Google Maps, Klook 또는 Tripadvisor와 어떻게 다른가요?",
@@ -2090,13 +2090,13 @@
     "vi": "Verified Thai khác gì so với Google Maps, Klook hoặc Tripadvisor?"
   },
   "tr_a6": {
-    "ko": "Google Maps는 가짜 리뷰를 중복 제거하지 않고 평점을 표시하며, 운영 중인 장소인지 확인하지 않습니다. Klook은 Klook에 나열되는 장소에 비용을 지불한 곳을 목록에 올리며(~20-25% 수수료 적용). Tripadvisor는 사용자 리뷰와 후원 콘텐츠를 혼합합니다. 우리는 배치 비용을 받지 않으며, 목록을 작성하기 전에 6가지 출처를 교차 확인하고, \"설립 5년 이상\" 및 \"최근 90일 활동\" 필터를 제시하여 죽은 목록이 시간을 낭비하지 않도록 합니다. 선택의 대가는: 더 작은 데이터 세트, 더 어려운 검증 기준.",
-    "th": "Google Maps แสดงคะแนนโดยไม่มีการตรวจสอบความคิดเห็นปลอม หรือว่าที่นั่นยังเปิดทำการอยู่ Klook รายชื่อสถานที่ที่จ่ายเงินเพื่อให้ติดอยู่ใน Klook (พร้อมค่าคอมมิชชั่น ~20-25%). Tripadvisor ผสมความคิดเห็นของผู้ใช้กับเนื้อหาที่สนับสนุน. เราไม่รับเงินจากการจัดอันดับ, เราตรวจสอบข้าม 6 แหล่งก่อนการระบุ และเราแสดงฟิลเตอร์ \"ก่อตั้ง 5 ปี+\" และ \"เปิดทำการ 90 วัน\" เพื่อไม่ให้รายชื่อที่ตายแล้วทำให้คุณเสียเวลา. แลกเปลี่ยน: ชุดข้อมูลเล็กลง, การตรวจสอบยากขึ้น.",
-    "zh": "Google Maps 显示评级而不去重假评论或检查某个地方是否仍在运营。Klook 列出支付费用进行推广的场所（佣金约为 20-25%）。Tripadvisor 将用户评论与赞助内容混合。我们不接受推广费用，会在列出之前交叉检查六个来源，并且我们会提供“成立 5 年以上”和“活动 90 天”过滤器，以免过期列表浪费您的时间。权衡：数据集更小，验证门槛更高。",
-    "ja": "Google Mapsは、偽のレビューを排除せず、場所がまだ営業しているかどうかを確認せずに評価を表示します。Klookは、Klookに掲載するために支払った場所をリストします（手数料は約20-25%）。Tripadvisorはユーザーレビューをスポンサーコンテンツと混在させています。私たちは掲載金を受け取らず、リスト前に6つのソースをクロスチェックし、「設立5年以上」および「90日間活動中」フィルターを表示して、死んだリストがあなたの時間を無駄にしないようにします。トレードオフ：小規模なデータセット、より困難な検証基準。",
-    "ar": "تظهر Google Maps التقييمات دون التخلص من المراجعات المزيفة أو التحقق مما إذا كان المكان لا يزال يعمل. يسرد Klook الأماكن التي دفعت لتكون على Klook (مع عمولة تبلغ حوالي 20-25%). يمزج Tripadvisor مراجعات المستخدمين مع المحتوى المدعوم. لا نقوم بقبول أموال الإعلانات، نحن نقوم بالتحقق عبر 6 مصادر قبل الإدراج، ونجعل \"تأسست منذ 5 سنوات أو أكثر\" و\"نشط منذ 90 يومًا\" مرشحات حتى لا تضيع قوائم الموت وقتك. المقايضة: مجموعة بيانات أصغر، أرضية تحقق أصعب.",
-    "id": "Google Maps menunjukkan penilaian tanpa menghapus ulasan palsu atau memeriksa apakah sebuah tempat masih beroperasi. Klook mencantumkan tempat yang membayar untuk ada di Klook (dengan komisi ~20-25%). Tripadvisor mencampur ulasan pengguna dengan konten bersponsor. Kami tidak mengambil uang penempatan, kami memeriksa silang dari 6 sumber sebelum mencantumkan, dan kami menampilkan filter \"didirikan 5y+\" dan \"aktif 90d\" sehingga daftar mati tidak membuang waktu Anda. Trade-off: dataset lebih kecil, lantai verifikasi lebih sulit.",
-    "vi": "Google Maps hiển thị xếp hạng mà không loại bỏ đánh giá giả mạo hoặc kiểm tra xem một địa điểm còn hoạt động hay không. Klook liệt kê những địa điểm đã trả tiền để có mặt trên Klook (với ~20-25% hoa hồng). Tripadvisor trộn lẫn đánh giá của người dùng với nội dung tài trợ. Chúng tôi không nhận tiền đặt chỗ, chúng tôi kiểm tra chéo qua 6 nguồn trước khi liệt kê, và chúng tôi xuất những bộ lọc \"thành lập từ 5 năm trở lên\" và \"hoạt động trong 90 ngày\" để các danh sách chết không lãng phí thời gian của bạn. Đổi lại: tập dữ liệu nhỏ hơn, khó xác minh hơn."
+    "ko": "Google Maps는 가짜 리뷰를 중복 제거하지 않고 평점을 표시하며, 운영 중인 장소인지 확인하지 않습니다. Klook은 Klook에 나열되는 장소에 비용을 지불한 곳을 목록에 올리며(~20-25% 수수료 적용). Tripadvisor는 사용자 리뷰와 후원 콘텐츠를 혼합합니다. 우리는 배치 비용을 받지 않으며, 목록을 작성하기 전에 최대 6가지 출처를 교차 확인하고, \"설립 5년 이상\" 및 \"최근 90일 활동\" 필터를 제시하여 죽은 목록이 시간을 낭비하지 않도록 합니다. 선택의 대가는: 더 작은 데이터 세트, 더 어려운 검증 기준.",
+    "th": "Google Maps แสดงคะแนนโดยไม่มีการตรวจสอบความคิดเห็นปลอม หรือว่าที่นั่นยังเปิดทำการอยู่ Klook รายชื่อสถานที่ที่จ่ายเงินเพื่อให้ติดอยู่ใน Klook (พร้อมค่าคอมมิชชั่น ~20-25%). Tripadvisor ผสมความคิดเห็นของผู้ใช้กับเนื้อหาที่สนับสนุน. เราไม่รับเงินจากการจัดอันดับ, เราตรวจสอบข้ามสูงสุด 6 แหล่งก่อนการระบุ และเราแสดงฟิลเตอร์ \"ก่อตั้ง 5 ปี+\" และ \"เปิดทำการ 90 วัน\" เพื่อไม่ให้รายชื่อที่ตายแล้วทำให้คุณเสียเวลา. แลกเปลี่ยน: ชุดข้อมูลเล็กลง, การตรวจสอบยากขึ้น.",
+    "zh": "Google Maps 显示评级而不去重假评论或检查某个地方是否仍在运营。Klook 列出支付费用进行推广的场所（佣金约为 20-25%）。Tripadvisor 将用户评论与赞助内容混合。我们不接受推广费用，会在列出之前交叉检查最多六个来源，并且我们会提供“成立 5 年以上”和“活动 90 天”过滤器，以免过期列表浪费您的时间。权衡：数据集更小，验证门槛更高。",
+    "ja": "Google Mapsは、偽のレビューを排除せず、場所がまだ営業しているかどうかを確認せずに評価を表示します。Klookは、Klookに掲載するために支払った場所をリストします（手数料は約20-25%）。Tripadvisorはユーザーレビューをスポンサーコンテンツと混在させています。私たちは掲載金を受け取らず、リスト前に最大6つのソースをクロスチェックし、「設立5年以上」および「90日間活動中」フィルターを表示して、死んだリストがあなたの時間を無駄にしないようにします。トレードオフ：小規模なデータセット、より困難な検証基準。",
+    "ar": "تظهر Google Maps التقييمات دون التخلص من المراجعات المزيفة أو التحقق مما إذا كان المكان لا يزال يعمل. يسرد Klook الأماكن التي دفعت لتكون على Klook (مع عمولة تبلغ حوالي 20-25%). يمزج Tripadvisor مراجعات المستخدمين مع المحتوى المدعوم. لا نقوم بقبول أموال الإعلانات، نحن نقوم بالتحقق عبر ما يصل إلى 6 مصادر قبل الإدراج، ونجعل \"تأسست منذ 5 سنوات أو أكثر\" و\"نشط منذ 90 يومًا\" مرشحات حتى لا تضيع قوائم الموت وقتك. المقايضة: مجموعة بيانات أصغر، أرضية تحقق أصعب.",
+    "id": "Google Maps menunjukkan penilaian tanpa menghapus ulasan palsu atau memeriksa apakah sebuah tempat masih beroperasi. Klook mencantumkan tempat yang membayar untuk ada di Klook (dengan komisi ~20-25%). Tripadvisor mencampur ulasan pengguna dengan konten bersponsor. Kami tidak mengambil uang penempatan, kami memeriksa silang dari hingga 6 sumber sebelum mencantumkan, dan kami menampilkan filter \"didirikan 5y+\" dan \"aktif 90d\" sehingga daftar mati tidak membuang waktu Anda. Trade-off: dataset lebih kecil, lantai verifikasi lebih sulit.",
+    "vi": "Google Maps hiển thị xếp hạng mà không loại bỏ đánh giá giả mạo hoặc kiểm tra xem một địa điểm còn hoạt động hay không. Klook liệt kê những địa điểm đã trả tiền để có mặt trên Klook (với ~20-25% hoa hồng). Tripadvisor trộn lẫn đánh giá của người dùng với nội dung tài trợ. Chúng tôi không nhận tiền đặt chỗ, chúng tôi kiểm tra chéo qua tối đa 6 nguồn trước khi liệt kê, và chúng tôi xuất những bộ lọc \"thành lập từ 5 năm trở lên\" và \"hoạt động trong 90 ngày\" để các danh sách chết không lãng phí thời gian của bạn. Đổi lại: tập dữ liệu nhỏ hơn, khó xác minh hơn."
   },
   "tr_q7": {
     "ko": "장소가 조작할 수 없는 신호는 무엇인가요?",
@@ -2360,13 +2360,13 @@
     "vi": "Thuật toán xếp hạng"
   },
   "hp_cmp_rank_us": {
-    "ko": "6개 출처의 신뢰 점수",
-    "th": "คะแนนความเชื่อถือจาก 6 แหล่ง",
-    "zh": "来自6个来源的信任分数",
-    "ja": "6つのソースからの信頼スコア",
-    "ar": "درجة الثقة من 6 مصادر",
-    "id": "Skor Kepercayaan dari 6 sumber",
-    "vi": "Điểm tin cậy từ 6 nguồn"
+    "ko": "최대 6개 출처의 신뢰 점수",
+    "th": "คะแนนความเชื่อถือจากสูงสุด 6 แหล่ง",
+    "zh": "来自最多6个来源的信任分数",
+    "ja": "最大6つのソースからの信頼スコア",
+    "ar": "درجة الثقة من ما يصل إلى 6 مصادر",
+    "id": "Skor Kepercayaan dari hingga 6 sumber",
+    "vi": "Điểm tin cậy từ tối đa 6 nguồn"
   },
   "hp_cmp_rank_o1": {
     "ko": "유료 배치",
@@ -2504,19 +2504,19 @@
     "vi": "Chúng tôi xác minh như thế nào"
   },
   "hp_howverify_sub": {
-    "ko": "모든 장소는 6개의 독립 출처에서 교차 확인됩니다.",
-    "th": "ทุกสถานที่ได้รับการตรวจสอบจากแหล่งที่มาอิสระ 6 แห่ง",
-    "zh": "每个地方都经过6个独立来源交叉检查",
-    "ja": "すべての場所は6つの独立したソースで照合されています",
-    "ar": "يتم التحقق من كل مكان عبر 6 مصادر مستقلة",
-    "id": "Setiap tempat diperiksa silang di 6 sumber independen",
-    "vi": "Mỗi địa điểm được kiểm tra chéo qua 6 nguồn độc lập"
+    "ko": "모든 장소는 최대 6개의 독립 출처에서 교차 확인됩니다.",
+    "th": "ทุกสถานที่ได้รับการตรวจสอบจากแหล่งที่มาอิสระสูงสุด 6 แห่ง",
+    "zh": "每个地方都经过最多6个独立来源交叉检查",
+    "ja": "すべての場所は最大6つの独立したソースで照合されています",
+    "ar": "يتم التحقق من كل مكان عبر ما يصل إلى 6 مصادر مستقلة",
+    "id": "Setiap tempat diperiksa silang di hingga 6 sumber independen",
+    "vi": "Mỗi địa điểm được kiểm tra chéo qua tối đa 6 nguồn độc lập"
   },
   "hp_tc1_t": {
-    "ko": "6개 출처 교차 확인",
-    "th": "ตรวจสอบจาก 6 แหล่ง",
-    "zh": "6个来源交叉检查",
-    "ja": "6つのソースを照合",
+    "ko": "최대 6개 출처 교차 확인",
+    "th": "ตรวจสอบจากสูงสุด 6 แหล่ง",
+    "zh": "最多6个来源交叉检查",
+    "ja": "最大6つのソースを照合",
     "ar": "6 مصادر تم التحقق منها",
     "id": "6 sumber diperiksa silang",
     "vi": "6 nguồn kiểm tra chéo"

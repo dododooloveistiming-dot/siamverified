@@ -112,6 +112,7 @@ export interface Place {
   is_established?: boolean;      // ≥5y first wayback capture
   is_very_active?: boolean;      // ≥1 Google review in last 30d
   is_active_recently?: boolean;  // any review activity in last 90d
+  checked_on?: string;           // YYYY-MM-DD the Google details were collected
   founding_year?: number;        // YYYY from earliest wayback capture
   kr_mentions?: number;          // naver blog + cafe count for this place
   lat?: number;                  // geographic coordinates (Places API or extracted from google_maps_url)

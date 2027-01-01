@@ -138,6 +138,9 @@ export function loadPlaces(): PlacesBundle {
   const hours = loadJsonOrEmpty<Record<string, HoursRecord>>(
     path.join(process.cwd(), "public", "data", "per_place_hours.json"),
   );
+  const google = loadJsonOrEmpty<Record<string, { address?: string; phone?: string; website?: string; scraped_at?: string }>>(
+    path.join(process.cwd(), "public", "data", "per_place_google.json"),
+  );
   // Apply enrichment-signal boost so wayback/recency/email infra feed into
   // ranking everywhere — not just the badges on the detail page. Also project
   // the boolean flags onto each place so client-side filters (CategoryClient)
@@ -167,6 +170,20 @@ export function loadPlaces(): PlacesBundle {
     if (place.top_photo_url && isTinyGooglePhoto(place.top_photo_url)) {
       const better = (place.photos_sample || []).find((u) => !isTinyGooglePhoto(u));
       place.top_photo_url = better || "";
+    }
+    place.is_partner = false;
+    const g = google[place.id];
+    if (g) {
+      // Scraped with Thai field labels in front ("ที่อยู่: ...").
+      place.address ||= (g.address || "").replace(/^ที่อยู่:\s*/, "").trim();
+      place.phone ||= (g.phone || "").replace(/^โทรศัพท์:\s*/, "").trim();
+      place.website ||= (g.website || "").replace(/[?&](utm_|gclid|fbclid)[^#]*$/i, "").trim();
+      if (!/^https?:\/\//i.test(place.website)) place.website = "";
+      if (g.scraped_at) place.checked_on = g.scraped_at.slice(0, 10);
+    }
+    if (place.lat == null || place.lng == null) {
+      const c = /!3d(-?[\d.]+)!4d(-?[\d.]+)/.exec(place.google_maps_url || "");
+      if (c) { place.lat = Number(c[1]); place.lng = Number(c[2]); }
     }
     const signals = getPlaceSignals(place.id);
     const boost = computeTrustBoost(signals);
@@ -328,6 +345,20 @@ export function getSimilarPlaces(place: Place, limit = 4): Place[] {
   sameCity.sort((a, b) => b.trust_score - a.trust_score);
   otherCity.sort((a, b) => b.trust_score - a.trust_score);
   return [...sameCity, ...otherCity].slice(0, limit);
+}
+
+// Places within walking or short-ride distance, any category. Straight-line.
+export function getNearbyPlaces(place: Place, limit = 6, maxKm = 3): Array<{ place: Place; km: number }> {
+  if (place.lat == null || place.lng == null) return [];
+  const rad = Math.PI / 180;
+  const cos = Math.cos(place.lat * rad);
+  const out: Array<{ place: Place; km: number }> = [];
+  for (const p of loadPlaces().places) {
+    if (p.id === place.id || p.lat == null || p.lng == null) continue;
+    const km = 111.2 * Math.hypot(p.lat - place.lat, (p.lng - place.lng) * cos);
+    if (km <= maxKm && (p.trust_score >= 30 || p.address)) out.push({ place: p, km });
+  }
+  return out.sort((a, b) => a.km - b.km).slice(0, limit);
 }
 
 export function getTopPlacesPerNiche(perNiche = 3): Record<Niche, Place[]> {

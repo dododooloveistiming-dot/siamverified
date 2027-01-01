@@ -7,6 +7,7 @@ import type { VerifyStrings } from "./verify";
 // client components that only need those can avoid pulling this whole
 // dictionary into their bundle — re-exported here so every existing
 // `from "@/lib/i18n"` import keeps working unchanged.
+import { CLAIMS } from "./claims";
 export { SUPPORTED_LANGS, DEFAULT_LANG, TRUST_SOURCES, SITE } from "./site";
 
 // Machine-translated UI strings for locales not hand-filled in the T dictionary
@@ -307,12 +308,12 @@ export const T = {
     ar: "تايلاند الموثقة. بدون دعاية مدفوعة.",
   },
   hero_subtitle: {
-    en: "Camps. Studios. Retreats. Cooking schools. Dive shops. Spas. Workspaces. Independently scored across 6 sources.",
-    ko: "캠프, 스튜디오, 리트릿, 요리학교, 다이빙샵, 스파, 워크스페이스 — 6개 독립 소스로 점수화.",
-    th: "ค่าย สตูดิโอ รีทรีต โรงเรียนทำอาหาร ร้านดำน้ำ สปา และพื้นที่ทำงาน — ให้คะแนนจาก 6 แหล่งอิสระ",
-    zh: "训练营、工作室、度假村、烹饪学校、潜水店、水疗中心和共享空间 — 来自6个独立来源的评分。",
-    ja: "キャンプ、スタジオ、リトリート、料理学校、ダイビングショップ、スパ、コワーキング — 6つの情報源で独自スコア化。",
-    ar: "معسكرات. استوديوهات. منتجعات. مدارس طبخ. مراكز غوص. سبا. مساحات عمل. مقيّمة من 6 مصادر مستقلة.",
+    en: "Camps. Studios. Retreats. Cooking schools. Dive shops. Spas. Workspaces. Independently scored across up to 6 sources.",
+    ko: "캠프, 스튜디오, 리트릿, 요리학교, 다이빙샵, 스파, 워크스페이스 — 최대 6개 독립 소스로 점수화.",
+    th: "ค่าย สตูดิโอ รีทรีต โรงเรียนทำอาหาร ร้านดำน้ำ สปา และพื้นที่ทำงาน — ให้คะแนนจากสูงสุด 6 แหล่งอิสระ",
+    zh: "训练营、工作室、度假村、烹饪学校、潜水店、水疗中心和共享空间 — 来自最多6个独立来源的评分。",
+    ja: "キャンプ、スタジオ、リトリート、料理学校、ダイビングショップ、スパ、コワーキング — 最大6つの情報源で独自スコア化。",
+    ar: "معسكرات. استوديوهات. منتجعات. مدارس طبخ. مراكز غوص. سبا. مساحات عمل. مقيّمة من ما يصل إلى 6 مصادر مستقلة.",
   },
 
   // audience clarifier — appears below hero subtitle
@@ -406,12 +407,12 @@ export const T = {
   // category page status
   coming_soon: { en: "Coming soon", ko: "준비 중", th: "เร็วๆ นี้", zh: "即将推出", ja: "近日公開", ar: "قريبًا" },
   coming_soon_msg: {
-    en: "This category is currently being verified across our 6 sources. Check back soon.",
-    ko: "이 카테고리는 6개 소스에서 현재 검증 중입니다. 곧 다시 확인해주세요.",
-    th: "หมวดหมู่นี้กำลังตรวจสอบจาก 6 แหล่ง โปรดกลับมาดูใหม่",
-    zh: "此分类正在通过6个来源进行验证，敬请期待。",
-    ja: "このカテゴリーは現在6つの情報源で検証中です。もう少しお待ちください。",
-    ar: "يتم التحقق من هذه الفئة حاليًا عبر 6 مصادر. عد قريبًا.",
+    en: "This category is currently being verified across our up to 6 sources. Check back soon.",
+    ko: "이 카테고리는 최대 6개 소스에서 현재 검증 중입니다. 곧 다시 확인해주세요.",
+    th: "หมวดหมู่นี้กำลังตรวจสอบจากสูงสุด 6 แหล่ง โปรดกลับมาดูใหม่",
+    zh: "此分类正在通过最多6个来源进行验证，敬请期待。",
+    ja: "このカテゴリーは現在最大6つの情報源で検証中です。もう少しお待ちください。",
+    ar: "يتم التحقق من هذه الفئة حاليًا عبر ما يصل إلى 6 مصادر. عد قريبًا.",
   },
   no_matches: { en: "No matches", ko: "결과 없음", th: "ไม่พบรายการ", zh: "没有匹配", ja: "該当なし", ar: "لا توجد نتائج" },
   try_remove_filters: {
@@ -609,7 +610,7 @@ export const T = {
   // FAQ index page
   faq_hero_title: { en: "Thailand wellness FAQ", ko: "태국 웰니스 FAQ", th: "คำถามที่พบบ่อยเกี่ยวกับเวลเนสในไทย", zh: "泰国康养常见问题", ja: "タイ・ウェルネスFAQ", ar: "الأسئلة الشائعة عن العافية في تايلاند" },
   faq_hero_sub: { en: "Honest answers to the most common questions about yoga retreats, muay thai camps, spa pricing, diving, and digital nomad life in Thailand.", ko: "요가 리트릿, 무에타이 캠프, 스파 가격, 다이빙, 디지털 노마드 생활까지 — 태국에 대한 가장 흔한 질문에 솔직하게 답합니다.", th: "คำตอบตรงไปตรงมาสำหรับคำถามยอดนิยมเกี่ยวกับโยคะรีทรีต ค่ายมวยไทย ราคาสปา การดำน้ำ และชีวิตดิจิทัลโนแมดในไทย", zh: "关于瑜伽静修、泰拳训练营、水疗价格、潜水以及泰国数字游民生活最常见问题的诚实解答。", ja: "ヨガリトリート、ムエタイキャンプ、スパ料金、ダイビング、タイでのデジタルノマド生活について、よくある質問に正直にお答えします。", ar: "إجابات صادقة عن أكثر الأسئلة شيوعًا حول منتجعات اليوغا ومعسكرات الملاكمة التايلاندية وأسعار السبا والغوص وحياة الرحّل الرقميين في تايلاند." },
-  faq_curated_badge: { en: "{n} curated questions · cross-checked against 6 sources", ko: "엄선된 질문 {n}개 · 6개 소스 교차 검증", th: "{n} คำถามคัดสรร · ตรวจสอบข้ามจาก 6 แหล่ง", zh: "{n} 个精选问题 · 6 个来源交叉验证", ja: "厳選された{n}の質問 · 6つの情報源でクロスチェック", ar: "{n} سؤالًا مختارًا · تم التحقق عبر 6 مصادر" },
+  faq_curated_badge: { en: "{n} curated questions · cross-checked against up to 6 sources", ko: "엄선된 질문 {n}개 · 최대 6개 소스 교차 검증", th: "{n} คำถามคัดสรร · ตรวจสอบข้ามจากสูงสุด 6 แหล่ง", zh: "{n} 个精选问题 · 最多6 个来源交叉验证", ja: "厳選された{n}の質問 · 最大6つの情報源でクロスチェック", ar: "{n} سؤالًا مختارًا · تم التحقق عبر ما يصل إلى 6 مصادر" },
   faq_topic_general: { en: "General", ko: "일반", th: "ทั่วไป", zh: "综合", ja: "一般", ar: "عام" },
   faq_index_title: { en: "FAQ — Thailand yoga, spa, muay thai, diving", ko: "FAQ — 태국 요가·스파·무에타이·다이빙", th: "คำถามที่พบบ่อย — โยคะ สปา มวยไทย ดำน้ำ ในไทย", zh: "常见问题 — 泰国瑜伽、水疗、泰拳、潜水", ja: "FAQ — タイのヨガ・スパ・ムエタイ・ダイビング", ar: "الأسئلة الشائعة — اليوغا والسبا والملاكمة التايلاندية والغوص في تايلاند" },
   faq_index_desc: { en: "Common questions about Thailand wellness, spa, muay thai, yoga retreats, diving certification, and digital nomad coworking. Real data from {n} curated entries.", ko: "태국 웰니스, 스파, 무에타이, 요가 리트릿, 다이빙 자격증, 디지털 노마드 코워킹에 대한 흔한 질문들. 엄선된 {n}개 항목의 실제 데이터.", th: "คำถามทั่วไปเกี่ยวกับเวลเนส สปา มวยไทย โยคะรีทรีต ใบรับรองดำน้ำ และโคเวิร์กกิ้งสำหรับดิจิทัลโนแมดในไทย ข้อมูลจริงจาก {n} รายการคัดสรร", zh: "关于泰国康养、水疗、泰拳、瑜伽静修、潜水认证及数字游民共享办公的常见问题。来自 {n} 个精选条目的真实数据。", ja: "タイのウェルネス、スパ、ムエタイ、ヨガリトリート、ダイビング資格、デジタルノマド向けコワーキングに関するよくある質問。厳選された{n}件の実データ。", ar: "أسئلة شائعة حول العافية والسبا والملاكمة التايلاندية ومنتجعات اليوغا وشهادات الغوص ومساحات العمل المشتركة للرحّل الرقميين في تايلاند. بيانات حقيقية من {n} مدخلًا مختارًا." },
@@ -632,7 +633,7 @@ export const T = {
   city_best_title: { en: "Best of {city}" },
   city_faq_title: { en: "FAQ — {city}" },
   cf_count_q: { en: "How many verified places are listed in {city}?" },
-  cf_count_a: { en: "Verified Thai lists {n} cross-checked places in {city}, spanning {cats} categories. Each is scored independently across 6 sources (Google, Reddit, Naver, Pantip, YouTube, official sites)." },
+  cf_count_a: { en: "Verified Thai lists {n} cross-checked places in {city}, spanning {cats} categories. Each is scored independently across up to 6 sources (Google, Reddit, Naver, Pantip, YouTube, official sites)." },
   cf_korean_q: { en: "Are there Korean-friendly options in {city}?" },
   cf_korean_a: { en: "{n} of the {total} {city} listings have Korean-language reviews or Korean-speaking staff signals — surfaced from Naver and YouTube mentions." },
   cf_beginner_q: { en: "Are any places in {city} beginner-friendly?" },
@@ -659,7 +660,7 @@ export const T = {
   // ── guide page (/[lang]/guide/[slug]) — city × niche top-10. en-only here;
   // translate_ui fills the rest. Placeholders preserved.
   g_title: { en: "Top {n} {niche} in {city}" },
-  g_sub: { en: "Independently scored across 6 sources. No paid placement. Updated continuously." },
+  g_sub: { en: "Independently scored across up to 6 sources. No paid placement. Updated continuously." },
   g_summary: { en: "Quick summary" },
   g_card_verified: { en: "Verified places" },
   g_card_price: { en: "Price (THB)" },
@@ -670,7 +671,7 @@ export const T = {
   g_related: { en: "Related guides" },
   g_back: { en: "← All {niche} in Thailand" },
   g_meta_title: { en: "Top {n} {niche} in {city}, Thailand" },
-  g_meta_desc: { en: "Independent guide to the top {niche} in {city}, Thailand. Cross-checked across 6 sources. No paid promotion. Real Korean / Thai / English reviews." },
+  g_meta_desc: { en: "Independent guide to the top {niche} in {city}, Thailand. Cross-checked across up to 6 sources. No paid promotion. Real Korean / Thai / English reviews." },
   gf_count_q: { en: "How many verified {niche} places are there in {city}?" },
   gf_count_a: { en: "Verified Thai lists {all} {niche} places across Thailand and {n} specifically in {city}, each cross-checked across Google, Reddit, Naver, Pantip, YouTube, and official websites." },
   gf_price_q: { en: "How much does {niche} cost in {city}?" },
@@ -720,7 +721,7 @@ export const T = {
   hp_cmp_comm_us: { en: "0% — no markup" },
   hp_cmp_comm_o1: { en: "10–15% added" },
   hp_cmp_rank: { en: "Ranking algorithm" },
-  hp_cmp_rank_us: { en: "Trust Score from 6 sources" },
+  hp_cmp_rank_us: { en: "Trust Score from up to 6 sources" },
   hp_cmp_rank_o1: { en: "Paid placements" },
   hp_cmp_rank_o2: { en: "Maps algorithm" },
   hp_cmp_rev: { en: "Korean / Thai reviews" },
@@ -736,7 +737,7 @@ export const T = {
   hp_cmp_indep_o1: { en: "Pay-to-rank" },
   hp_cmp_indep_o2: { en: "Owner-controlled" },
   hp_howverify: { en: "How we verify" },
-  hp_howverify_sub: { en: "Every place is cross-checked across 6 independent sources" },
+  hp_howverify_sub: { en: "Every place is cross-checked across up to 6 independent sources" },
   hp_tc1_t: { en: "6 sources cross-checked" },
   hp_tc1_b: { en: "Google reviews, Reddit, YouTube, Naver (KR), Pantip (TH), official websites." },
   hp_tc2_t: { en: "No paid placement" },
@@ -749,13 +750,13 @@ export const T = {
 
   // ── about page (/[lang]/about). en-only; translate_ui fills rest.
   ab_meta_title: { en: "About & Contact" },
-  ab_meta_desc: { en: "Independent Thailand directory built by Shin Yunmin. No paid promotion, no influencer reviews — only data from 6 cross-verified sources." },
+  ab_meta_desc: { en: "Independent Thailand directory built by Shin Yunmin. No paid promotion, no influencer reviews — only data from up to 6 cross-verified sources." },
   ab_crumb: { en: "About" },
   ab_h1: { en: "About & Contact" },
   ab_founder: { en: "Founder" },
   ab_bio: { en: "Data architect, 12+ years. Korean founder based in Bangkok, building products for the Thai market." },
   ab_why_label: { en: "Why Verified Thai exists:" },
-  ab_why: { en: "Open Instagram or TikTok and search for a yoga studio, spa, or muay thai gym in Thailand — you'll get the same handful of places that paid influencers to film \"10 best in Bangkok\" reels. The actual best places get drowned out by whoever has the marketing budget. So I cross-checked every listing against 6 independent sources — Google, Reddit, Naver, Pantip, YouTube, Bookimed, official sites — and ranked them on what real customers say. No payments. No \"ambassador\" deals. No filtered reels." },
+  ab_why: { en: "Open Instagram or TikTok and search for a yoga studio, spa, or muay thai gym in Thailand — you'll get the same handful of places that paid influencers to film \"10 best in Bangkok\" reels. The actual best places get drowned out by whoever has the marketing budget. So I cross-checked every listing against up to 6 independent sources — Google, Reddit, Naver, Pantip, YouTube, Bookimed, official sites — and ranked them on what real customers say. No payments. No \"ambassador\" deals. No filtered reels." },
   ab_contact: { en: "Contact" },
   ab_email_label: { en: "Email" },
   ab_email_sub: { en: "Replies within 24 hours" },
@@ -766,7 +767,7 @@ export const T = {
   // ── trust methodology page (/[lang]/trust). en-only; translate_ui fills rest.
   tr_crumb: { en: "Trust methodology" },
   tr_h1: { en: "How the {site} trust score works" },
-  tr_sub: { en: "We cross-check every venue across six public sources, then layer enrichment signals that you can't fake — archive.org age, DNS infrastructure, real-time review activity — to produce a single 0-100 score. No paid placement. Full methodology below." },
+  tr_sub: { en: "We cross-check every venue across up to six public sources, then layer enrichment signals that you can't fake — archive.org age, DNS infrastructure, real-time review activity — to produce a single 0-100 score. No paid placement. Full methodology below." },
   tr_coverage: { en: "Coverage right now" },
   tr_coverage_sub: { en: "Live numbers from our latest build." },
   tr_stat_venues: { en: "Verified venues" },
@@ -804,7 +805,7 @@ export const T = {
   tr_b6_d: { en: "Venue runs an owned, audience-validated channel (verified via /about page)" },
   tr_back: { en: "← Back to {site}" },
   tr_q1: { en: "How is the Verified Thai trust score calculated?" },
-  tr_a1: { en: "Each venue's 0-100 score combines two layers. Base layer: counts of unique mentions across 6 public sources (Google reviews, Reddit threads, Naver blogs, Pantip discussions, YouTube videos, the venue's own website). Each source contributes points up to a cap so no single platform can dominate. Boost layer: enrichment signals — archive.org age, DNS email infrastructure, recent Google review activity, owned YouTube channel — add up to 25 extra points, capped at 100." },
+  tr_a1: { en: "Each venue's 0-100 score combines two layers. Base layer: counts of unique mentions across up to 6 public sources (Google reviews, Reddit threads, Naver blogs, Pantip discussions, YouTube videos, the venue's own website). Each source contributes points up to a cap so no single platform can dominate. Boost layer: enrichment signals — archive.org age, DNS email infrastructure, recent Google review activity, owned YouTube channel — add up to 25 extra points, capped at 100." },
   tr_q2: { en: "Why use archive.org age as a trust signal?" },
   tr_a2: { en: "A 10-year archive.org footprint requires having had a real, indexable website 10 years ago. That can't be backfilled by buying reviews or running an ad campaign. Pop-up venues, gap businesses, and short-lived ventures don't appear in old snapshots. Of {total} listings, {wayback} have a documented capture date; {vet} go back 10+ years." },
   tr_q3: { en: "What does \"active in last 90 days\" actually mean?" },
@@ -812,9 +813,9 @@ export const T = {
   tr_q4: { en: "Why does email infrastructure (Google Workspace, M365) matter?" },
   tr_a4: { en: "Looking at MX DNS records reveals what email host the business actually uses. A small spa running contact@theirdomain.com through Google Workspace or Microsoft 365 has demonstrably invested in a real business setup — it's a tiny but non-zero \"this is a real operation\" signal. {email} of {total} venues run on professional infrastructure." },
   tr_q5: { en: "Does Verified Thai accept paid placement or sponsored rankings?" },
-  tr_a5: { en: "No. Listings are ranked purely by trust score, computed from 6 independent sources (Google, Naver, YouTube, Wayback Archive, and more). We don't run bookings and take no commission from any business — our only revenue is display advertising, which never affects ranking. No venue can pay us to outrank another venue." },
+  tr_a5: { en: "No. Listings are ranked purely by trust score, computed from up to 6 independent sources (Google, Naver, YouTube, Wayback Archive, and more). We don't run bookings and take no commission from any business — our only revenue is display advertising, which never affects ranking. No venue can pay us to outrank another venue." },
   tr_q6: { en: "How does Verified Thai differ from Google Maps, Klook, or Tripadvisor?" },
-  tr_a6: { en: "Google Maps shows ratings without de-duping fake reviews or checking whether a place still operates. Klook lists places that paid to be on Klook (with ~20-25% commission). Tripadvisor mixes user reviews with sponsored content. We don't take placement money, we cross-check across 6 sources before listing, and we surface \"established 5y+\" and \"active 90d\" filters so dead listings don't waste your time. The trade-off: smaller dataset, harder verification floor." },
+  tr_a6: { en: "Google Maps shows ratings without de-duping fake reviews or checking whether a place still operates. Klook lists places that paid to be on Klook (with ~20-25% commission). Tripadvisor mixes user reviews with sponsored content. We don't take placement money, we cross-check across up to 6 sources before listing, and we surface \"established 5y+\" and \"active 90d\" filters so dead listings don't waste your time. The trade-off: smaller dataset, harder verification floor." },
   tr_q7: { en: "What signals can a venue NOT manipulate?" },
   tr_a7: { en: "Archive.org snapshots from years ago (can't retroactively make a site exist in 2014). Cross-source consistency (Reddit users don't get paid to mention a spa). DNS MX records on a domain registered in 2011 (no shortcut to a decade of email-host continuity). What CAN be manipulated: review counts, ratings, recency to some extent. That's why our score blends manipulable + non-manipulable signals." },
   tr_q8: { en: "Can a venue claim or fix their listing?" },
@@ -875,8 +876,12 @@ export const T = {
   langname_vi: { en: "Vietnamese", ko: "베트남어", th: "เวียดนาม", zh: "越南语", ja: "ベトナム語", ar: "الفيتنامية" },
 } as const;
 
-export function t<K extends keyof typeof T>(key: K, lang: Lang): string {
-  const node = T[key] as Record<string, string> | undefined;
+export type TKey = keyof typeof T | keyof typeof CLAIMS;
+
+export function t(key: TKey, lang: Lang): string {
+  const claim = (CLAIMS as Record<string, Record<Lang, string>>)[key]?.[lang];
+  if (claim) return claim;
+  const node = (T as Record<string, Record<string, string>>)[key];
   // Statically-known keys always exist, but callers building dynamic keys
   // (e.g. `t(\`langname_${k}\` as "langname_en", lang)` in place-faqs.ts,
   // where `k` comes from scraped data) can bypass that guarantee at
@@ -977,8 +982,7 @@ export function resolveVerifyStrings(lang: Lang, placeCount: number): VerifyStri
 
 // Translate + fill {var} placeholders in one step. Shared by highlights,
 // place FAQs, and anywhere a localized string carries dynamic values.
-export function tf<K extends keyof typeof T>(
-  key: K,
+export function tf(key: TKey,
   lang: Lang,
   vars: Record<string, string | number>,
 ): string {

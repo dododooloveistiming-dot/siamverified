@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OWNER_BACKEND } from "@/lib/features";
 import Link from "next/link";
 import { loadPlaces } from "@/lib/data";
 import { getPlaceSignals } from "@/lib/signals";
@@ -82,12 +83,12 @@ export default function TrustPage({ params }: { params: { lang: Lang } }) {
   const faqs: Array<{ q: string; a: string }> = [
     { q: t("tr_q1", lang), a: t("tr_a1", lang) },
     { q: t("tr_q2", lang), a: tf("tr_a2", lang, { total: total.toLocaleString("en-US"), wayback: withWayback.toLocaleString("en-US"), vet: veteran.toLocaleString("en-US") }) },
-    { q: t("tr_q3", lang), a: tf("tr_a3", lang, { act90: activeRecent.toLocaleString("en-US"), act30: veryActive.toLocaleString("en-US") }) },
+    ...(activeRecent > 0 ? [{ q: t("tr_q3", lang), a: tf("tr_a3", lang, { act90: activeRecent.toLocaleString("en-US"), act30: veryActive.toLocaleString("en-US") }) }] : []),
     { q: t("tr_q4", lang), a: tf("tr_a4", lang, { email: withEmailInfra.toLocaleString("en-US"), total: total.toLocaleString("en-US") }) },
     { q: t("tr_q5", lang), a: t("tr_a5", lang) },
     { q: t("tr_q6", lang), a: t("tr_a6", lang) },
     { q: t("tr_q7", lang), a: t("tr_a7", lang) },
-    { q: t("tr_q8", lang), a: t("tr_a8", lang) },
+    ...(OWNER_BACKEND ? [{ q: t("tr_q8", lang), a: t("tr_a8", lang) }] : []),
     { q: t("tr_q9", lang), a: t("tr_a9", lang) },
   ];
 
@@ -122,7 +123,7 @@ export default function TrustPage({ params }: { params: { lang: Lang } }) {
                 { label: t("tr_stat_act90", lang), v: activeRecent.toLocaleString("en-US") },
                 { label: t("tr_stat_act30", lang), v: veryActive.toLocaleString("en-US") },
                 { label: t("tr_stat_email", lang), v: withEmailInfra.toLocaleString("en-US") },
-              ].map((s) => (
+              ].filter((s) => s.v !== "0").map((s) => (
                 <div key={s.label} className="rounded-xl border border-ink-100 bg-white p-4 dark:border-ink-800 dark:bg-ink-900">
                   <div className="text-2xl font-black tabular-nums">{s.v}</div>
                   <div className="mt-0.5 text-xs muted">{s.label}</div>
@@ -192,21 +193,6 @@ export default function TrustPage({ params }: { params: { lang: Lang } }) {
           </div>
         </div>
       </main>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faqs.map((f) => ({
-              "@type": "Question",
-              name: f.q,
-              acceptedAnswer: { "@type": "Answer", text: f.a },
-            })),
-          }),
-        }}
-      />
     </>
   );
 }

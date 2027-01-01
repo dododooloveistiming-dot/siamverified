@@ -89,7 +89,7 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
   if (topThree.length >= 3) {
     aeoFaqs.push({
       q: `What are the highest-trust ${nName} in Thailand right now?`,
-      a: `By our cross-source trust score (Google + Reddit + Naver + Pantip + YouTube + wayback age + review recency), the top three are ${topThree.map((p, i) => `${i + 1}. ${p.name}${p.city ? ` (${p.city})` : ""}`).join(", ")}. Rankings update with each scrape — no paid placement.`,
+      a: `By our cross-source trust score (Google, Reddit, Naver, Pantip, YouTube, website age), the top three are ${topThree.map((p, i) => `${i + 1}. ${p.name}${p.city ? ` (${p.city})` : ""}`).join(", ")}. Rankings update with each scrape — no paid placement.`,
     });
   }
   if (oldest && oldest.founding_year) {
@@ -118,7 +118,7 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
   }
   aeoFaqs.push({
     q: `How is Verified Thai different from Klook, Tripadvisor, or Google Maps?`,
-    a: `We don't accept paid placement and we don't take booking commissions for direct inquiries (Klook ~20-25%, Tripadvisor 12-15%). Our trust score combines six sources (Google Maps + Reddit + Naver Blog + Pantip + YouTube + each venue's own website + archive.org age) and we surface "established 5y+" and "active in last 90d" filters so dead listings don't waste your time.`,
+    a: `We don't accept paid placement and we don't take booking commissions for direct inquiries (Klook ~20-25%, Tripadvisor 12-15%). Our trust score adds up public evidence from up to six sources (Google Maps, Reddit, Naver, Pantip, YouTube and the venue's own website), and each place page lists what we could not confirm.`,
   });
 
   return (
@@ -154,7 +154,7 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
               {nicheTagline(niche, lang)}
             </p>
             <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm ring-1 ring-white/30">
-              <span>{places.length.toLocaleString("en-US")} verified places</span>
+              <span>{places.length.toLocaleString("en-US")} places listed</span>
               <span>·</span>
               <span>6 sources</span>
               <span>·</span>
@@ -307,23 +307,6 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
         <Link href={`/${lang}/`} className="hover:underline">← {t("back_to_all", lang)}</Link>
       </div>
       </div>
-
-      {aeoFaqs.length > 0 && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: aeoFaqs.map((f) => ({
-                "@type": "Question",
-                name: f.q,
-                acceptedAnswer: { "@type": "Answer", text: f.a },
-              })),
-            }),
-          }}
-        />
-      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

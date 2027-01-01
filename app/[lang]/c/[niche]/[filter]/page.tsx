@@ -164,6 +164,8 @@ export function generateStaticParams() {
   for (const lang of SUPPORTED_LANGS) {
     for (const niche of NICHES) {
       for (const filter of FILTER_SLUGS) {
+        // No page for a filter nothing matches ("active" when the scrape is old).
+        if (!getPlacesByNiche(niche).some(FILTERS[filter].predicate)) continue;
         params.push({ lang, niche, filter });
       }
     }
@@ -294,7 +296,7 @@ export default function FilteredNichePage({
           <Link href={`/${lang}/c/${niche}/`} className="font-bold text-emerald-700 hover:underline dark:text-emerald-400">
             ← All {nName}
           </Link>
-          {filter === "established" ? (
+          {filter === "established" && !getPlacesByNiche(niche).some(FILTERS.active.predicate) ? null : filter === "established" ? (
             <Link href={`/${lang}/c/${niche}/active/`} className="text-emerald-700 hover:underline dark:text-emerald-400">
               See currently active {nName} →
             </Link>

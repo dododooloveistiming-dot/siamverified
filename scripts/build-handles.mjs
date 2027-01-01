@@ -20,7 +20,9 @@ const readJson = (f, fallback = {}) => {
 };
 
 const bundle = readJson("places.json", { places: [] });
-const places = Array.isArray(bundle) ? bundle : bundle.places || [];
+// Same name rule as lib/excluded.ts, read from it so the two can't drift.
+const EXCLUDED = new RegExp(fs.readFileSync(path.join(process.cwd(), "lib/excluded.ts"), "utf-8").match(/^ {2}\/(.+)\/i;$/m)[1], "i");
+const places = (Array.isArray(bundle) ? bundle : bundle.places || []).filter((p) => !EXCLUDED.test(p.name));
 const social = readJson("per_place_social.json");
 const instagram = readJson("per_place_instagram.json");
 const recency = readJson("per_place_recency.json");
@@ -72,8 +74,10 @@ function flagsFor(p) {
   }
   const rc = recency[p.id];
   if (rc) {
-    if (rc.reviews_last_30d > 0) f |= F.VERY_ACTIVE | F.ACTIVE;
-    else if (rc.active_90d) f |= F.ACTIVE;
+    // Same rule as lib/signals.ts: no activity claims from an old scrape.
+    const fresh = rc.ref_dt && Date.now() - Date.parse(rc.ref_dt) <= 45 * 86_400_000;
+    if (fresh && rc.reviews_last_30d > 0) f |= F.VERY_ACTIVE | F.ACTIVE;
+    else if (fresh && rc.active_90d) f |= F.ACTIVE;
   }
   if (p.is_suspected_viral) f |= F.SUSPECT;
   if (p.website) f |= F.WEBSITE;

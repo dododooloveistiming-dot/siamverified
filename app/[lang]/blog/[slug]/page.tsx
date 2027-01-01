@@ -85,17 +85,6 @@ export default function BlogPostPage({
       "@type": "LocalBusiness",
       name: p.name,
       address: { "@type": "PostalAddress", addressLocality: p.city, addressCountry: "TH" },
-      // Never fabricate a review count — an unknown count shouldn't render
-      // a fake "1 review" (see place/[slug]/page.tsx for the same fix).
-      ...(p.rating && p.review_count
-        ? {
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: p.rating,
-              reviewCount: p.review_count,
-            },
-          }
-        : {}),
     })),
   };
 

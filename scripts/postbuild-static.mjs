@@ -14,6 +14,24 @@ for (const name of fs.readdirSync(path.join(OUT, "data"))) {
   if (!KEEP_DATA.has(name)) fs.rmSync(path.join(OUT, "data", name), { recursive: true });
 }
 
+// Filter pages that were not built this time (no data behind them) go to
+// their category instead of a 404.
+const redirects = [];
+for (const lang of fs.readdirSync(OUT).filter((d) => /^[a-z]{2}$/.test(d))) {
+  const c = path.join(OUT, lang, "c");
+  for (const niche of fs.readdirSync(c)) {
+    if (!fs.existsSync(path.join(c, niche, "index.html"))) continue;
+    for (const f of ["active", "established"]) {
+      if (!fs.existsSync(path.join(c, niche, f))) redirects.push(`/${lang}/c/${niche}/${f}/ /${lang}/c/${niche}/ 302`);
+    }
+  }
+}
+if (redirects.length) {
+  const f = path.join(OUT, "_redirects");
+  // Exact rules go first: Cloudflare uses the first match.
+  fs.writeFileSync(f, redirects.join("\n") + "\n" + fs.readFileSync(f, "utf-8"));
+}
+
 let files = 0, bytes = 0, html = 0;
 const tooBig = [];
 (function walk(dir) {

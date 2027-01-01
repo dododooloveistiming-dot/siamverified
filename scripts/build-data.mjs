@@ -312,11 +312,8 @@ function trustScore(r) {
   const reviewVolume = Math.min(Math.log10(reviewCount + 1) / Math.log10(500), 1) * 15;
   const photoVolume = Math.min(photos / 8, 1) * 10;
   const videoVolume = Math.min(videos / 5, 1) * 5;
-  // Beginner-friendly bonus (≤5 pts) — useful for travelers
-  const beginnerBonus = bool(r.is_beginner_friendly) ? 5 : 0;
-  // Booking-affiliate availability bonus (≤5 pts)
-  const affiliateBonus = (r.klook_search_url ? 2 : 0) + (r.agoda_search_url ? 2 : 0) + (r.bookimed_slug ? 1 : 0);
-  return Math.round(diversity + ratingScore + reviewVolume + photoVolume + videoVolume + beginnerBonus + affiliateBonus);
+  // Evidence only: no points for affiliate links or for suiting beginners.
+  return Math.round(diversity + ratingScore + reviewVolume + photoVolume + videoVolume);
 }
 
 function isSuspectedViral(r) {
@@ -523,8 +520,6 @@ for (const src of SOURCES) {
     .sort((a, b) => b.trust_score - a.trust_score)
     .slice(0, cap);
   console.log(`[${src.niche}] kept ${places.length} relevant places (filtered+capped at ${cap})`);
-  // Mark top 3 per niche as partners (demo)
-  places.slice(0, 3).forEach((p) => (p.is_partner = true));
 
   // ── Community: load broad scraper CSVs, build niche-level community.json ──
   const redditRaw = loadBroadCsv(src.folder, "reddit").map((t) => normalizeThread(t, "reddit"));

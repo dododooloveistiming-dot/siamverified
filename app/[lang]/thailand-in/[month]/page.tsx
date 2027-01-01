@@ -129,21 +129,11 @@ export default function SeasonMonthPage({
       name: p.name,
     })),
   };
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <main className="pb-20">
         <section className="border-b border-ink-100 bg-gradient-to-br from-amber-50/80 to-rose-50/60 py-10 dark:border-ink-800 dark:from-amber-950/30 dark:to-rose-950/20">
           <div className="mx-auto max-w-5xl px-4">

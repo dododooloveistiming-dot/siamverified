@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AdSlot from "@/components/AdSlot";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getFaq, getLocalizedFaq, localizeFaq, isFaqTranslated, faqTranslatedLangs, listFaqs } from "@/lib/faqs";
@@ -123,6 +124,21 @@ export default function FaqDetailPage({
           })}
         </article>
 
+        {/* Next steps — directly after the answer, where interest is highest */}
+        <div className="mt-8 grid gap-2 sm:grid-cols-2">
+          {faq.topic !== "general" && meta && (
+            <Link href={`/${lang}/c/${faq.topic}/`} className="flex min-h-[56px] items-center gap-3 rounded-xl bg-emerald-600 px-4 py-3 font-bold text-white transition hover:bg-emerald-700">
+              <span aria-hidden="true">{meta.emoji}</span>
+              <span>{meta.name?.[lang] ?? meta.name?.en}</span>
+            </Link>
+          )}
+          <Link href={`/${lang}/verify/`} className="flex min-h-[56px] items-center gap-3 rounded-xl border border-ink-200 bg-white px-4 py-3 font-bold transition hover:border-emerald-400 dark:border-ink-700 dark:bg-ink-900">
+            <span aria-hidden="true">🔎</span>
+            <span>{t("verify_h1", lang)}</span>
+          </Link>
+        </div>
+        <AdSlot name="articleEnd" />
+
         {/* Related */}
         {relatedFaqs.length > 0 && (
           <section className="mt-12">
@@ -148,25 +164,6 @@ export default function FaqDetailPage({
           </Link>
         </div>
       </div>
-
-      {/* Schema.org QAPage */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "QAPage",
-            mainEntity: {
-              "@type": "Question",
-              name: faq.question,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: faq.shortAnswer + "\n\n" + faq.longAnswer,
-              },
-            },
-          }),
-        }}
-      />
     </main>
   );
 }

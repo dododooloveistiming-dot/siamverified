@@ -98,7 +98,7 @@ We rank all camps by independent Trust Score combining Google reviews, Reddit, P
     question: "Is Muay Thai in Thailand suitable for beginners?",
     shortAnswer:
       "Yes — most Thai camps explicitly welcome beginners. Beginner classes run 1–2 hours daily and require zero prior experience.",
-    longAnswer: `The "fight camp" myth scares many tourists, but the reality is that 70%+ of foreign visitors to most camps are beginners. Camps make most of their revenue from tourists, so they structure programs to be accessible.
+    longAnswer: `The "fight camp" myth scares many tourists, but camps in tourist areas routinely take complete beginners and run classes for them.
 
 A typical beginner day: morning session (90 min, technique + light pads), break, optional afternoon session (90 min, conditioning + light sparring optional). You will NOT be forced into hard sparring.
 
@@ -217,6 +217,39 @@ Phuket is the closest international airport. Most operators include hotel pickup
   },
 
   // ─── Spa / Massage ──────────────────────────────────────────────────
+  {
+    slug: "is-this-thai-massage-shop-legit",
+    topic: "spa",
+    question: {
+      en: "How can I tell if a Thai massage shop is legit?",
+      ko: "태국 마사지숍이 정상적인 곳인지 어떻게 알 수 있나요?",
+    },
+    shortAnswer: {
+      en: "Look for a posted menu with treatment names, times and prices, reviews that describe the actual massage, and an address and phone number that match across sources. Be cautious if prices are only given in private, if the name or photos sell the staff rather than the treatment, or if someone on the street is steering you there.",
+      ko: "마사지 종류·시간·가격이 적힌 메뉴판이 있는지, 후기가 실제 마사지 내용을 설명하는지, 주소와 전화번호가 여러 곳에서 일치하는지 보세요. 가격을 따로 불러서 말하거나, 이름과 사진이 마사지보다 직원을 내세우거나, 길에서 호객꾼이 데려가는 곳은 조심하세요.",
+    },
+    longAnswer: {
+      en: `**Before you go.** Read the newest reviews first and look for details: the pressure, the therapist's technique, the room, how long it lasted. Many short five-star reviews with no detail tell you little. Check that the address and phone number on the map match the shop's own website or social page.
+
+**Names and wording.** "Nuru", "soapy" and "erotic" describe sexual services, not traditional Thai massage. Photos that show staff instead of treatment rooms point the same way. "Outcall" on its own only means the therapist comes to you, so judge those by their reviews.
+
+**At the door.** A shop selling massage normally shows its menu with treatment, minutes and price. Agree on all three before you start, and ask whether anything is charged extra. If the price changes once you are inside, leave.
+
+**During the massage.** Traditional Thai massage is done clothed, usually in loose clothes the shop lends you. Oil massage is done undressed under a towel or sheet. You can ask to change the pressure, or stop, at any time. If you are offered something you did not ask for, say no and leave.
+
+**What we can and cannot tell you.** Each place page here lists what we found in public sources and what we did not. A missing phone number or price does not prove a shop is bad. It means you should check before you pay. We have not visited the places listed.`,
+      ko: `**가기 전에.** 최신 후기부터 읽고 구체적인 내용이 있는지 보세요. 압의 세기, 관리사의 기술, 방 상태, 실제 시간 같은 내용입니다. 설명 없이 짧은 별 다섯 개 후기만 많다면 큰 도움이 되지 않습니다. 지도에 나온 주소와 전화번호가 매장 홈페이지나 SNS와 같은지도 확인하세요.
+
+**이름과 표현.** "누루(Nuru)", "소피(Soapy)", "에로틱"은 전통 타이 마사지가 아니라 성적 서비스를 뜻합니다. 관리실 대신 직원 사진을 앞세우는 곳도 마찬가지입니다. "아웃콜(Outcall)"은 출장 마사지라는 뜻일 뿐이니 후기로 판단하세요.
+
+**입구에서.** 마사지를 파는 곳은 보통 종류, 시간, 가격이 적힌 메뉴판을 보여줍니다. 시작하기 전에 세 가지를 모두 확인하고 추가 요금이 있는지 물어보세요. 들어간 뒤에 가격이 달라지면 나오세요.
+
+**마사지 중에.** 전통 타이 마사지는 옷을 입고 받으며, 보통 매장에서 편한 옷을 빌려줍니다. 오일 마사지는 옷을 벗고 수건이나 시트를 덮고 받습니다. 언제든 압을 조절해 달라고 하거나 그만둘 수 있습니다. 원하지 않는 제안을 받으면 거절하고 나오세요.
+
+**저희가 알려드릴 수 있는 것.** 장소 페이지마다 공개된 자료에서 확인된 것과 확인 못 한 것을 적어 둡니다. 전화번호나 가격이 없다고 나쁜 곳이라는 뜻은 아닙니다. 돈을 내기 전에 직접 확인하라는 뜻입니다. 등록된 장소를 저희가 직접 방문한 것은 아닙니다.`,
+    },
+    related: ["thai-massage-price", "thai-tipping-spa-yoga", "thai-massage-vs-oil-massage"],
+  },
   {
     slug: "thai-massage-price",
     topic: "spa",

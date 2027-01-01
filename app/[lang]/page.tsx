@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AdSlot from "@/components/AdSlot";
 import { OWNER_BACKEND } from "@/lib/features";
 import Link from "next/link";
 import { loadPlaces, getTopPlacesPerNiche, getTopPlaces, getPlacesByNiche } from "@/lib/data";
@@ -115,7 +116,7 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
         <div className="relative mx-auto max-w-5xl px-4 py-20 sm:py-28">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm ring-1 ring-white/30">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
-            {bundle.total.toLocaleString("en-US")} verified places · 6 sources · No paid promotion
+            {bundle.total.toLocaleString("en-US")} {t("g_card_verified", lang)}
           </div>
           <h1 className="mt-5 max-w-3xl text-4xl font-black tracking-tight text-white sm:text-6xl md:text-7xl">
             {t("hero_title", lang)}
@@ -171,14 +172,13 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
       {/* STATS BANNER — signal-driven, links to methodology for transparency */}
       <section className="bg-white py-7 dark:bg-ink-950">
         <div className="mx-auto max-w-5xl px-4">
-          <div className="grid grid-cols-2 gap-4 text-center sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 text-center sm:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
             <BannerStat value={bundle.total.toLocaleString("en-US")} label={t("g_card_verified", lang)} />
             <BannerStat value={establishedCount.toLocaleString("en-US")} label={t("filter_established", lang)} />
-            <BannerStat value={activeCount.toLocaleString("en-US")} label={t("hp_stat_active90", lang)} />
+            {activeCount > 0 && <BannerStat value={activeCount.toLocaleString("en-US")} label={t("hp_stat_active90", lang)} />}
             <BannerStat value={koCount.toLocaleString("en-US")} label={`🇰🇷 ${t("filter_korean_friendly", lang)}`} />
           </div>
           <div className="mt-4 text-center text-xs muted">
-            6 cross-source verification · No paid placement ·{" "}
             <Link href={`/${lang}/trust/`} className="text-emerald-700 hover:underline dark:text-emerald-400">
               See how trust is calculated →
             </Link>
@@ -298,7 +298,7 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
               id: ["Pelajari sesuatu", "Kelas memasak Thailand"],
               vi: ["Học điều gì đó", "Lớp nấu ăn Thái"],
             },
-            { emoji: "🤿", href: `/${lang}/c/diving/active/`,
+            { emoji: "🤿", href: `/${lang}/c/diving/`,
               en: ["Get adventurous", "Dive shops · PADI"],
               ko: ["모험 떠나기", "다이브 샵 · PADI"],
               ja: ["冒険する", "ダイブショップ · PADI"],
@@ -414,6 +414,8 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
         </section>
       )}
 
+      <div className="mx-auto max-w-5xl px-4"><AdSlot name="home" /></div>
+
       {/* TRENDING IN BANGKOK */}
       {bangkokPicks.length > 0 && (
         <section className="bg-emerald-50/40 py-12 dark:bg-emerald-950/20">
@@ -460,64 +462,6 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
             </Link>
           ))}
         </div>
-      </section>
-
-      {/* WHY US vs KLOOK / TRIPADVISOR — clear differentiation */}
-      <section className="mx-auto max-w-5xl px-4 py-14">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{t("hp_why", lang)}</h2>
-          <p className="mt-2 text-sm muted">{t("hp_why_sub", lang)}</p>
-        </div>
-        <div className="mt-8 overflow-x-auto">
-          <table className="mx-auto min-w-[640px] text-sm">
-            <thead>
-              <tr className="border-b-2 border-ink-200 dark:border-ink-700">
-                <th className="px-4 py-3 text-left font-semibold"></th>
-                <th className="px-4 py-3 text-left font-black text-emerald-700 dark:text-emerald-400">
-                  ✅ Verified Thai
-                </th>
-                <th className="px-4 py-3 text-left font-medium muted">Klook / Viator</th>
-                <th className="px-4 py-3 text-left font-medium muted">Google Maps</th>
-              </tr>
-            </thead>
-            <tbody>
-              <CompareRow
-                label={t("hp_cmp_direct", lang)}
-                us={t("hp_cmp_direct_us", lang)}
-                others={[t("hp_cmp_direct_o1", lang), t("hp_cmp_direct_o2", lang)]}
-              />
-              <CompareRow
-                label={t("hp_cmp_comm", lang)}
-                us={t("hp_cmp_comm_us", lang)}
-                others={[t("hp_cmp_comm_o1", lang), "0%"]}
-              />
-              <CompareRow
-                label={t("hp_cmp_rank", lang)}
-                us={t("hp_cmp_rank_us", lang)}
-                others={[t("hp_cmp_rank_o1", lang), t("hp_cmp_rank_o2", lang)]}
-              />
-              <CompareRow
-                label={t("hp_cmp_rev", lang)}
-                us={t("hp_cmp_rev_us", lang)}
-                others={[t("hp_cmp_rev_o1", lang), t("hp_cmp_rev_o2", lang)]}
-              />
-              <CompareRow
-                label={t("hp_cmp_seo", lang)}
-                us={t("hp_cmp_seo_us", lang)}
-                others={[t("hp_cmp_seo_o1", lang), t("hp_cmp_seo_o2", lang)]}
-              />
-              <CompareRow
-                label={t("hp_cmp_indep", lang)}
-                us={t("hp_cmp_indep_us", lang)}
-                others={[t("hp_cmp_indep_o1", lang), t("hp_cmp_indep_o2", lang)]}
-              />
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-6 text-center text-xs muted">
-          {t("hp_why_foot1", lang)}
-          <span className="font-semibold">{t("hp_why_foot2", lang)}</span>
-        </p>
       </section>
 
       {/* HOW WE VERIFY — trust trust trust */}

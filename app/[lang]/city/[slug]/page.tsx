@@ -441,7 +441,7 @@ export default function CityHubPage({
         </section>
       </div>
 
-      {/* Schema.org TouristDestination + FAQPage + ItemList */}
+      {/* Schema.org TouristDestination + ItemList */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -465,15 +465,6 @@ export default function CityHubPage({
                 position: i + 1,
                 url: `${SITE.origin}/${lang}/place/${p.slug}/`,
                 name: p.name,
-              })),
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: faqs.map((f) => ({
-                "@type": "Question",
-                name: f.q,
-                acceptedAnswer: { "@type": "Answer", text: f.a },
               })),
             },
             {

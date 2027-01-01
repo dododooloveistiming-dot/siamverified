@@ -19,6 +19,7 @@ type DnsRec = {
   professional: boolean;
 };
 type RecencyRec = {
+  ref_dt?: string;           // day the review dates were read
   last_review_date: string;
   days_since_last_review: number | null;
   reviews_last_30d: number;
@@ -140,7 +141,11 @@ export function getPlaceSignals(placeId: string): PlaceSignals {
   let recencyTier: PlaceSignals["recencyTier"] = null;
   let recencyDaysSince: number | null = null;
   let reviews30d = 0, reviews90d = 0, reviews365d = 0;
-  if (rc) {
+  // Review counts are relative to the day they were scraped. Once that is
+  // over 45 days old, "active in the last 30 days" is no longer a fact, so
+  // the activity signal stays off until the next scrape.
+  const scrapeAge = rc?.ref_dt ? (Date.now() - Date.parse(rc.ref_dt)) / 86_400_000 : Infinity;
+  if (rc && scrapeAge <= 45) {
     recencyDaysSince = rc.days_since_last_review;
     reviews30d = rc.reviews_last_30d ?? 0;
     reviews90d = rc.reviews_last_90d ?? 0;

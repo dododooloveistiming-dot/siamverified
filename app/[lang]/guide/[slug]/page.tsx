@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AdSlot from "@/components/AdSlot";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPlacesByNiche } from "@/lib/data";
@@ -8,7 +9,7 @@ import type { Lang, Niche } from "@/lib/types";
 import { NICHE_META, nicheName } from "@/lib/types";
 import SafeImg from "@/components/SafeImg";
 import WishlistButton from "@/components/WishlistButton";
-import { cleanReviewText, isThaiText } from "@/lib/reviews";
+import { cleanReviewText, isIndexablePlace, isThaiText } from "@/lib/reviews";
 import {
   CITY_SLUGS,
   NICHE_SLUGS,
@@ -56,6 +57,9 @@ export async function generateMetadata({
   return {
     title,
     description,
+    // A top-10 whose entries have next to no evidence behind them is not a
+    // ranking worth a search result; it stays reachable from the city page.
+    ...(cityPlaces.slice(0, 10).filter(isIndexablePlace).length < 3 ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: url,
       languages: withXDefault(Object.fromEntries(
@@ -282,6 +286,8 @@ export default function GuidePage({
           </ol>
         </section>
 
+        <AdSlot name="article" />
+
         {/* FAQ */}
         <section className="mt-12">
           <h2 className="text-xl font-bold tracking-tight">
@@ -356,7 +362,7 @@ export default function GuidePage({
         </div>
       </div>
 
-      {/* Schema.org ItemList + FAQPage */}
+      {/* Schema.org ItemList */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -372,15 +378,6 @@ export default function GuidePage({
                 position: i + 1,
                 url: `${SITE.origin}/${lang}/place/${p.slug}/`,
                 name: p.name,
-              })),
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: faqs.map((f) => ({
-                "@type": "Question",
-                name: f.q,
-                acceptedAnswer: { "@type": "Answer", text: f.a },
               })),
             },
             {

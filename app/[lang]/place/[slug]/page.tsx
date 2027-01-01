@@ -3,13 +3,15 @@ import { OWNER_BACKEND } from "@/lib/features";
 import { placeOgImage } from "@/lib/og";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { loadPlaces, getPlaceBySlug, getSimilarPlaces, getPlaceMentions, getOwnerProfile, getReplyTimeStats, getReviewKo, getYoutubeSearch, toMapMarker } from "@/lib/data";
+import { loadPlaces, getPlaceBySlug, getSimilarPlaces, getNearbyPlaces, getPlaceMentions, getOwnerProfile, getReplyTimeStats, getReviewKo, getYoutubeSearch, toMapMarker } from "@/lib/data";
 import { getPlaceSignals, emailProviderLabel, trustBreakdown, formatSubs } from "@/lib/signals";
 import { SITE, SUPPORTED_LANGS, T, t, tf, withXDefault } from "@/lib/i18n";
 import { isIndexablePlace, cleanReviewText, pickFeaturedReview, isThaiText } from "@/lib/reviews";
 import { buildPlaceFaqs } from "@/lib/place-faqs";
 import { placeHighlights } from "@/lib/highlights";
 import PlaceHighlights from "@/components/PlaceHighlights";
+import ConfirmBlock from "@/components/ConfirmBlock";
+import NearbyPlaces from "@/components/NearbyPlaces";
 import PrimaryCTA from "@/components/PrimaryCTA";
 import KoreanProof from "@/components/KoreanProof";
 import type { Lang, Place } from "@/lib/types";
@@ -47,13 +49,13 @@ export const dynamicParams = false;
 // scripts/postbuild-static.mjs fails the build if the total nears the limit.
 const FULL_PLACE_LANGS: Lang[] = ["en", "ko"];
 
+function placeLangs(place: Place): Lang[] {
+  return isIndexablePlace(place) ? SUPPORTED_LANGS : FULL_PLACE_LANGS;
+}
+
 export function generateStaticParams() {
   const bundle = loadPlaces();
-  return SUPPORTED_LANGS.flatMap((lang) =>
-    bundle.places
-      .filter((p) => FULL_PLACE_LANGS.includes(lang) || isIndexablePlace(p))
-      .map((p) => ({ lang, slug: p.slug })),
-  );
+  return bundle.places.flatMap((p) => placeLangs(p).map((lang) => ({ lang, slug: p.slug })));
 }
 
 export async function generateMetadata({ params }: { params: { lang: Lang; slug: string } }): Promise<Metadata> {
@@ -79,7 +81,7 @@ export async function generateMetadata({ params }: { params: { lang: Lang; slug:
       : { index: false, follow: true },
     alternates: {
       canonical: url,
-      languages: withXDefault(Object.fromEntries(SUPPORTED_LANGS.map((l) => [l, `${SITE.origin}/${l}/place/${place.slug}/`]))),
+      languages: withXDefault(Object.fromEntries(placeLangs(place).map((l) => [l, `${SITE.origin}/${l}/place/${place.slug}/`]))),
     },
     openGraph: {
       title: place.name,
@@ -207,12 +209,6 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
             {place.rating != null && <span className="opacity-40">·</span>}
             <span>{meta.emoji} {nicheName(place.niche, lang)}</span>
             {place.city && <><span className="opacity-40">·</span><span>{place.city}</span></>}
-            {place.is_partner && (
-              <>
-                <span className="opacity-40">·</span>
-                <span className="font-semibold text-emerald-700 dark:text-emerald-400">✓ {t("verified_partner", lang)}</span>
-              </>
-            )}
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
@@ -399,6 +395,28 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
 
         <div className="mx-auto max-w-5xl px-4">
         <PlaceHighlights items={highlights} title={t("hl_title", lang)} />
+        <ConfirmBlock place={place} lang={lang} hasHours={!!(displayHours || hours)} />
+        {/* CONTACT */}
+        <section id="location" className="scroll-mt-20 mt-6 rounded-2xl border border-ink-100 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
+          <h2 className="mb-3 text-lg font-bold">{t("contact_links", lang)}</h2>
+          <dl className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
+            {place.address && (
+              <div><dt className="muted">{t("address_label", lang)}</dt><dd>{place.address}</dd></div>
+            )}
+            {place.phone && (
+              <div><dt className="muted">{t("phone_label", lang)}</dt><dd><a href={`tel:${place.phone}`} className="text-emerald-700 hover:underline dark:text-emerald-400">{place.phone}</a></dd></div>
+            )}
+            {place.website && (
+              <div><dt className="muted">{t("website_label", lang)}</dt><dd><a href={place.website} target="_blank" rel="noopener" className="text-emerald-700 hover:underline dark:text-emerald-400">{place.website}</a></dd></div>
+            )}
+            {place.google_maps_url && (
+              <div><dt className="muted">Google Maps</dt><dd><a href={place.google_maps_url} target="_blank" rel="noopener" className="text-emerald-700 hover:underline dark:text-emerald-400">{t("cta_view_map", lang)} ↗</a></dd></div>
+            )}
+          </dl>
+        </section>
+
+        <NearbyPlaces items={getNearbyPlaces(place)} name={place.name} lang={lang} />
+
         {OWNER_BACKEND && <PrimaryCTA lang={lang} />}
         {reviewKo && (
           <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50/60 px-5 py-4 dark:border-blue-900/40 dark:bg-blue-950/20">
@@ -955,25 +973,6 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
           </section>
         )}
 
-        {/* CONTACT */}
-        <section id="location" className="scroll-mt-20 mt-10 rounded-2xl border border-ink-100 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
-          <h2 className="mb-3 text-lg font-bold">{t("contact_links", lang)}</h2>
-          <dl className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
-            {place.address && (
-              <div><dt className="muted">{t("address_label", lang)}</dt><dd>{place.address}</dd></div>
-            )}
-            {place.phone && (
-              <div><dt className="muted">{t("phone_label", lang)}</dt><dd><a href={`tel:${place.phone}`} className="text-emerald-700 hover:underline dark:text-emerald-400">{place.phone}</a></dd></div>
-            )}
-            {place.website && (
-              <div><dt className="muted">{t("website_label", lang)}</dt><dd><a href={place.website} target="_blank" rel="noopener" className="text-emerald-700 hover:underline dark:text-emerald-400">{place.website}</a></dd></div>
-            )}
-            {place.google_maps_url && (
-              <div><dt className="muted">Google Maps</dt><dd><a href={place.google_maps_url} target="_blank" rel="noopener" className="text-emerald-700 hover:underline dark:text-emerald-400">{t("cta_view_map", lang)} ↗</a></dd></div>
-            )}
-          </dl>
-        </section>
-
         {/* AD SLOT — reclaimed from the removed affiliate-CTA fallback */}
         {isIndexablePlace(place) && <AdSlot name="placeEnd" />}
 
@@ -1089,20 +1088,6 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
                 place.price_min_thb > 0
                   ? `฿${place.price_min_thb}${place.price_max_thb > place.price_min_thb ? `–฿${place.price_max_thb}` : ""}`
                   : undefined,
-              // Only aggregateRating, never a `review` array: these are
-              // scraped Google reviews, not reviews collected by this site,
-              // and Google's review-snippet guidelines require markup to be
-              // "directly produced by your site" — marking third-party
-              // reviews as our own risks a manual action against ALL rich
-              // results, sitewide. Also drop the fabricated `?? 1` count;
-              // an unknown review count shouldn't render a fake "1 review".
-              aggregateRating: place.rating && place.review_count
-                ? {
-                    "@type": "AggregateRating",
-                    ratingValue: place.rating,
-                    reviewCount: place.review_count,
-                  }
-                : undefined,
             }),
           }}
         />
@@ -1122,24 +1107,6 @@ export default async function PlaceDetailPage({ params }: { params: { lang: Lang
             }),
           }}
         />
-
-        {/* FAQPage schema — surfaces Q&A in Google "People also ask" + AEO */}
-        {faqs.length > 0 && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                mainEntity: faqs.map((f) => ({
-                  "@type": "Question",
-                  name: f.q,
-                  acceptedAnswer: { "@type": "Answer", text: f.a },
-                })),
-              }),
-            }}
-          />
-        )}
         </div>
       </main>
       {/* Mobile bottom bar previously showed an affiliate booking CTA here
