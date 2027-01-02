@@ -100,8 +100,10 @@ export default function BlogPostPage({
               src={heroPhoto}
               alt={post.title}
               niche={niche}
-              size="xl"
+              size="lg"
               className="h-full w-full object-cover"
+              loading="eager"
+              fetchPriority="high"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10" />
           </div>

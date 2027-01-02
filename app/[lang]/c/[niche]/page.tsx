@@ -4,7 +4,7 @@ import Link from "next/link";
 import { cityNicheCombos } from "@/lib/city-niche";
 import { notFound } from "next/navigation";
 import { loadPlaces, getPlacesByNiche, loadCommunity, toPlaceCard } from "@/lib/data";
-import { SITE, SUPPORTED_LANGS, T, t, withXDefault, resolveCategoryStrings } from "@/lib/i18n";
+import { SITE, SUPPORTED_LANGS, T, t, tf, withXDefault, resolveCategoryStrings } from "@/lib/i18n";
 import type { Lang, Niche } from "@/lib/types";
 import { NICHE_META, nicheName, nicheTagline } from "@/lib/types";
 import CategoryClient from "@/components/CategoryClient";
@@ -156,11 +156,11 @@ export default function CategoryPage({ params }: { params: { lang: Lang; niche: 
               {nicheTagline(niche, lang)}
             </p>
             <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm ring-1 ring-white/30">
-              <span>{places.length.toLocaleString("en-US")} places listed</span>
+              <span>{tf("city_badge_verified", lang, { n: places.length.toLocaleString("en-US") })}</span>
               <span>·</span>
               <span>{t("cb_checked_short", lang)}</span>
               <span>·</span>
-              <span>No paid promotion</span>
+              <span>{t("hp_cmp_indep_us", lang)}</span>
             </div>
           </div>
         </div>

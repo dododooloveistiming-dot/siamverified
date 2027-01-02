@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   // Search engine verification. Replace the empty strings via Vercel env or
   // directly here once each Search Console issues a code.
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFY ?? "",
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFY ?? "GAMwObPs68leTEdHOldbAmJ3c-4N5qaC6Z9bcmibRd0",
     other: {
       // Naver Search Advisor — set after registering verifiedthai.com at
       // https://searchadvisor.naver.com/ (we ship a file under public/ OR a
@@ -82,10 +82,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="https://maps.googleapis.com" />
       </head>
       <body>
-        {/* Google Analytics (gtag.js) — loads after the page is interactive */}
+        {/* Google Analytics (gtag.js) — queued right away, downloaded once the page has loaded */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <Script id="google-analytics" strategy="afterInteractive">
           {`
