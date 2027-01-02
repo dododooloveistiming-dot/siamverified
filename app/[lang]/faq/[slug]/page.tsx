@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import AdSlot from "@/components/AdSlot";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { faqPrices, faqSources, PRICES_CHECKED, PRICE_HEADING, PRICE_NOTE, SOURCE_HEADING } from "@/lib/faq-prices";
 import { getFaq, getLocalizedFaq, localizeFaq, isFaqTranslated, faqTranslatedLangs, listFaqs } from "@/lib/faqs";
 import { SITE, SUPPORTED_LANGS, t, withXDefault } from "@/lib/i18n";
 import type { Lang } from "@/lib/types";
@@ -74,6 +75,8 @@ export default function FaqDetailPage({
     .map((slug) => getLocalizedFaq(slug, lang))
     .filter((f): f is NonNullable<typeof f> => Boolean(f));
 
+  const prices = faqPrices(params.slug);
+  const sources = faqSources(params.slug);
   const guides = articlesForFaq(params.slug, lang).slice(0, 4);
   const paragraphs = faq.longAnswer.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 
@@ -145,6 +148,32 @@ export default function FaqDetailPage({
             );
           })}
         </article>
+
+        {prices.length > 0 && (
+          <section className="mt-8">
+            <h2 className="mb-3 text-lg font-bold tracking-tight">{PRICE_HEADING[lang]}</h2>
+            <ul className="divide-y divide-ink-100 rounded-xl border border-ink-100 bg-white dark:divide-ink-800 dark:border-ink-800 dark:bg-ink-900">
+              {prices.map((p, i) => (
+                <li key={i} className="flex items-center justify-between gap-4 px-4 py-2">
+                  <span className="min-w-0">
+                    <a href={p.url} target="_blank" rel="noopener nofollow" className="inline-block py-1 font-semibold underline decoration-ink-300 underline-offset-4 hover:decoration-emerald-500" dir="ltr">{p.name}</a>
+                    <span className="block text-sm muted">{p.label[lang]}</span>
+                  </span>
+                  <span className="shrink-0 max-w-[45%] text-end font-bold tabular-nums" dir="ltr">{p.price}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-sm muted">{PRICE_NOTE[lang]} <time dateTime={PRICES_CHECKED} dir="ltr">{PRICES_CHECKED}</time></p>
+          </section>
+        )}
+        {sources.length > 0 && (
+          <p className="mt-8 text-sm muted">
+            {SOURCE_HEADING[lang]} (<time dateTime={PRICES_CHECKED} dir="ltr">{PRICES_CHECKED}</time>):{" "}
+            {sources.map(([name, url], i) => (
+              <span key={url}>{i > 0 && " · "}<a href={url} target="_blank" rel="noopener nofollow" className="inline-block py-1 underline underline-offset-4" dir="ltr">{name}</a></span>
+            ))}
+          </p>
+        )}
 
         {/* Next steps — directly after the answer, where interest is highest */}
         <div className="mt-8 grid gap-2 sm:grid-cols-2">

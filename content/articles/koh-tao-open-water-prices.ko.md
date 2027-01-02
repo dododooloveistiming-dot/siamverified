@@ -1,15 +1,16 @@
 ---
 title: 코타오 오픈워터 가격, 무엇이 포함되고 무엇이 빠지나
-description: 코타오 오픈워터 자격증은 11,000~13,500밧입니다. 학교 9곳의 가격, 숙소 포함 여부, 너무 싼 가격에서 빠지는 비용과 예약 전 질문을 정리했습니다.
+description: 코타오 오픈워터 자격증은 9,900~13,500밧입니다. 학교 10곳의 가격, 숙소 포함 여부, 너무 싼 가격에서 빠지는 비용과 예약 전 질문을 정리했습니다.
 topic: diving
 related: padi-cost-thailand, best-diving-koh-tao, padi-vs-ssi-thailand
 ---
-코타오에서 오픈워터 자격증을 따는 데 **11,000~13,500밧**이 듭니다. 보통 장비, 보트 다이빙, 강습, 자격증 비용이 들어 있습니다. 가장 큰 차이는 **숙소**입니다. 며칠 방을 주는 학교도 있고, 안 주는 학교가 더 많습니다.
+코타오에서 오픈워터 자격증을 따는 데 **9,900~13,500밧**이 듭니다. 보통 장비, 보트 다이빙, 강습, 자격증 비용이 들어 있습니다. 가장 큰 차이는 **숙소**입니다. 며칠 방을 주는 학교도 있고, 안 주는 학교가 더 많습니다.
 
 ## 학교별 가격
 
 | 학교 | 단체 | 가격 | 확인 |
 |---|---|---|---|
+| Carabao Diving | SSI | 9,900밧, 3박 도미토리 포함 | 공식 사이트, 2027년 1월 |
 | Ban's Diving | PADI | 11,000밧, 3.5일 | 가이드, 2026년 11월 |
 | Simple Life | PADI | 11,000밧 | 가이드, 2026년 11월 |
 | Roctopus | RAID | 11,000밧 | 가이드, 2026년 11월 |
@@ -60,7 +61,7 @@ Big Blue는 자기 블로그에서 "광고 가격에 **자격증 발급비나 �
 
 ## 출처
 
-- [Black Turtle Dive](https://www.blackturtledive.com/?p=443), [Go Diving Koh Tao](https://www.godivingkohtao.com/), 2027년 1월 2일 확인
+- [Black Turtle Dive](https://www.blackturtledive.com/?p=443), [Go Diving Koh Tao](https://www.godivingkohtao.com/), [Carabao Diving](https://carabaodivingkohtao.com/), 2027년 1월 2일 확인
 - [코타오 다이빙 비용](https://www.bigbluediving.com/blog/budget-guide-2026-how-much-is-diving-on-koh-tao/), Big Blue Diving
 - [코타오 다이빙 가이드](https://www.visitthailandtoday.com/guides/koh-tao-diving), Visit Thailand Today, 2026년 11월 가격
 - [다이빙 후 비행 지침](https://dan.org/health-medicine/health-resource/health-safety-guidelines/guidelines-for-flying-after-diving/), DAN

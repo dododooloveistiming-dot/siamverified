@@ -1,15 +1,16 @@
 ---
 title: Koh Tao Open Water course prices: what's included and what isn't
-description: An Open Water course on Koh Tao costs about ฿11,000 to ฿13,500. School-by-school prices, what they include, and the extras that make a cheap quote dearer.
+description: An Open Water course on Koh Tao costs about ฿9,900 to ฿13,500. School-by-school prices, what they include, and the extras that make a cheap quote dearer.
 topic: diving
 related: padi-cost-thailand, best-diving-koh-tao, padi-vs-ssi-thailand
 ---
-An Open Water course on Koh Tao costs about **฿11,000 to ฿13,500** at the schools whose prices we could find. That normally covers equipment, boat dives, teaching and the certification. Rooms are the big difference: some schools include a few nights and most don't.
+An Open Water course on Koh Tao costs about **฿9,900 to ฿13,500** at the schools whose prices we could find. That normally covers equipment, boat dives, teaching and the certification. Rooms are the big difference: some schools include a few nights and most don't.
 
 ## Prices by school
 
 | School | Agency | Price | Read from |
 |---|---|---|---|
+| Carabao Diving | SSI | ฿9,900 with 3 nights' dorm | own website, Jan 2027 |
 | Ban's Diving | PADI | ฿11,000, 3.5 days | guide, Nov 2026 |
 | Roctopus | RAID | ฿11,000 | guide, Nov 2026 |
 | Simple Life | PADI | ฿11,000 | guide, Nov 2026 |
@@ -66,6 +67,6 @@ Leave time at the end, too: you shouldn't fly straight after diving. See [planni
 ## Sources
 
 - [Black Turtle Dive](https://www.blackturtledive.com/?p=443), read 2 January 2027
-- [Go Diving Koh Tao](https://www.godivingkohtao.com/), read 2 January 2027
+- [Go Diving Koh Tao](https://www.godivingkohtao.com/) and [Carabao Diving](https://carabaodivingkohtao.com/), read 2 January 2027
 - [How much is diving on Koh Tao](https://www.bigbluediving.com/blog/budget-guide-2026-how-much-is-diving-on-koh-tao/), Big Blue Diving
 - [Koh Tao diving guide](https://www.visitthailandtoday.com/guides/koh-tao-diving), Visit Thailand Today, prices from November 2026

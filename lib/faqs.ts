@@ -54,24 +54,16 @@ export const FAQS: Faq[] = [
       th: "ค่าเรียนมวยไทยในประเทศไทยราคาเท่าไหร่?",
     },
     shortAnswer: {
-      en: "Muay Thai training in Thailand typically ranges from ฿300 per drop-in class to ฿15,000–฿25,000 per month for full-time camp programs (with accommodation).",
-      th: "การเรียนมวยไทยในไทยโดยทั่วไปมีตั้งแต่ ฿300 ต่อคลาสแบบ drop-in ไปจนถึง ฿15,000–฿25,000 ต่อเดือนสำหรับโปรแกรมค่ายแบบเต็มเวลา (รวมที่พัก)",
+      en: "At the three gyms whose price lists we read, one session costs ฿400–฿800 and a month of training ฿10,000–฿16,800. Room and food are extra unless you buy a package.",
+      th: "จากค่ายมวย 3 แห่งที่เราอ่านราคาได้ เรียนหนึ่งครั้งราคา ฿400–฿800 และฝึกหนึ่งเดือน ฿10,000–฿16,800 ค่าที่พักและอาหารแยกต่างหาก เว้นแต่ซื้อแบบแพ็กเกจ",
     },
     longAnswer: {
-      en: `Daily drop-in classes at most Bangkok and Phuket gyms run ฿300–฿700, with single-session walk-ins common at tourist-friendly camps. Weekly packages often start around ฿2,500 and include 6–10 sessions.
+      en: `Phuket has the densest camp ecosystem (Tiger, Sinbi, AKA), Bangkok is best for short-term technical training at established gyms (Petchyindee, Yokkao, RSM), and Chiang Mai offers cheaper alternatives for beginners (Lanna Muay Thai, Sumalee).
 
-Full-time monthly camps with on-site accommodation are the typical "Thailand fight camp" experience. Mid-tier camps charge ฿15,000–฿25,000/month including basic dorm housing, 2 trainings per day, and pad work. Premium camps (Tiger Muay Thai, Sinbi, Petchyindee) can run ฿35,000–฿60,000/month.
+Most camps take beginners. Bring your own hand wraps, and ask whether gloves are included or rented.`,
+      th: `ภูเก็ตมีระบบนิเวศค่ายที่หนาแน่นที่สุด (Tiger, Sinbi, AKA) กรุงเทพฯ เหมาะที่สุดสำหรับการฝึกเทคนิคระยะสั้นที่ยิมที่มีชื่อเสียง (Petchyindee, Yokkao, RSM) และเชียงใหม่มีทางเลือกที่ถูกกว่าสำหรับมือใหม่ (Lanna Muay Thai, Sumalee)
 
-Phuket has the densest camp ecosystem (Tiger, Sinbi, AKA), Bangkok is best for short-term technical training at established gyms (Petchyindee, Yokkao, RSM), and Chiang Mai offers cheaper alternatives for beginners (Lanna Muay Thai, Sumalee).
-
-Most camps require no prior experience — beginner classes are standard. Bring your own hand wraps; gloves are usually provided or rentable for ฿50/day.`,
-      th: `คลาส drop-in รายวันที่ยิมส่วนใหญ่ในกรุงเทพฯ และภูเก็ตอยู่ที่ ฿300–฿700 โดยการเข้าเรียนแบบครั้งเดียว (walk-in) เป็นเรื่องปกติที่ค่ายซึ่งเป็นมิตรกับนักท่องเที่ยว แพ็กเกจรายสัปดาห์มักเริ่มต้นราว ฿2,500 และรวม 6–10 ครั้ง
-
-ค่ายแบบรายเดือนเต็มเวลาที่มีที่พักในสถานที่คือประสบการณ์ "ค่ายมวยไทย" แบบฉบับ ค่ายระดับกลางคิดราคา ฿15,000–฿25,000/เดือน รวมที่พักแบบดอร์มพื้นฐาน ฝึก 2 ครั้งต่อวัน และการต่อยเป้า ส่วนค่ายระดับพรีเมียม (Tiger Muay Thai, Sinbi, Petchyindee) อาจสูงถึง ฿35,000–฿60,000/เดือน
-
-ภูเก็ตมีระบบนิเวศค่ายที่หนาแน่นที่สุด (Tiger, Sinbi, AKA) กรุงเทพฯ เหมาะที่สุดสำหรับการฝึกเทคนิคระยะสั้นที่ยิมที่มีชื่อเสียง (Petchyindee, Yokkao, RSM) และเชียงใหม่มีทางเลือกที่ถูกกว่าสำหรับมือใหม่ (Lanna Muay Thai, Sumalee)
-
-ค่ายส่วนใหญ่ไม่ต้องมีประสบการณ์มาก่อน — มีคลาสสำหรับมือใหม่เป็นมาตรฐาน นำผ้าพันมือของคุณเองมา ส่วนนวมมักมีให้หรือเช่าได้ในราคา ฿50/วัน`,
+ค่ายส่วนใหญ่รับผู้เริ่มต้น ควรนำผ้าพันมือมาเอง และถามว่านวมรวมอยู่ในราคาหรือต้องเช่า`,
     },
     related: ["best-muay-thai-camps-thailand", "muay-thai-beginner-thailand"],
   },
@@ -114,14 +106,8 @@ Look for camps marked "beginner-friendly" in our directory — these have explic
     topic: "yoga-pilates",
     question: "How much does a yoga retreat in Thailand cost?",
     shortAnswer:
-      "Yoga retreats in Thailand range from ฿8,000 for a 3-day basic package to ฿120,000+ for a 7-day luxury wellness retreat including accommodation, meals, and treatments.",
-    longAnswer: `Budget yoga retreats (Koh Phangan, Pai) start around ฿8,000–฿15,000 for 3 days including dorm-style housing and 2 daily classes. These attract a younger backpacker crowd and run frequent silent meditation extensions.
-
-Mid-tier 5–7 day retreats at established centers like Wonderland Healing Center, The Sanctuary Thailand, or Samahita Retreat run ฿30,000–฿70,000 — private rooms, vegetarian meals, daily yoga, and often includes detox programs.
-
-Luxury wellness retreats (Kamalaya, Chiva-Som, Six Senses) are ฿100,000–฿300,000+ for a week. These are full medical/wellness programs with private consultations, spa treatments, and gourmet meals.
-
-Drop-in classes at city studios (Bangkok, Chiang Mai) are ฿300–฿600 per class. Monthly unlimited memberships at popular studios run ฿3,000–฿6,000.`,
+      "Published prices vary widely: six days at Suan Sati in Chiang Mai start at ฿16,500 with room and food, and three nights at Kamalaya on Koh Samui cost ฿96,316 per person.",
+    longAnswer: `Compare what is included before you compare prices: the type of room, the meals, the number of classes and any treatments. Ask whether tax and service charge are added, and what happens if you cancel. We found no price list for single classes in the city that we could confirm.`,
     related: ["best-yoga-studios-bangkok", "best-yoga-retreats-chiang-mai"],
   },
   {
@@ -167,16 +153,8 @@ Many Chiang Mai yoga venues are walking/biking distance to vegan cafes and medit
     topic: "diving",
     question: "How much does PADI Open Water certification cost in Thailand?",
     shortAnswer:
-      "PADI Open Water in Thailand costs ฿9,500–฿18,000 (about $260–$500), with Koh Tao being the cheapest and most popular destination globally.",
-    longAnswer: `Thailand is one of the world's cheapest PADI Open Water destinations. Koh Tao alone certifies more divers per year than any other location globally.
-
-On Koh Tao, you'll find PADI Open Water packages from ฿9,500–฿12,000 covering 4-day course with all equipment, materials, certification fee, and often shared accommodation. Popular schools: Big Blue, Crystal, Roctopus, Master Divers.
-
-Phuket prices are slightly higher (฿13,000–฿18,000) due to higher operating costs, but you get more boat diving variety (Similan, Phi Phi). Best for combining cert with vacation.
-
-Krabi and Khao Lak run similar prices to Phuket. Pattaya is cheapest in the Gulf side (~฿11,000) but visibility is more variable.
-
-Advanced Open Water typically adds ฿7,000–฿10,000. Rescue Diver ฿9,000–฿12,000. Dive Master internships ฿35,000–฿60,000.
+      "On Koh Tao an Open Water course costs ฿9,900–฿13,500 at the ten schools whose prices we found. The PADI schools among them charge ฿11,000–฿13,500.",
+    longAnswer: `The price normally covers equipment, boat dives, teaching and the certification. Before you pay, ask whether the certification fee and boat fuel are included, whether a room is, and how many students each instructor has. We found no price lists we could confirm for Phuket, Krabi or Khao Lak.
 
 Best season: Andaman side (Phuket, Khao Lak) November–April. Gulf side (Koh Tao, Koh Samui) March–September.`,
     related: ["best-diving-koh-tao", "diving-similan-islands"],
@@ -208,7 +186,7 @@ For non-divers, Koh Tao is small (21 km²) and quiet — fewer party options tha
 
 The park closes May 16 to October 14 each year. This isn't optional weather closure — it's enforced by Thai marine authorities. Permits and entry are not sold during closure.
 
-Liveaboard trips (3–5 days, ฿18,000–฿35,000) are the most popular way to dive Similan. Day trips from Khao Lak run during the open season but require very early departures (~7am).
+Liveaboard trips (3–5 days) are the most popular way to dive Similan. Day trips from Khao Lak run during the open season but require very early departures (~7am).
 
 Best months for visibility and manta sightings: February–April. December–January is peak season with highest prices and crowds.
 
@@ -279,15 +257,15 @@ Licensed shops must show their services and prices. Ask for the total before you
       "Divana Virtue Spa, So Spa Sofitel, Yunomori Onsen, Health Land, and The Oriental Spa (Mandarin Oriental) consistently rank highest.",
     longAnswer: `Bangkok's spa scene spans every budget.
 
-**Boutique luxury**: Divana Virtue Spa (Phrom Phong, Silom) offers private treatment villas, herbal compress massage, and excellent service at $50–$120 per treatment. The Oriental Spa at Mandarin Oriental is the historic flagship, $200+ for traditional treatments.
+**Boutique luxury**: Divana Virtue Spa offers private treatment rooms and herbal compress massage. The Oriental Spa belongs to the Mandarin Oriental hotel.
 
 **Authentic Thai experience**: So Spa at Sofitel So Bangkok blends Thai tradition with French luxury. Banyan Tree Spa offers a serene treetop setting.
 
-**Onsen-style**: Yunomori Onsen (multiple locations) is a Thai-Japanese hybrid with hot baths plus massage. Great value at ฿850–฿1,500 entry plus add-on treatments.
+**Onsen-style**: Yunomori Onsen combines Japanese-style hot baths with massage. Entry and treatments are charged separately, so ask for both prices.
 
-**Mid-range chain**: Health Land has 7 Bangkok branches, consistently good quality at ฿900–฿1,500 for 2-hour Thai massage. Most reliable for travelers.
+**Mid-range chain**: Health Land has several Bangkok branches and is known for two-hour Thai massage. We could not open a price list, so check with the branch.
 
-**Budget**: Asia Herb Association (Thonglor area) is family-run and authentic — ฿700–฿1,200 for hour treatments.
+**Herbal compress**: Asia Herb Association in the Thonglor area is known for its herbal ball massage.
 
 Korean tourists frequently visit Pum's Pampers, Thann Spa Lotus, and Lavana for Korean-language menus and staff.`,
     related: ["thai-massage-price", "thai-massage-vs-oil-massage"],
@@ -302,7 +280,7 @@ Korean tourists frequently visit Pum's Pampers, Thann Spa Lotus, and Lavana for 
 
 **Oil massage / Aromatherapy massage** uses long flowing strokes similar to Western Swedish massage. Therapist uses warmed oils, sometimes with chosen aroma. You undress (briefs typical) and are covered with a sheet/towel. Gentler than traditional Thai.
 
-**Herbal compress (Luk Pra Kob)** typically adds ฿200–฿400 to either. Steamed herbal balls are pressed against muscles for heat therapy.
+**Herbal compress (Luk Pra Kob)** can be added to either, usually for an extra charge. Steamed herbal balls are pressed against the muscles.
 
 **Foot reflexology** is separate — focused on feet and lower legs, no oil, can be combined with shoulder/neck rub.
 
@@ -318,14 +296,10 @@ For first-time spa visitors, oil massage is usually more comfortable. For chroni
     topic: "cooking",
     question: "How much does a Thai cooking class cost?",
     shortAnswer:
-      "Half-day Thai cooking classes cost ฿800–฿1,500 (includes market tour, 4–5 dishes, recipe book). Full-day classes ฿1,800–฿3,500.",
-    longAnswer: `Standard half-day group cooking class includes morning market tour, prep instruction, hands-on cooking of 4–5 dishes, and you eat what you make. Priced ฿800–฿1,500 ($25–$45).
+      "In Chiang Mai most group classes of four to five hours cost ฿900–฿1,400, going by twelve schools whose prices we read. The cheapest was ฿750.",
+    longAnswer: `Standard half-day group cooking class includes morning market tour, prep instruction, hands-on cooking of 4–5 dishes, and you eat what you make.
 
 Bangkok options: Silom Thai Cooking School, Sompong Thai Cooking School, Bangkok Bold Cooking Studio. Chiang Mai is the heartland — many farm-based schools (Thai Farm Cooking, Asia Scenic, Mama Noi).
-
-Full-day intensives (8 hours, 8+ dishes) run ฿1,800–฿3,500. Some include garden tours, ingredient education, and certificate.
-
-Private one-on-one classes ฿3,500–฿8,000.
 
 Most classes accommodate vegetarians and food allergies if booked in advance. Halal options exist but are limited — check Halal Thailand directories.
 
@@ -342,11 +316,11 @@ Recipe booklets are typically included for taking recipes home. Don't expect Mic
       "Thai Farm Cooking School, Asia Scenic Thai Cooking, and Mama Noi Cookery School consistently top reviews for hands-on farm-based experiences.",
     longAnswer: `Chiang Mai is Thailand's cooking-class capital — over 50 schools operate, most outside the old city in farm settings.
 
-**Thai Farm Cooking School** offers half- and full-day classes at their organic farm 17km north. Includes farm walk, herb garden tour, and 6 dishes hands-on. ~฿1,200/half-day. Pickup from city included.
+**Thai Farm Cooking School** offers half- and full-day classes at their organic farm 17km north. Includes farm walk, herb garden tour, and 6 dishes hands-on. Pickup from city included.
 
 **Asia Scenic Thai Cooking** runs two locations (city and farm). The farm option is more atmospheric. They were among the first major schools, now have polished operations.
 
-**Mama Noi Cookery School** is smaller and feels more authentic — Mama Noi herself often teaches. ~฿1,000 half-day.
+**Mama Noi Cookery School** is smaller and feels more authentic — Mama Noi herself often teaches.
 
 **Sammy's Organic Thai Cooking** offers vegetarian-only classes — recommended for vegan/vegetarian travelers.
 
@@ -385,13 +359,8 @@ Note: Standard "vegetarian" Thai food often includes fish sauce. Always say "jay
     topic: "coworking",
     question: "Bangkok vs Chiang Mai for digital nomads — which is better?",
     shortAnswer:
-      "Chiang Mai is cheaper, slower-paced, with a tight nomad community and excellent cafes. Bangkok offers better internet, transport, and professional networking but at 2–3x the cost.",
-    longAnswer: `**Cost (monthly)**:
-- Chiang Mai: $700–$1,500 for studio + nomad lifestyle
-- Bangkok: $1,500–$3,500 for similar quality
-Chiang Mai wins on rent (often 40–60% cheaper) and food costs.
-
-**Internet / Infrastructure**:
+      "Chiang Mai is slower-paced, with a close nomad community and good cafes. Bangkok has better transport and more professional contacts, and usually costs more to live in.",
+    longAnswer: `**Internet / Infrastructure**:
 Bangkok has consistently faster internet (200+ Mbps fiber common, 5G everywhere). Chiang Mai is reliable but slower (50–150 Mbps typical). Both have good cafe wifi.
 
 **Coworking spaces**:
@@ -418,7 +387,7 @@ Chiang Mai has severe burning season (Feb–April) with PM2.5 levels frequently 
     longAnswer: `Bangkok's coworking scene is mature with options for every budget and style.
 
 **Premium / Corporate**:
-- WeWork (multiple locations) — international standard, hot-desk ฿800–฿1,200/day
+- WeWork (multiple locations) — international standard
 - JustCo (Singapore-based) — central locations, modern fit-out
 - Spaces by IWG — professional networking events
 
@@ -432,9 +401,6 @@ Chiang Mai has severe burning season (Feb–April) with PM2.5 levels frequently 
 - Casa Lapin — multiple branches, faster wifi than typical cafe
 - Toby's (Sukhumvit 38) — heated by digital nomads for its setup
 
-**Pricing**:
-Day pass ฿300–฿800. Monthly hot desk ฿4,000–฿10,000. Dedicated desk ฿8,000–฿18,000. Private office from ฿15,000+.
-
 Avoid: any space without a written wifi speed guarantee. Test speed before committing to a multi-month plan.`,
     related: ["coworking-bangkok-vs-chiang-mai", "best-coworking-chiang-mai"],
   },
@@ -446,13 +412,13 @@ Avoid: any space without a written wifi speed guarantee. Test speed before commi
       "Punspace (3 locations), CAMP (Maya mall), AlternHIVE, and Yellow Coworking are the most-recommended Chiang Mai coworking spaces.",
     longAnswer: `Chiang Mai pioneered Southeast Asia's digital nomad scene and the coworking ecosystem reflects that.
 
-**Punspace** (Nimmanhaemin, Tha Phae Gate, Wiang Bua) — the original Chiang Mai coworking brand. Locations vary in vibe; Nimman is most polished, Wiang Bua quieter. Monthly ฿2,500–฿4,500.
+**Punspace** (Nimmanhaemin, Tha Phae Gate, Wiang Bua) — the original Chiang Mai coworking brand. Locations vary in vibe; Nimman is most polished, Wiang Bua quieter.
 
 **CAMP** at Maya Lifestyle Mall (Nimman) — free coworking inside a major mall, requires food/drink purchase. Reliable wifi, large space, AC. Great for short-term work.
 
 **AlternHIVE** — newer, design-focused space in Nimman area. Quiet and good for focused work.
 
-**Yellow Coworking** — Hipster aesthetic, strong community events, ฿200/day or ฿3,500/month.
+**Yellow Coworking** — Hipster aesthetic, strong community events
 
 **Cafe-as-cowork**:
 - Wake Up — laptop-friendly, multiple branches
@@ -477,12 +443,12 @@ Avoid Nimmanhaemin coworking during peak nomad season (Nov–Feb) without bookin
       "Kamalaya (Koh Samui), Chiva-Som (Hua Hin), Amanpuri (Phuket), Six Senses Yao Noi, and The Sanctuary Thailand (Koh Phangan) are Thailand's flagship wellness retreats.",
     longAnswer: `Thailand offers wellness retreats at every budget and intensity.
 
-**Luxury medical-wellness** ($500–$1,500/day):
+**Luxury medical-wellness**:
 - Chiva-Som (Hua Hin) — Thailand's pioneering health resort, ~30 years operating, medical-led programs
 - Kamalaya (Koh Samui) — holistic wellness with monks, naturopaths, and stunning Gulf views
 - Amanpuri / Six Senses — luxury hotels with strong wellness programs as add-ons
 
-**Mid-tier retreats** ($150–$400/day):
+**Mid-tier retreats**:
 - The Sanctuary Thailand (Koh Phangan) — long-standing detox and yoga retreat
 - Samahita Retreat (Koh Samui) — yoga + ayurveda focused
 - Wonderland Healing Center (Koh Phangan) — fasting and detox specialty
@@ -522,14 +488,8 @@ Bring: loose modest clothing (white preferred at monasteries), no jewelry, mosqu
     topic: "wellness",
     question: "How much does a detox retreat in Thailand cost?",
     shortAnswer:
-      "Detox programs range from $30/day for basic Koh Phangan options to $400+/day at luxury Chiva-Som / Kamalaya. Typical 7-day mid-tier program: ฿35,000–฿80,000.",
+      "Supervised fasting at The Sanctuary on Koh Phangan costs ฿25,800 for 3.5 days or ฿44,600 for 7.5 days, without the room. Luxury resorts cost much more.",
     longAnswer: `Detox / cleanse retreats in Thailand cluster on Koh Phangan with options spreading to Koh Samui, Phuket, and Hua Hin.
-
-**Budget** ($30–$70/day): Koh Phangan-based programs like Wonderland Healing Center, Sanctuary Thailand. Basic accommodation, supervised water fasting or fruit fast, daily yoga, colonic hydrotherapy add-on. 7 days = $200–$500.
-
-**Mid-tier** ($100–$300/day): Atmanjai (Phuket), Samahita (Samui). Better facilities, group meals, naturopathic consultations. 7-day program = ฿35,000–฿80,000.
-
-**Luxury** ($500–$1,500/day): Chiva-Som, Kamalaya, Six Senses. Medical-led with doctor consultations, diagnostic testing, customized programs. 7-day = ฿200,000–฿500,000+.
 
 **What you typically get**:
 - Initial health consultation
@@ -615,32 +575,8 @@ Don't feel obligated to over-tip — Thai service culture is genuine and doesn't
     topic: "general",
     question: "How much should I budget per day for a wellness trip to Thailand?",
     shortAnswer:
-      "Backpacker wellness: ฿1,500–฿2,500/day (~$45–75 USD). Mid-tier: ฿4,000–฿7,500/day. Luxury wellness retreats: ฿15,000–฿35,000/day all-in.",
-    longAnswer: `Daily budgets vary wildly depending on accommodation tier and activity intensity.
-
-**Backpacker / hostel tier — ฿1,500–฿2,500/day** ($45–$75 USD):
-- Dorm bed: ฿300–฿600
-- Street food: ฿150–฿300
-- 1 drop-in yoga or Muay Thai class: ฿400–฿700
-- 1-hr Thai massage: ฿300–฿500
-- BTS / Grab transport: ฿100–฿200
-
-**Mid-tier — ฿4,000–฿7,500/day** ($120–$225):
-- Boutique hotel: ฿1,500–฿3,000
-- Mix of street food + restaurants: ฿700–฿1,200
-- 1–2 activities per day: ฿800–฿2,000
-- Oil massage at quality spa: ฿800–฿1,500
-- Grab / private driver: ฿300–฿600
-
-**Luxury wellness retreat — ฿15,000–฿35,000/day**:
-- Premium resort with spa: ฿8,000–฿20,000
-- Full wellness program (3 treatments/day, meals, classes): often all-inclusive
-- Examples: Kamalaya Koh Samui, Chiva-Som Hua Hin, Six Senses Yao Noi
-
-**One-week realistic totals** (mid-tier):
-- Bangkok yoga + massage week: ฿30,000–฿50,000 ($900–$1,500)
-- Phuket Muay Thai camp week (with dorm): ฿15,000–฿25,000
-- Chiang Mai slow-travel week with cooking: ฿20,000–฿35,000`,
+      "Build your budget from published prices: an hour of Thai massage in Bangkok ฿300–฿1,200, a Muay Thai session ฿400–฿800, a Chiang Mai cooking class mostly ฿900–฿1,400. Then add room, food and transport.",
+    longAnswer: `We don't give a single daily figure, because room prices change with the city, the season and how early you book. Look up rooms for your own dates, decide how many activities you want per day, and use the prices below for those.`,
     related: ["how-much-does-muay-thai-cost-thailand", "yoga-retreat-thailand-cost", "best-wellness-retreats-thailand"],
   },
   {
@@ -664,7 +600,7 @@ Don't feel obligated to over-tip — Thai service culture is genuine and doesn't
 - Tuk-tuk overcharging — agree on price first or use Grab/Bolt.
 - Unlicensed dive shops or "free trial" muay thai gyms with hidden fees.
 
-Travel insurance is strongly recommended (~$50–$100 for a 2-week trip).`,
+Travel insurance is strongly recommended.`,
     related: ["padi-cost-thailand", "muay-thai-beginner-thailand"],
   },
   {
@@ -672,28 +608,26 @@ Travel insurance is strongly recommended (~$50–$100 for a 2-week trip).`,
     topic: "general",
     question: "What visa do I need for a long-stay yoga or Muay Thai trip in Thailand?",
     shortAnswer:
-      "Most Western and Korean passports get 60 days visa-free on arrival. For 30+ day trips you can extend +30 days at immigration (฿1,900) or apply for a 60–90 day Tourist Visa beforehand. For 6+ months, look into Education Visa (ED) via your school/gym.",
+      "Since 15 September 2026, visa-free tourist stays for about 60 countries are 30 days, down from 60. One extension of up to 30 days costs ฿1,900 if immigration approves it. For longer trips, look at a Tourist Visa or the DTV.",
     longAnswer: `As of 2026:
 
 **Visa-free entry** (no application needed):
-- Korea, US, UK, EU, Japan, most Western passports: 60 days on arrival
-- Single extension at Bangkok Immigration: +30 days for ฿1,900
-- Maximum visa-free stay: 90 days
+- About 60 countries: 30 days per entry since 15 September 2026. Some passports have a separate agreement or a shorter stay, so check yours with the Thai embassy
+- One extension of up to 30 days: ฿1,900, decided by immigration
 
 **Tourist Visa (TR)** — apply at Thai embassy beforehand:
-- 60 days single entry: ~$40 USD, extendable +30 days in country
-- 6-month multi-entry: ~$200 USD, must exit and re-enter every 60 days
+- 60 days per entry, which can be extended once by up to 30 days. The visa fee depends on the embassy
 
 **Education Visa (ED)** — for 6+ months at registered schools:
 - Many Muay Thai camps, yoga teacher trainings, and Thai language schools sponsor ED visas
-- Costs ~฿15,000–฿25,000 for school registration + visa fees
+- For Muay Thai or cooking courses, compare the DTV visa as well: valid 5 years, up to 180 days per stay
 - Allows 1 year stay with 90-day reports
 - Tiger Muay Thai (Phuket), Sinbi (Phuket), some Bangkok yoga schools offer ED programs
 
 **Retirement / Long-term**:
 - O-A (50+ retirement): 1 year, requires income proof
 - LTR (Long-Term Resident): 10 years, high income thresholds
-- Elite Visa: 5–20 years, ฿900,000+ membership fee
+- Elite Visa: 5–20 years
 
 Always check current rules at thaiembassy.com (your country) — Thai visa policy changes frequently.`,
     related: ["thailand-wellness-trip-daily-budget"],
@@ -703,33 +637,33 @@ Always check current rules at thaiembassy.com (your country) — Thai visa polic
     topic: "general",
     question: "How do I get from Bangkok airport to Phuket, Chiang Mai, or Koh Samui?",
     shortAnswer:
-      "Domestic flights are fastest and often cheapest: BKK→HKT (Phuket) 80 min ~฿1,500, BKK→CNX (Chiang Mai) 75 min ~฿1,200, BKK→USM (Koh Samui) 70 min ~฿3,500. Buses/trains are 10x slower but ~฿500.",
+      "Flying is fastest: about 80 minutes to Phuket, 75 to Chiang Mai and 70 to Koh Samui. Fares change every day, so check them for your own date. Buses and trains take most of a day or a night.",
     longAnswer: `Most wellness travelers fly domestic from Suvarnabhumi (BKK) or Don Mueang (DMK).
 
 **Bangkok → Phuket (HKT)**:
-- Flight: 80 min, ฿1,500–฿3,000 (Thai AirAsia, Nok Air, Bangkok Airways)
-- Bus: 12 hrs overnight, ฿800–฿1,200
+- Flight: 80 min (Thai AirAsia, Nok Air, Bangkok Airways)
+- Bus: 12 hrs overnight
 - Best for: Muay Thai camps, diving, beach wellness
 
 **Bangkok → Chiang Mai (CNX)**:
-- Flight: 75 min, ฿1,000–฿2,500
-- Overnight train: 12 hrs, ฿400–฿1,200 (1st class sleeper recommended)
-- Bus: 9 hrs, ฿600–฿900
+- Flight: 75 min
+- Overnight train: 12 hrs (1st class sleeper recommended)
+- Bus: 9 hrs
 - Best for: Long-stay yoga, cooking classes, slow-travel
 
 **Bangkok → Koh Samui (USM)**:
-- Direct flight on Bangkok Airways: 70 min, ฿3,500–฿6,000 (monopoly route — pricey)
-- Cheaper alternative: BKK → Surat Thani (฿1,500), then ferry to Samui (฿200, 1.5 hrs)
+- Direct flight on Bangkok Airways: 70 min (monopoly route — pricey)
+- Cheaper alternative: BKK → Surat Thani, then ferry to Samui (1.5 hrs)
 - Best for: Luxury wellness retreats, Kamalaya, Six Senses
 
 **Bangkok → Pattaya / Hua Hin**:
-- Bus / van: 2–3 hrs, ฿250–฿400
+- Bus / van: 2–3 hrs
 - No domestic flights — too close
 
 **Tips**:
 - Book domestic flights 2–4 weeks ahead for best prices
 - Don Mueang (DMK) handles most budget airlines — different airport from BKK, allow 2 hours between connections
-- Suvarnabhumi (BKK) has Airport Rail Link (฿45) and taxi/Grab options to city`,
+- Suvarnabhumi (BKK) has Airport Rail Link and taxi/Grab options to city`,
     related: ["thailand-wellness-trip-daily-budget"],
   },
   {
@@ -746,10 +680,10 @@ Always check current rules at thaiembassy.com (your country) — Thai visa polic
 - Light rain jacket (May–October)
 
 **Gear** (buy locally — cheaper):
-- Muay Thai gloves: ฿1,200–฿2,500 in Thailand vs $50–$120 abroad
-- Hand wraps: ฿200/pair, bring 2–3 pairs
-- Yoga mat: ฿800–฿1,500 locally (or rent at studio for ฿50/day)
-- Rashguard: ฿500–฿1,500
+- Muay Thai gloves
+- Hand wraps
+- Yoga mat
+- Rashguard
 - Brand-name (Fairtex, Twins): same prices, better selection than abroad
 
 **Health**:
@@ -791,12 +725,6 @@ Always check current rules at thaiembassy.com (your country) — Thai visa polic
 - Listings with multiple Korean Naver blog reviews
 - Verified Thai's place filter: 🇰🇷 Korean-friendly badge surfaces these
 
-**Prices**:
-- Foot massage: ฿250–฿450 (1 hr)
-- Thai body massage: ฿350–฿600 (1 hr)
-- Oil/aroma: ฿700–฿1,500 (1 hr)
-- Tipping: ฿50–฿100 per therapist
-
 **Korean tourist favorites** (you'll see these in Naver blog posts):
 - Health Land — big chain, English/Korean menus
 - Asia Herb Association — Sukhumvit, herbal compress specialty
@@ -816,17 +744,17 @@ Filter by 🇰🇷 Korean-friendly on individual listings to pre-screen for this
       "Minimum useful stay is 1 week (drop-in style). 2–4 weeks is ideal for technique gains. 2–3 months is the standard fight-camp experience. Diminishing returns after 4 months for amateurs.",
     longAnswer: `Your goal sets the duration:
 
-**1 week (drop-in tourist) — ฿4,000–฿8,000 in fees**:
+**1 week (drop-in tourist)**:
 - 7–10 group classes, basic technique exposure
 - Realistic outcome: learn proper stance, basic punches/kicks, jab-cross-low kick combo
 - Best for vacation training, not for fighters
 
-**2–4 weeks (immersive beginner)** — ฿12,000–฿30,000 in fees, plus housing:
+**2–4 weeks (immersive beginner)**:
 - 20–40 sessions, significant technique improvement
 - Realistic outcome: comfortable shadow boxing, pad work flow, light sparring
 - Most foreign tourists pick this duration
 
-**2–3 months (fight camp standard)** — ฿40,000–฿80,000+ all-in with housing:
+**2–3 months (fight camp standard)**:
 - 60–120 sessions, real conditioning and skill
 - Common for: weight loss goals, amateur fight prep, sabbatical training
 - Body adapts to twice-daily training pace by week 3–4
@@ -849,22 +777,22 @@ Pace yourself in week 1 — most beginners over-train day 1 and quit by day 4.`,
     topic: "muay-thai",
     question: "Lumpinee vs Rajadamnern Stadium — which is better to watch?",
     shortAnswer:
-      "Rajadamnern is older and more traditional (Bangkok's oldest stadium, est. 1945). New Lumpinee Stadium is bigger, more modern, and easier for tourists (English signs, AC, ฿2,000–฿3,000 tickets). Both show real championship fights.",
+      "Rajadamnern is the older stadium (1945), close to the old town, with fights every night. Lumpinee is best known for ONE Championship on Fridays. The cheapest seats are about ฿1,000 at both.",
     longAnswer: `Both are sanctioned by Thailand's national Muay Thai authorities — fights are legitimate, including current champions and ranked fighters.
 
 **New Lumpinee Stadium** (Ramintra area, north Bangkok):
 - Moved from old Lumpinee location in 2014
 - Modern facility: AC, English announcements, food vendors
-- Fight nights: Tuesday, Friday, Saturday
-- Tickets: ฿2,000 (3rd class) → ฿3,000 (2nd) → ฿4,000 (ringside)
+- Fight nights: Friday (ONE Friday Fights) and Saturday
+- Tickets: ฿1,000 (3rd class) → ฿2,000–2,500 (2nd) → ฿3,500–5,000 (ringside)
 - Easier for foreign tourists — pre-purchase tickets online
 - Larger crowd, more touristy, but quality fights
 
 **Rajadamnern Stadium** (central Bangkok, Ratchadamnoen Klang Road):
 - Thailand's oldest still-active Muay Thai stadium (since 1945)
 - More traditional atmosphere, intense Thai gambling crowd in 3rd class
-- Fight nights: Monday, Wednesday, Thursday, Sunday
-- Tickets: ฿1,500 (3rd) → ฿2,500 (2nd) → ฿3,500 (ringside)
+- Fight nights: every night
+- Tickets: ฿1,000 (3rd) → ฿1,500 (2nd) → ฿2,500 (ringside)
 - Walking distance from Khao San Road tourist area
 - Tickets sometimes resold higher at the door — buy online for genuine prices
 
@@ -919,18 +847,16 @@ Solo female travelers are very common at Thai Muay Thai camps. The international
     topic: "diving",
     question: "PADI vs SSI vs NAUI — which dive certification is best in Thailand?",
     shortAnswer:
-      "Both PADI and SSI are equally valid worldwide and accepted at all Thai dive shops. PADI is the most globally recognized brand (60% market share). SSI is ~20% cheaper and uses identical safety standards. NAUI is rare in Thailand.",
+      "Both PADI and SSI are valid worldwide and accepted at Thai dive shops. PADI is the best-known brand. On Koh Tao their prices overlap, so choose the school and the instructor first. NAUI is rare in Thailand.",
     longAnswer: `All three agencies meet the same WRSTC (World Recreational Scuba Training Council) standards. Differences are marketing, not safety.
 
 **PADI (Professional Association of Diving Instructors)**:
 - Most globally recognized — ask any random dive shop and they'll know PADI
-- Brand premium: courses cost ฿11,000–฿14,000 in Thailand
 - Strong in: Phuket, Similan, Koh Samui
 - Best if: you plan to dive worldwide and want maximum brand recognition
 
 **SSI (Scuba Schools International)**:
 - Equally valid, owned by Mares dive equipment
-- 15–25% cheaper than PADI in Thailand
 - Strong in: Koh Tao, Koh Lanta, Phi Phi
 - Best if: budget-conscious, doing Thailand-only trip
 
@@ -953,35 +879,28 @@ Solo female travelers are very common at Thai Muay Thai camps. The international
     topic: "diving",
     question: "How much does a Thailand diving liveaboard cost?",
     shortAnswer:
-      "Similan Islands liveaboards (the gold standard) cost ฿18,000–฿35,000 for 3–4 days, all-inclusive. Premium boats (Hin Daeng/Hin Muang) up to ฿55,000. Season: November–April only.",
+      "Wicked Diving lists a 3-day Similan trip at US$595 and a 6-day trip at US$995. On LiveAboard.com the Thai boats we saw started at about ฿4,600 to ฿6,200 a day. The northern parks are usually open from mid-October to mid-May.",
     longAnswer: `Liveaboards are multi-day dive trips where you sleep on the boat, diving 3–4x per day.
 
 **Similan Islands** (Andaman, north of Phuket) — most popular:
-- 3-day / 11-dive trip: ฿18,000–฿25,000
-- 4-day / 14-dive trip: ฿24,000–฿32,000
 - Includes: bunk berth, all meals, tanks, weights, marine park fees
-- Season: November 1 – April 30 (closed in monsoon)
 - Departures: Khao Lak (most common), Phuket
 
 **Hin Daeng / Hin Muang** (south Andaman, near Phi Phi):
-- 4-day from Phuket: ฿28,000–฿40,000
 - Manta rays, whale sharks (March–May peak)
 - Smaller boats, more advanced divers
 
 **Premium boats** (Diva Andaman, Pawara, etc.):
-- 4-day: ฿35,000–฿55,000
 - Private cabins, gourmet food, smaller groups
 - Best for: experienced divers, couples, honeymoons
 
 **Budget liveaboards** (Koh Tao based):
-- Day-trip alternatives: ฿2,500–฿4,500 per day, sleep on land
-- 2-day camp-style trips: ฿8,000–฿14,000
 - Best for: Open Water + Advanced certification combos
 
 **What's NOT included** (usually):
 - Alcohol on board
-- Rental equipment (~฿1,500/day if needed)
-- Marine park fee for non-Thais (~฿1,800 for Similan)
+- Rental equipment
+- Marine park fee for non-Thais
 - Travel insurance
 
 **Booking tips**:
@@ -997,12 +916,11 @@ Solo female travelers are very common at Thai Muay Thai camps. The international
     topic: "yoga-pilates",
     question: "How much does Yoga Teacher Training (YTT) cost in Thailand?",
     shortAnswer:
-      "200-hour YTT in Thailand costs ฿55,000–฿120,000 ($1,650–$3,600 USD) for a 3–4 week intensive, including accommodation and meals at most schools. 500-hour YTT runs ฿120,000–฿250,000.",
+      "Suan Sati in Chiang Mai lists its 28-day, 200-hour course from US$3,150 all-inclusive. Yoga Ayurveda in Bangkok listed US$2,200 to US$3,000 for its 2026 courses, depending on the room.",
     longAnswer: `Thailand is the world's #2 YTT destination after Bali, with strong programs across all major styles.
 
 **200-hour YTT** (most common — RYT-200 with Yoga Alliance):
 - Duration: 3–4 weeks intensive
-- Cost: ฿55,000–฿120,000 all-inclusive
 - Includes: shared accommodation, 2–3 vegetarian meals/day, training, certification
 
 **Popular 200-hr YTT schools**:
@@ -1020,7 +938,6 @@ Solo female travelers are very common at Thai Muay Thai camps. The international
 - Trauma-informed (newer specialty)
 
 **300-hr advanced / 500-hr complete YTT**:
-- ฿120,000–฿250,000
 - Usually 4–6 weeks
 - Required for: senior teaching positions, RYT-500 designation
 
@@ -1040,7 +957,7 @@ Solo female travelers are very common at Thai Muay Thai camps. The international
     topic: "wellness",
     question: "Kamalaya vs Chiva-Som — which luxury wellness retreat is better?",
     shortAnswer:
-      "Chiva-Som (Hua Hin) is the older, more medical/clinical option — best for serious health resets. Kamalaya (Koh Samui) is more holistic and Asian-influenced — best for emotional/spiritual wellness. Both are $700–$1,500/night.",
+      "Chiva-Som (Hua Hin) is the more medical option, best for structured health programmes. Kamalaya (Koh Samui) is more holistic, best for stress and emotional wellbeing. Kamalaya lists 3 nights at ฿96,316 per person; we found no public price for Chiva-Som.",
     longAnswer: `Both are at the top of Thailand's wellness retreat hierarchy, but they serve different intents.
 
 **Chiva-Som** (Hua Hin, 3 hrs south of Bangkok):
@@ -1049,7 +966,6 @@ Solo female travelers are very common at Thai Muay Thai camps. The international
 - 19-acre beachfront property, 54 rooms (intimate)
 - Programs: detox, weight management, fitness, sleep enhancement, health screening
 - Best for: structured medical wellness, post-illness recovery, executive resets
-- Price: $800–$1,800/night all-inclusive
 - Korean travelers: well-served, multilingual concierge
 
 **Kamalaya** (Koh Samui, southwest coast):
@@ -1058,7 +974,6 @@ Solo female travelers are very common at Thai Muay Thai camps. The international
 - Beachfront jungle property, 76 rooms
 - Programs: yoga therapy, ayurveda, emotional balance, sleep, traditional Chinese medicine
 - Best for: emotional recovery, longevity, sleep issues, burnout
-- Price: $700–$1,500/night all-inclusive
 - Strong Korean / Japanese clientele, multilingual
 
 **Key differences**:
@@ -1067,7 +982,7 @@ Solo female travelers are very common at Thai Muay Thai camps. The international
 - Chiva-Som: structured 5–7 day programs
 - Kamalaya: flexible 3–14 night stays
 
-**Alternative tier** (similar quality, ~$300–$700/night):
+**Alternative tier** (similar quality):
 - **Six Senses Yao Noi** — beach luxury, light wellness
 - **The Sanctuary Thailand** (Koh Phangan) — affordable wellness retreat
 - **Absolute Sanctuary** (Koh Samui) — budget-luxury, yoga-focused
@@ -1088,7 +1003,7 @@ Solo female travelers are very common at Thai Muay Thai camps. The international
 - ฿2,000 donation for entire stay (very low)
 - Anapanasati (mindfulness of breathing) tradition
 - 4 AM wake, vegetarian, 4 hours formal meditation/day
-- Accepts ~100 students per retreat — book online 1–2 months ahead
+- No advance booking — register in person the day before the retreat starts
 - English-speaking teachers, very accommodating to beginners
 - ⚠️ Hard physical schedule, but mentally accessible
 
@@ -1100,7 +1015,6 @@ Solo female travelers are very common at Thai Muay Thai camps. The international
 
 **Dipabhavan Meditation Centre** (Koh Samui):
 - 7-day retreats monthly
-- ฿9,000 donation
 - More structured for beginners than Wat Suan Mokkh
 - Gentler intro to Vipassana
 
@@ -1126,13 +1040,12 @@ Solo female travelers are very common at Thai Muay Thai camps. The international
     topic: "cooking",
     question: "Half-day vs full-day Thai cooking class — what's the difference?",
     shortAnswer:
-      "Half-day (3–4 hrs, ฿800–฿1,500): 3 dishes, often no market visit, ideal for one-time tourists. Full-day (6–8 hrs, ฿1,500–฿2,800): 5–7 dishes, includes market tour, recipe book, sit-down meals. Worth the upgrade for serious learners.",
+      "A half-day class (about 4–5 hours) suits most visitors; in Chiang Mai it usually costs ฿900–฿1,400. A full day adds more dishes and often a farm visit. At The Rice Barn the price runs from ฿900 to ฿1,690 depending on the number of dishes.",
     longAnswer: `Both formats exist at most major cooking schools (Time for Thai, Sompong, Silom Thai Cooking, etc.).
 
 **Half-day (morning or evening, 3–4 hours)**:
 - 3 dishes typical: 1 curry, 1 stir-fry, 1 dessert
 - Often skips the market visit
-- ฿800–฿1,500 per person
 - Group size: 8–12 people
 - Best for: travelers on tight schedule, complete beginners
 
@@ -1140,13 +1053,12 @@ Solo female travelers are very common at Thai Muay Thai camps. The international
 - 5–7 dishes: 2 curries, 1–2 stir-fries, 1 soup, 1 salad, 1 dessert
 - Market visit included (60–90 min) — learn ingredients first-hand
 - Recipe booklet to take home
-- ฿1,500–฿2,800 per person
 - Group size: 6–10 people
 - Includes lunch (your own cooking)
 - Best for: foodies, returning cooks, serious learners
 
 **Multi-day courses** (Chiang Mai specialty):
-- 3-day intensive: ฿4,500–฿7,500
+- 3-day intensive
 - Different cuisine each day: northern, southern, central Thai
 - Hands-on with cleaver work, curry paste from scratch
 - Best for: chefs, restaurant owners, slow travelers
@@ -1168,35 +1080,35 @@ Solo female travelers are very common at Thai Muay Thai camps. The international
     topic: "spa",
     question: "Thai oil massage vs aromatherapy — what's the difference?",
     shortAnswer:
-      "Thai oil massage uses neutral massage oil + Western Swedish-style strokes — therapeutic and relaxing. Aromatherapy uses scented essential oils (lavender, jasmine) with gentler strokes — purely relaxing. Aromatherapy costs 30–50% more.",
+      "Thai oil massage uses neutral massage oil + Western Swedish-style strokes — therapeutic and relaxing. Aromatherapy uses scented essential oils (lavender, jasmine) with gentler strokes — purely relaxing.",
     longAnswer: `Both are oil-based and use a massage table (different from traditional Thai massage which is dry, on a mat).
 
-**Thai oil massage (น้ำมัน) ฿700–฿1,200/hour**:
+**Thai oil massage (น้ำมัน)**:
 - Standard coconut/sesame oil base
 - Combines Swedish-style long strokes with Thai pressure techniques
 - Therapeutic — addresses tight muscles, knots, fatigue
 - Most common massage at mid-tier spas
 - Good for: post-workout recovery, jet lag, regular muscle tension
 
-**Aromatherapy massage (น้ำมันหอมระเหย) ฿900–฿1,800/hour**:
+**Aromatherapy massage (น้ำมันหอมระเหย)**:
 - Scented essential oils — lavender (relaxation), jasmine (mood), peppermint (energy)
 - Gentler strokes — focus on relaxation over therapy
 - Often includes mini-facial or hot stone elements
 - Most common at upscale spas
 - Good for: stress relief, sleep, sensory experience
 
-**Traditional Thai massage (นวดแผนไทย) ฿300–฿600/hour**:
+**Traditional Thai massage (นวดแผนไทย)**:
 - DRY — no oil, fully clothed
 - Pressure point + stretching on a floor mat
 - Therapeutic — more like assisted yoga
 - Good for: stiffness, joint mobility, deep tissue work
 
-**Foot massage (นวดเท้า) ฿250–฿450/hour**:
+**Foot massage (นวดเท้า)**:
 - Reflexology + lower leg work
 - Often on shared loungers
 - Good first-day-jetlag pick
 
-**Hot stone massage ฿1,200–฿2,500/hour**:
+**Hot stone massage**:
 - Heated basalt stones along spine + meridians
 - Deep relaxation, good for cold-shouldered people
 
@@ -1204,9 +1116,7 @@ Solo female travelers are very common at Thai Muay Thai camps. The international
 - First-time tourist: traditional Thai or foot massage
 - Sore from training: oil massage
 - Sensory escape: aromatherapy or hot stone
-- Date / romantic: aromatherapy couples package
-
-**Avoid**: places offering ฿199 massage in tourist zones (Khao San, Sukhumvit beer bar streets) — quality and hygiene unverified.`,
+- Date / romantic: aromatherapy couples package`,
     related: ["thai-massage-price", "thai-massage-vs-oil-massage"],
   },
 
@@ -1216,23 +1126,23 @@ Solo female travelers are very common at Thai Muay Thai camps. The international
     topic: "coworking",
     question: "How much is a coworking day pass in Thailand?",
     shortAnswer:
-      "Day passes range from ฿250–฿450 at independent cafes, ฿500–฿900 at dedicated coworking spaces, and ฿1,200–฿2,500 at premium business clubs. Many cafes offer informal 'buy a coffee + free wifi' coworking.",
+      "In Bangkok, day passes cost ฿360–฿600 at the four coworking spaces whose prices we read. A cafe costs only what you order, but you get no fixed desk.",
     longAnswer: `Thailand has 3 tiers of coworking depending on amenities and atmosphere.
 
-**Cafe coworking (informal) ฿100–฿300/day**:
-- Buy a coffee (฿80–฿150) and stay 3–4 hours
+**Cafe coworking (informal)**:
+- Buy a coffee and stay 3–4 hours
 - Common in Chiang Mai (Nimman district), Bangkok (Ari, Ekkamai)
 - Pros: cheap, atmosphere, food
 - Cons: noisy, no dedicated workstation, limited outlets, weak wifi sometimes
 
-**Dedicated coworking ฿500–฿900/day** (or ฿4,000–฿8,000/month):
+**Dedicated coworking**:
 - Examples: HUBBA (Bangkok), CAMP (Chiang Mai), AltSpace (Phuket)
 - High-speed wifi, ergonomic chairs, meeting rooms, phone booths
 - Includes coffee, tea, sometimes lunch
 - Community of nomads/freelancers
 - Best for: digital nomads, video calls, full work-day productivity
 
-**Premium business clubs ฿1,200–฿2,500/day** (or ฿15,000–฿30,000/month):
+**Premium business clubs**:
 - Examples: The Great Room, Common Ground, JustCo
 - Suit-tier amenities: barista, gym, lockers, after-hours events
 - Often in CBD towers (Asoke, Siam, Sathorn)
@@ -1243,10 +1153,6 @@ Solo female travelers are very common at Thai Muay Thai camps. The international
 - **Bangkok**: HUBBA Thonglor, The Hive Phrom Phong, Garage Society
 - **Phuket**: AltSpace Phuket, The Project
 - **Koh Phangan**: Beachub, Beachhouse (slower vibe, jungle wifi)
-
-**Monthly nomad budget combos**:
-- ฿4,500–฿8,000/month dedicated desk + condo (฿15,000) + food (฿15,000) = ~฿35,000–฿40,000/month nomad lifestyle
-- Total: ~$1,100–$1,300 USD/month for full digital nomad setup
 
 **Wifi caveat**: Always test wifi before committing to monthly plans. Even premium spaces sometimes have outage days during Thai storm season.`,
     related: ["best-coworking-bangkok", "best-coworking-chiang-mai", "coworking-bangkok-vs-chiang-mai"],
