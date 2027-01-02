@@ -26,7 +26,6 @@ const deskMonth = L("one month, from", "한 달, 최저", "หนึ่งเด
 const cooking = L("group class", "그룹 수업", "คลาสกลุ่ม", "小组课程", "グループクラス", "حصة جماعية", "kelas grup", "lớp nhóm");
 const ytt = L("200-hour course", "200시간 과정", "คอร์ส 200 ชั่วโมง", "200 小时课程", "200時間コース", "دورة 200 ساعة", "kursus 200 jam", "khóa 200 giờ");
 const openWater = (agency: string) => L(`Open Water, ${agency}`, `오픈워터, ${agency}`, `Open Water, ${agency}`, `开放水域，${agency}`, `オープンウォーター、${agency}`, `Open Water، ${agency}`, `Open Water, ${agency}`, `Open Water, ${agency}`);
-const trip = (d: string) => L(`Similan, ${d} days`, `시밀란 ${d}일`, `สิมิลัน ${d} วัน`, `斯米兰 ${d} 天`, `シミラン${d}日間`, `سيميلان ${d} أيام`, `Similan ${d} hari`, `Similan ${d} ngày`);
 const perDay = L("Thai boats, starting price per day", "태국 배, 하루 시작가", "เรือในไทย ราคาเริ่มต้นต่อวัน", "泰国船只，每日起价", "タイの船、1日の最低料金", "قوارب تايلاند، السعر اليومي الابتدائي", "kapal Thailand, harga awal per hari", "tàu Thái Lan, giá khởi điểm mỗi ngày");
 const parkFee = L("Similan park entry, plus ฿200 per diving day", "시밀란 공원 입장료, 다이빙하는 날마다 200밧 추가", "ค่าเข้าอุทยานสิมิลัน บวก ฿200 ต่อวันที่ดำน้ำ", "斯米兰公园门票，每个潜水日另加 ฿200", "シミラン公園入園料、ダイビング1日ごとに฿200追加", "دخول متنزه سيميلان، مع ฿200 لكل يوم غوص", "tiket taman Similan, ditambah ฿200 per hari menyelam", "vé công viên Similan, cộng ฿200 mỗi ngày lặn");
 const train = L("Suvarnabhumi to Phaya Thai", "수완나품–파야타이", "สุวรรณภูมิ–พญาไท", "素万那普至帕亚泰", "スワンナプーム〜パヤータイ", "سوفارنابومي إلى فايا تاي", "Suvarnabhumi ke Phaya Thai", "Suvarnabhumi đến Phaya Thai");
@@ -55,7 +54,7 @@ const ROWS: Record<string, PriceRow[]> = {
   "muay-thai-trip-how-long": [...muayThai, ...muayThaiMonth],
   "yoga-retreat-thailand-cost": [r("Suan Sati, Chiang Mai", days6, "฿16,500+", SUANSATI), ...kamalaya],
   "padi-cost-thailand": [r("Carabao Diving", openWater("SSI"), "฿9,900", "https://carabaodivingkohtao.com/"), r("Ban's Diving", openWater("PADI"), "฿11,000", GUIDE_TAO), r("Go Diving Koh Tao", openWater("SSI"), "฿11,500", "https://www.godivingkohtao.com/"), r("Sairee Cottage", openWater("PADI"), "฿12,000", GUIDE_TAO), r("Black Turtle", openWater("PADI"), "฿13,500", "https://www.blackturtledive.com/?p=443")],
-  "liveaboard-thailand-cost": [r("Wicked Diving", trip("3"), "US$595", "https://www.wickeddiving.com/similan-islands-liveaboard/"), r("Wicked Diving", trip("6"), "US$995", "https://www.wickeddiving.com/similan-islands-liveaboard/"), r("LiveAboard.com", perDay, "฿4,636–฿6,217", "https://www.liveaboard.com/diving/thailand"), r("LiveAboard.com", parkFee, "฿500", "https://www.liveaboard.com/diving/thailand")],
+  "liveaboard-thailand-cost": [r("LiveAboard.com", perDay, "฿4,636–฿6,217", "https://www.liveaboard.com/diving/thailand"), r("LiveAboard.com", parkFee, "฿500", "https://www.liveaboard.com/diving/thailand")],
   "thai-cooking-class-price": classes,
   "half-day-vs-full-day-thai-cooking": classes,
   "detox-thailand-cost": [...fasting, ...kamalaya],

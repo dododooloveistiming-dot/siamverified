@@ -879,7 +879,7 @@ Solo female travelers are very common at Thai Muay Thai camps. The international
     topic: "diving",
     question: "How much does a Thailand diving liveaboard cost?",
     shortAnswer:
-      "Wicked Diving lists a 3-day Similan trip at US$595 and a 6-day trip at US$995. On LiveAboard.com the Thai boats we saw started at about ฿4,600 to ฿6,200 a day. The northern parks are usually open from mid-October to mid-May.",
+      "On LiveAboard.com the Thai boats we saw started at about ฿4,600 to ฿6,200 a day. The northern parks are usually open from mid-October to mid-May.",
     longAnswer: `Liveaboards are multi-day dive trips where you sleep on the boat, diving 3–4x per day.
 
 **Similan Islands** (Andaman, north of Phuket) — most popular:
