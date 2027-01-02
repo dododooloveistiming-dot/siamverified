@@ -106,7 +106,7 @@ Look for camps marked "beginner-friendly" in our directory — these have explic
     topic: "yoga-pilates",
     question: "How much does a yoga retreat in Thailand cost?",
     shortAnswer:
-      "Published prices vary widely: six days at Suan Sati in Chiang Mai start at ฿16,500 with room and food, and three nights at Kamalaya on Koh Samui cost ฿96,316 per person.",
+      "Published prices vary widely. Six days at Suan Sati in Chiang Mai start at ฿16,500 with room and food, and three nights at Kamalaya on Koh Samui cost ฿96,316 per person.",
     longAnswer: `Compare what is included before you compare prices: the type of room, the meals, the number of classes and any treatments. Ask whether tax and service charge are added, and what happens if you cancel. We found no price list for single classes in the city that we could confirm.`,
     related: ["best-yoga-studios-bangkok", "best-yoga-retreats-chiang-mai"],
   },
@@ -575,7 +575,7 @@ Don't feel obligated to over-tip — Thai service culture is genuine and doesn't
     topic: "general",
     question: "How much should I budget per day for a wellness trip to Thailand?",
     shortAnswer:
-      "Build your budget from published prices: an hour of Thai massage in Bangkok ฿300–฿1,200, a Muay Thai session ฿400–฿800, a Chiang Mai cooking class mostly ฿900–฿1,400. Then add room, food and transport.",
+      "Build your budget from published prices. An hour of Thai massage in Bangkok ฿300–฿1,200, a Muay Thai session ฿400–฿800, a Chiang Mai cooking class mostly ฿900–฿1,400. Then add room, food and transport.",
     longAnswer: `We don't give a single daily figure, because room prices change with the city, the season and how early you book. Look up rooms for your own dates, decide how many activities you want per day, and use the prices below for those.`,
     related: ["how-much-does-muay-thai-cost-thailand", "yoga-retreat-thailand-cost", "best-wellness-retreats-thailand"],
   },
