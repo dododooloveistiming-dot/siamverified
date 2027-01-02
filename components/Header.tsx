@@ -91,7 +91,7 @@ function NavDropdown({
 }
 
 export type HeaderLabels = Record<
-  "cities" | "guides" | "popular" | "reference" | "allFaq" | "compare" | "more" | "categories" | "explore" | "about" | "language",
+  "cities" | "guides" | "popular" | "reference" | "allFaq" | "compare" | "more" | "categories" | "explore" | "about" | "language" | "articles",
   string
 >;
 
@@ -213,6 +213,13 @@ export default function Header({
               {labels.reference}
             </div>
             <div className="p-1.5">
+              {labels.articles && (<Link
+                href={`/${lang}/articles/`}
+                className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-bold transition hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/40"
+              >
+                <span className="text-base">🧾</span>
+                <span>{labels.articles}</span>
+              </Link>)}
               <Link
                 href={`/${lang}/faq/`}
                 className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/40"
@@ -382,6 +389,14 @@ export default function Header({
                 <span>🧘 Bangkok yoga</span>
                 <span className="text-ink-400">→</span>
               </Link>
+              {labels.articles && (<Link
+                href={`/${lang}/articles/`}
+                onClick={() => setOpen(false)}
+                className="mb-1.5 flex items-center justify-between rounded-xl border border-ink-100 bg-white px-3 py-3 text-sm font-medium dark:border-ink-800 dark:bg-ink-900"
+              >
+                <span>🧾 {labels.articles}</span>
+                <span className="text-ink-400">→</span>
+              </Link>)}
               <Link
                 href={`/${lang}/faq/`}
                 onClick={() => setOpen(false)}

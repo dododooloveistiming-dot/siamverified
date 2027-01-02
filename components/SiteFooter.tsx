@@ -1,3 +1,4 @@
+import { hasArticles } from "@/lib/articles";
 import { SITE, TRUST_SOURCES, t } from "@/lib/i18n";
 import { OWNER_BACKEND } from "@/lib/features";
 import type { Lang } from "@/lib/types";
@@ -81,6 +82,7 @@ export default function SiteFooter({ lang }: { lang: Lang }) {
           <div>
             <div className="mb-2 font-bold uppercase tracking-wide text-ink-700 dark:text-ink-300">FAQ</div>
             <ul>
+              {hasArticles(lang) && <li><a href={`/${lang}/articles/`} className="inline-flex min-h-[32px] items-center hover:underline">{t("art_nav", lang)}</a></li>}
               <li><a href={`/${lang}/faq/`} className="inline-flex min-h-[32px] items-center hover:underline">{t("ui_all_faq", lang)}</a></li>
               <li><a href={`/${lang}/faq/padi-cost-thailand/`} className="inline-flex min-h-[32px] items-center hover:underline">PADI cost?</a></li>
               <li><a href={`/${lang}/faq/thai-massage-price/`} className="inline-flex min-h-[32px] items-center hover:underline">Thai massage price?</a></li>

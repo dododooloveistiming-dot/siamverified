@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AdSlot from "@/components/AdSlot";
 import { OWNER_BACKEND } from "@/lib/features";
+import { hasArticles, listArticles } from "@/lib/articles";
 import Link from "next/link";
 import { loadPlaces, getTopPlacesPerNiche, getTopPlaces, getPlaceBySlug } from "@/lib/data";
 import { SITE, SUPPORTED_LANGS, TRUST_SOURCES, resolveVerifyStrings, t, tf, withXDefault } from "@/lib/i18n";
@@ -391,6 +392,22 @@ export default function LandingPage({ params }: { params: { lang: Lang } }) {
           })}
         </div>
       </section>
+
+      {hasArticles(lang) && (
+        <section className="mx-auto max-w-6xl px-4 pb-4">
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{t("art_h1", lang)}</h2>
+            <Link href={`/${lang}/articles/`} className="inline-flex min-h-[32px] shrink-0 items-center text-sm font-bold text-emerald-700 hover:underline dark:text-emerald-400">{t("art_more", lang)} →</Link>
+          </div>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {listArticles(lang).slice(0, 6).map((a) => (
+              <li key={a.slug}>
+                <Link href={`/${lang}/articles/${a.slug}/`} className="block h-full rounded-xl border border-ink-100 bg-white p-4 font-semibold leading-snug transition hover:border-emerald-400 dark:border-ink-800 dark:bg-ink-900">{a.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* EDITOR'S PICKS — top-trust places overall */}
       {editorsPicks.length > 0 && (

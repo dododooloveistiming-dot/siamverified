@@ -255,20 +255,20 @@ Phuket is the closest international airport. Most operators include hotel pickup
     topic: "spa",
     question: "How much does a Thai massage cost?",
     shortAnswer:
-      "Traditional Thai massage costs ฿200–฿400 per hour at local shops, ฿800–฿1,500 at mid-tier spas, and ฿2,000–฿5,000+ at luxury hotel spas.",
-    longAnswer: `Pricing varies dramatically by venue type:
+      "In Bangkok, published prices for a 60-minute Thai massage run from about ฿300 at a simple shop to ฿1,200 at a spa. Wat Pho's massage school charges ฿520, plus temple entry.",
+    longAnswer: `These are prices the venues publish themselves, read on 2 January 2027. Wat Pho's come from a comparison page checked on 1 November 2026.
 
-**Local Thai massage shops** (the small storefronts on Sukhumvit and tourist streets) charge ฿200–฿400 per hour. Quality varies but most are legitimate. Look for licensed therapists — frame on wall.
+**Simple shops:** CCare near Asok starts at ฿300. Many street shops have no website, so check the price board at the door.
 
-**Mid-tier spas** (Health Land, Asia Herb Association, Let's Relax) run ฿800–฿1,500 per hour for traditional Thai. Air-conditioned, branded uniforms, slightly nicer ambiance. Most reliable for first-time visitors.
+**Mid-range:** Herbal Ground ฿650, Hansar ฿790 and Vata Vayu ฿880 for 60 minutes.
 
-**Luxury spas** (hotel spas, Devarana, So Spa) charge ฿2,000–฿5,000+ for traditional Thai, with much longer treatments (90–120 min) and often combined with herbal compress or steam.
+**Spas with private rooms:** Heavena ฿950 and White Wood Green ฿1,200 for 60 minutes. Large hotel spas charge more, often with service charge and tax on top.
 
-**Foot massage** is roughly half the body-massage price. Oil/aromatherapy massage costs 20–40% more than traditional Thai.
+**Oil massage** usually costs more than Thai massage: ฿1,100 to ฿1,700 for 60 minutes at the spas we checked. **Foot massage** at Let's Relax is ฿650 for 45 minutes.
 
-Tipping: ฿50–฿100 per massage is standard. Luxury venues often include service charge.
+**Tips:** there is no fixed rule. ฿50–฿100 for an hour is common at an ordinary shop. At a spa, check whether service charge is already on the bill.
 
-Korean-friendly massage shops cluster around Sukhumvit Soi 12 and Pratunam. Many have Korean menus and staff.`,
+Licensed shops must show their services and prices. Ask for the total before you start.`,
     related: ["best-spa-bangkok", "thai-massage-vs-oil-massage"],
   },
   {

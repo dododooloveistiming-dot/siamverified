@@ -9,6 +9,7 @@
 //   **bold**         → <strong>
 //   *italic*         → <em>
 //   [text](url)      → <a>  (internal /ko/... gets <Link>)
+//   | a | b |        → table (second row |---| required)
 //   blank line       → paragraph break
 //
 // Why custom: react-markdown adds ~30kB; we ship 200+ static blog pages.
@@ -110,8 +111,37 @@ export default function BlogMarkdown({ source, lang }: { source: string; lang: L
     listItems = [];
   };
 
-  for (const raw of lines) {
-    const line = raw.trimEnd();
+  const cells = (row: string) => row.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trimEnd();
+    if (line.startsWith("|") && /^\|[\s|:-]+\|$/.test(lines[i + 1]?.trim() ?? "")) {
+      flushPara();
+      flushList();
+      const head = cells(line);
+      const rows: string[][] = [];
+      for (i += 2; i < lines.length && lines[i].startsWith("|"); i++) rows.push(cells(lines[i]));
+      i--;
+      blocks.push(
+        <div key={key++} className="mt-5 overflow-x-auto rounded-xl border border-ink-200 dark:border-ink-700" tabIndex={0} role="group">
+          <table className="w-full text-left text-sm">
+            {head.some(Boolean) && (
+              <thead className="bg-ink-50 dark:bg-ink-900">
+                <tr>{head.map((c, j) => <th key={j} className="px-3 py-2 align-bottom font-bold">{inline(c, lang)}</th>)}</tr>
+              </thead>
+            )}
+            <tbody>
+              {rows.map((r, k) => (
+                <tr key={k} className="border-t border-ink-100 dark:border-ink-800">
+                  {r.map((c, j) => <td key={j} className={`px-3 py-2 align-top ${j ? "min-w-[6rem]" : "min-w-[7rem] font-semibold"}`}>{inline(c, lang)}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>,
+      );
+      continue;
+    }
     if (line === "") {
       flushPara();
       flushList();
@@ -143,7 +173,7 @@ export default function BlogMarkdown({ source, lang }: { source: string; lang: L
       blocks.push(
         <blockquote
           key={key++}
-          className="mt-3 border-l-4 border-emerald-400 bg-emerald-50/40 px-4 py-2 text-sm italic text-ink-700 dark:bg-emerald-950/20 dark:text-ink-300"
+          className="mt-3 border-l-4 border-emerald-400 bg-emerald-50/40 px-4 py-2 text-base text-ink-700 dark:bg-emerald-950/20 dark:text-ink-300"
         >
           {inline(line.slice(2), lang)}
         </blockquote>,

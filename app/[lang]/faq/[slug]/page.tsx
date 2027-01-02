@@ -9,6 +9,7 @@ import { NICHE_META } from "@/lib/types";
 import { genericOgImage } from "@/lib/og";
 import JsonLd, { breadcrumbs } from "@/components/JsonLd";
 import { metaSentences } from "@/lib/meta-text";
+import { articlesForFaq } from "@/lib/articles";
 
 export const dynamic = "force-static";
 
@@ -73,6 +74,7 @@ export default function FaqDetailPage({
     .map((slug) => getLocalizedFaq(slug, lang))
     .filter((f): f is NonNullable<typeof f> => Boolean(f));
 
+  const guides = articlesForFaq(params.slug, lang).slice(0, 4);
   const paragraphs = faq.longAnswer.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 
   return (
@@ -157,6 +159,18 @@ export default function FaqDetailPage({
             <span>{t("verify_h1", lang)}</span>
           </Link>
         </div>
+        {guides.length > 0 && (
+          <section className="mt-10">
+            <h2 className="mb-3 text-lg font-bold tracking-tight">{t("art_more", lang)}</h2>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {guides.map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/${lang}/articles/${g.slug}/`} className="block rounded-xl border border-ink-100 bg-white p-3 text-sm font-semibold leading-snug transition hover:border-emerald-400 dark:border-ink-800 dark:bg-ink-900">{g.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <AdSlot name="articleEnd" />
 
         {/* Related */}

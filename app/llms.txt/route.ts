@@ -3,6 +3,7 @@ import { isIndexablePlace } from "@/lib/reviews";
 import { cityNicheCombos, cityNichePlaces } from "@/lib/city-niche";
 import { NICHE_NOUN } from "@/lib/city-niche-copy";
 import { SITE } from "@/lib/i18n";
+import { listArticles } from "@/lib/articles";
 
 export const dynamic = "force-static";
 
@@ -31,6 +32,10 @@ export function GET() {
 
 - [How to check a place, a spa licence, and common scams](${o}/en/verify/)
 - [How the score works](${o}/en/trust/)
+
+## Guides with sources
+
+${listArticles("en").map((a) => `- [${a.title}](${o}/en/articles/${a.slug}/): ${a.description}`).join("\n")}
 
 ## Places by city and activity
 

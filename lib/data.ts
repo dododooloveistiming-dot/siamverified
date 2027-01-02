@@ -9,7 +9,7 @@ import { getPlaceSignals, computeTrustBoost } from "./signals";
 import { isThaiRelevantText } from "@/lib/mentions";
 import { isTinyGooglePhoto } from "@/lib/googlePhoto";
 import { toHoursMap } from "@/lib/hours";
-import { isExcludedListing } from "@/lib/excluded";
+import { isExcludedListing, isHijackedSite } from "@/lib/excluded";
 import type { HoursRecord } from "@/lib/hours";
 
 // Project a full Place down to the fields card/grid UI actually renders —
@@ -199,7 +199,7 @@ export function loadPlaces(): PlacesBundle {
       place.address ||= (g.address || "").replace(/^ที่อยู่:\s*/, "").trim();
       place.phone ||= (g.phone || "").replace(/^โทรศัพท์:\s*/, "").trim();
       place.website ||= (g.website || "").replace(/[?&](utm_|gclid|fbclid)[^#]*$/i, "").trim();
-      if (!/^https?:\/\//i.test(place.website)) place.website = "";
+      if (!/^https?:\/\//i.test(place.website) || isHijackedSite(place.website)) place.website = "";
       if (g.scraped_at) place.checked_on = g.scraped_at.slice(0, 10);
     }
     // Scraped prices came without a source, unit or date (one cooking school

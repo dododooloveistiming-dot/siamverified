@@ -12,3 +12,9 @@ const EXCLUDED_SITE = /nuru|escort|erotic|hotthai69|soapy/i;
 export function isExcludedListing(name: string, website?: string | null): boolean {
   return EXCLUDED_NAME.test(name) || EXCLUDED_SITE.test(website || "");
 }
+
+// Domains the venue has lost: on 2 January 2027 these led to gambling or spam
+// sites. The listing stays, the link goes.
+const HIJACKED_SITE = /\/\/(www\.)?(lionsheadboxing\.com|asiaherbassociation\.com)/i;
+
+export const isHijackedSite = (website: string) => HIJACKED_SITE.test(website);

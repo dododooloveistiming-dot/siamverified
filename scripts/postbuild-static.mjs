@@ -30,6 +30,16 @@ const posts = JSON.parse(fs.readFileSync("public/data/posts_ko.json", "utf-8")).
 for (const { slug } of posts.filter((p) => p.slug.endsWith("-bookable"))) {
   redirects.push(`/ko/blog/${slug}/ /ko/blog/ 301`);
 }
+// Guides exist in English and Korean. Other languages (the language menu keeps
+// the path) and guides without a Korean version go to the English one.
+for (const lang of fs.readdirSync(OUT).filter((d) => /^[a-z]{2}$/.test(d) && !fs.existsSync(path.join(OUT, d, "articles")))) {
+  redirects.push(`/${lang}/articles/* /en/articles/:splat 302`);
+}
+for (const slug of fs.readdirSync(path.join(OUT, "en", "articles"))) {
+  if (fs.existsSync(path.join(OUT, "en", "articles", slug, "index.html")) && !fs.existsSync(path.join(OUT, "ko", "articles", slug))) {
+    redirects.push(`/ko/articles/${slug}/ /en/articles/${slug}/ 302`);
+  }
+}
 if (redirects.length) {
   const f = path.join(OUT, "_redirects");
   // Exact rules go first: Cloudflare uses the first match.

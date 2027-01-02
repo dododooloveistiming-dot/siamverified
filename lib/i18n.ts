@@ -540,6 +540,19 @@ export const T = {
   // These are the AEO payload — they must be native, not English shells. {name},
   // {addr}, {price}, {count}, {rating}, {langs}, {phone} are filled with tf().
   faq_section: { en: "Frequently asked questions", ko: "자주 묻는 질문", th: "คำถามที่พบบ่อย", zh: "常见问题", ja: "よくある質問", ar: "الأسئلة الشائعة" },
+  art_nav: { en: "Guides", ko: "가이드" },
+  art_h1: { en: "Thailand guides with sources", ko: "출처가 있는 태국 여행 가이드" },
+  art_sub: {
+    en: "Prices, rules and ways to check a place before you pay. Each guide lists its sources, the date we checked them and what we couldn't confirm.",
+    ko: "가격과 규정, 돈을 내기 전에 확인하는 방법을 정리했습니다. 글마다 출처와 확인한 날짜, 확인하지 못한 내용을 적었습니다.",
+  },
+  art_checked: { en: "Sources checked {date}", ko: "출처 확인일: {date}" },
+  art_note: {
+    en: "We put this guide together from the sources listed above and our own listing data. We did not visit the places. Nobody paid to be included.",
+    ko: "위 출처와 저희 목록 자료로 정리한 글입니다. 직접 방문하지는 않았고, 돈을 받고 넣은 곳은 없습니다.",
+  },
+  art_fix: { en: "Tell us about a mistake", ko: "틀린 내용 알리기" },
+  art_more: { en: "More guides", ko: "다른 가이드" },
   nav_faq: { en: "FAQ", ko: "FAQ", th: "FAQ", zh: "常见问题", ja: "FAQ", ar: "الأسئلة الشائعة", id: "FAQ" },
   faq_related: { en: "Related questions", ko: "관련 질문", th: "คำถามที่เกี่ยวข้อง", zh: "相关问题", ja: "関連する質問", ar: "أسئلة ذات صلة", id: "Pertanyaan terkait" },
   faq_all_link: { en: "All FAQs", ko: "전체 FAQ", th: "คำถามทั้งหมด", zh: "全部问题", ja: "すべてのFAQ", ar: "كل الأسئلة", id: "Semua FAQ" },
@@ -950,6 +963,7 @@ export function resolveHeaderLabels(lang: Lang) {
   return {
     cities: t("ui_cities", lang), guides: t("ui_guides", lang), popular: t("ui_popular", lang), reference: t("ui_reference", lang),
     allFaq: t("ui_all_faq", lang), compare: t("ui_compare", lang), more: t("ui_more", lang), categories: t("ui_categories", lang),
+    articles: lang === "en" || lang === "ko" ? t("art_h1", lang) : "",
     explore: t("ui_explore", lang), about: t("ui_about", lang), language: t("ui_language", lang),
   };
 }

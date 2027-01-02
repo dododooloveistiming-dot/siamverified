@@ -8,6 +8,7 @@ import { CITY_SLUGS, NICHE_SLUGS, hasEnoughGuidePlaces, isGuideIndexable } from 
 import { BEST_KINDS, bestSlug, hasEnoughBestPlaces } from "./best";
 import { MONTH_SLUGS } from "./seasons";
 import { liveCollections } from "./collections";
+import { ARTICLE_LANGS, articleLangs, hasArticles, listArticles } from "./articles";
 import { cityNicheAlternates, cityNicheCombos, hasCityNiche, CITY_NICHE_LANGS } from "./city-niche";
 import type { Lang } from "./types";
 
@@ -33,6 +34,14 @@ function pages(lang: Lang): Entry[] {
       )),
     })),
   ];
+  if (hasArticles(lang)) {
+    const langs = (slug: string, ls: Lang[]) => withXDefault(Object.fromEntries(ls.map((l) => [l, `${SITE.origin}/${l}/articles/${slug}`])));
+    const list = listArticles(lang);
+    out.push(
+      { path: `/${lang}/articles/`, langs: langs("", ARTICLE_LANGS), lastmod: list.map((a) => a.updated).sort().pop() },
+      ...list.map((a) => ({ path: `/${lang}/articles/${a.slug}/`, langs: langs(`${a.slug}/`, articleLangs(a.slug)), lastmod: a.updated })),
+    );
+  }
   if (lang === "en") {
     out.push({ path: "/en/privacy/" } as Entry, { path: "/en/terms/" } as Entry);
     if (OWNER_BACKEND) out.push({ path: "/for-business/" } as Entry);
